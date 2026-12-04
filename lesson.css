@@ -76,7 +76,8 @@ table.data{border-collapse:collapse;width:100%;min-width:480px;background:#fff}
 table.data th,table.data td{border:2px solid #E2E8F0;padding:8px 10px;text-align:left}
 table.data th{font-family:Mitr;font-weight:500;background:color-mix(in srgb,var(--c) 12%,#fff)}
 /* quiz (js/quiz.js markup) */
-.quiz .hint{color:var(--muted)}
+.quiz .hint,.panel .hint{color:var(--muted)}
+.panel .hint{font-size:.9rem}
 .quiz fieldset{border:3px solid var(--ink);border-radius:var(--r-md);padding:14px 16px;margin-top:14px;background:#fff;box-shadow:0 5px 0 var(--ink)}
 .quiz legend{font-family:Mitr;font-weight:500;padding:0 6px;background:#fff;border-radius:8px}
 .quiz .opts{display:grid;gap:8px;margin-top:6px}

@@ -30,7 +30,7 @@
 
     var form = el("form", { "class": "quiz", novalidate: "" });
     form.appendChild(el("p", { "class": "hint" },
-      "มี " + items.length + " ข้อ เลือกคำตอบทุกข้อแล้วกด “ตรวจคำตอบ” ทุกข้อมีเฉลยจากเอกสารประกอบการเรียนพร้อมเลขหน้า"));
+      "มี " + items.length + " ข้อ เลือกคำตอบทุกข้อแล้วกด “ตรวจคำตอบ” ทุกข้อมีเฉลยพร้อมบอกที่มา"));
 
     items.forEach(function (it, i) {
       var fs = el("fieldset", { "data-i": String(i) });

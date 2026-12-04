@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บทที่ 9 แบบจำลอง | ฟิสิกส์กับครูสุวนันท์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../lesson.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head><body style="--c:#FF7A3D"><main>
+<a class="back" href="../../m5.html">‹ บทเรียน ม.5 ทั้งหมด</a>
+<header class="lhead"><div>
+<div class="crumb"><span class="pill c">ม.5 บทที่ 9</span><span class="pill">แบบจำลอง</span></div>
+<h1>คลื่น</h1><p>แบบจำลอง 3 แบบ เรียงตามเนื้อหาในสไลด์: ชนิดของคลื่น การซ้อนทับของคลื่น และการแทรกสอดของคลื่นน้ำ</p>
+<nav class="part-nav" aria-label="ส่วนของบทที่ 9"><a href="summary.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c5-2 9-1 12 2 3-3 7-4 12-2v19c-5-2-9-1-12 2-3-3-7-4-12-2ZM16 9v19"/></svg>สรุปและสูตร</a><span aria-current="page"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M13 11l8 5-8 5Z" fill="#fff"/></svg>แบบจำลอง</span><a href="practice.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M10 16l4 4 8-9"/></svg>แบบฝึกหัด</a></nav></div>
+<img src="../../assets/thumb.png" alt="การ์ตูนครูยกนิ้วให้กำลังใจ"></header>
+
+<h2 class="sec" id="tl">1. คลื่นตามขวางและคลื่นตามยาว</h2>
+<section class="sim" aria-label="แบบจำลองคลื่นตามขวางและคลื่นตามยาว">
+<div class="panel"><h3>อนุภาคของตัวกลาง</h3>
+<canvas id="tlStage" role="img" aria-label="อนุภาคเรียงเป็นแถว คลื่นเคลื่อนที่ไปทางขวา อนุภาคสีชมพูสั่นอยู่กับที่ ด้านล่างมีแถบบอกความยาวคลื่น"></canvas>
+<div class="readout"><div class="rx"><small>ความยาวคลื่น λ</small><b id="tlL"></b></div><div class="rv"><small>คาบ T</small><b id="tlT"></b></div><div class="ra"><small>อัตราเร็ว v</small><b id="tlV"></b></div></div></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 1">
+<div class="ctrl"><span style="font-weight:500">ชนิดของคลื่น</span><div class="seg" id="tlMode" role="group" aria-label="ชนิดของคลื่น"><button type="button" data-v="T" aria-pressed="true">ตามขวาง</button><button type="button" data-v="L" aria-pressed="false">ตามยาว</button></div></div>
+<div class="ctrl"><label for="tlA">แอมพลิจูด A <output id="tlAo"></output></label><input id="tlA" type="range" min="0.5" max="2.5" step="0.1" value="1.5"></div>
+<div class="ctrl"><label for="tlF">ความถี่ f <output id="tlFo"></output></label><input id="tlF" type="range" min="0.2" max="1.5" step="0.05" value="0.5"></div>
+<div class="ctrl"><label for="tlVs">อัตราเร็ว v (ขึ้นกับตัวกลาง) <output id="tlVo"></output></label><input id="tlVs" type="range" min="2" max="8" step="0.5" value="4"></div>
+<div class="play"><button id="tlPlay" class="btn btn-primary" type="button">เล่น</button></div>
+<p class="hint" style="margin:0">λ คำนวณจาก \(\lambda = \dfrac{v}{f}\) (สไลด์ 43)</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>อนุภาคสีชมพูสั่นอยู่กับที่ ไม่ได้วิ่งตามคลื่นไป (สไลด์ 7) · คลื่นตามขวางอนุภาคสั่นขึ้นลง คลื่นตามยาวอนุภาคสั่นซ้ายขวาจนเกิดส่วนอัดและส่วนขยาย (สไลด์ 14–15) · เพิ่มความถี่โดยไม่เปลี่ยนอัตราเร็ว ความยาวคลื่นจะสั้นลง</p></div>
+
+<h2 class="sec" id="sp">2. การซ้อนทับของคลื่นดล</h2>
+<section class="sim" aria-label="แบบจำลองการซ้อนทับของคลื่นดล">
+<div class="panel"><h3>คลื่นดล A และ B เคลื่อนที่เข้าหากัน (1 m/s)</h3>
+<canvas id="spStage" role="img" aria-label="เส้นประสีแดงคือคลื่นดล A เส้นประสีน้ำเงินคือคลื่นดล B เส้นทึบสีดำคือคลื่นรวมจากหลักการซ้อนทับ"></canvas>
+<div class="readout" style="grid-template-columns:1fr 1fr"><div class="rx"><small>เวลา</small><b id="spT"></b></div><div class="rv"><small>การกระจัดรวมที่จุดกึ่งกลาง</small><b id="spY"></b></div></div></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 2">
+<div class="ctrl"><span style="font-weight:500">คลื่นดล B</span><div class="seg" id="spDir" role="group" aria-label="ทิศของคลื่นดล B"><button type="button" data-v="1" aria-pressed="true">หงาย (เสริม)</button><button type="button" data-v="-1" aria-pressed="false">คว่ำ (หักล้าง)</button></div></div>
+<div class="ctrl"><label for="spH">ความสูงของ B <output id="spHo"></output></label><input id="spH" type="range" min="0.5" max="1.5" step="0.1" value="1"></div>
+<div class="ctrl"><label for="spTime">เลื่อนเวลาเอง</label><input id="spTime" type="range" min="0" max="12" step="0.05" value="0"></div>
+<div class="play"><button id="spPlay" class="btn btn-primary" type="button">เล่น</button><button id="spReset" class="btn btn-outline" type="button">เริ่มใหม่</button></div>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>ตอนซ้อนกันพอดี (เวลา 6 s) การกระจัดรวมเท่ากับผลบวกของการกระจัดของแต่ละลูก (สไลด์ 64) · เลือก B คว่ำและสูงเท่า A เชือกจะแบนราบชั่วขณะ แต่พอผ่านกันไป ทั้งสองลูกกลับมามีรูปร่างเดิมและเคลื่อนที่ทิศเดิม</p></div>
+
+<h2 class="sec" id="wi">3. การแทรกสอดของคลื่นน้ำ</h2>
+<section class="sim" aria-label="แบบจำลองการแทรกสอดของคลื่นน้ำจากแหล่งกำเนิดอาพันธ์">
+<div class="panel"><h3>แหล่งกำเนิดอาพันธ์ S₁, S₂ เฟสตรงกัน</h3>
+<canvas id="wiStage" role="img" aria-label="ถาดคลื่นมองจากด้านบน มีคลื่นวงกลมจากแหล่งกำเนิดสองแหล่งด้านล่าง แตะหรือลากเพื่อวางจุด P หรือกดลูกศรบนแป้นพิมพ์"></canvas>
+<p class="hint" style="margin:6px 0 0">แตะหรือลากบนภาพเพื่อย้ายจุด P (ใช้ปุ่มลูกศรก็ได้)</p></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 3">
+<div class="ctrl"><label for="wiL">ความยาวคลื่น λ <output id="wiLo"></output></label><input id="wiL" type="range" min="1" max="4" step="0.5" value="2"></div>
+<div class="ctrl"><label for="wiD">ระยะห่างแหล่งกำเนิด d <output id="wiDo"></output></label><input id="wiD" type="range" min="2" max="10" step="0.5" value="6"></div>
+<div class="play"><button id="wiPlay" class="btn btn-primary" type="button">เล่น</button></div>
+<table class="data" style="min-width:0"><tbody>
+<tr><th scope="row">\(S_1P\)</th><td id="wiR1"></td></tr>
+<tr><th scope="row">\(S_2P\)</th><td id="wiR2"></td></tr>
+<tr><th scope="row">\(|S_1P - S_2P|\)</th><td id="wiDr"></td></tr>
+<tr><th scope="row">จุด P อยู่บน</th><td id="wiKind"></td></tr></tbody></table>
+<p class="hint" style="margin:0" id="wiCount"></p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>แถบสว่างสลับมืดที่กระเพื่อมแรงคือแนวปฏิบัพ แถบที่น้ำนิ่งเกือบเรียบคือแนวบัพ (สไลด์ 94–96) · ลองวาง P ให้ \(|S_1P - S_2P|\) เป็น \(1\lambda\) แล้วเป็น \(1.5\lambda\) (สไลด์ 99) · เพิ่ม d หรือลด λ จำนวนแนวบัพและปฏิบัพจะมากขึ้น (การนับในแบบจำลองนี้ไม่รวมแนวที่ทับเส้นตรงผ่าน S₁S₂ พอดี)</p></div>
+
+<div class="note extra" style="margin-top:20px"><p class="note-title">คำอธิบายเพิ่มเติม</p><p>แบบจำลองทั้ง 3 แบบสร้างขึ้นใหม่ ไม่ได้อยู่ในเอกสารของครู คำนวณจาก \(v = f\lambda\) (สไลด์ 43) หลักการซ้อนทับ (สไลด์ 64) และสมการการแทรกสอด (สไลด์ 99) ตัวเลขในแบบจำลองใช้เพื่อดูแนวโน้ม ไม่ใช่ค่าจากการทดลองจริง</p></div>
+</main>
+<script defer src="../../js/wave-sim.js"></script>
+<script defer src="../../js/math.js"></script>
+<script src="../../js/frame.js"></script></body></html>
