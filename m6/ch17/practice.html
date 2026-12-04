@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บทที่ 17 แบบฝึกหัด | ฟิสิกส์กับครูสุวนันท์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="../../style.css?v=2"><link rel="stylesheet" href="../../lesson.css?v=4">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head><body style="--c:#6366F1"><main>
+<a class="back" href="../../m6.html">‹ บทเรียน ม.6 ทั้งหมด</a>
+<header class="lhead"><div>
+<div class="crumb"><span class="pill c">ม.6 บทที่ 17</span><span class="pill">แบบฝึกหัด</span></div>
+<h1>ของแข็งและของไหล</h1><p>ทำแบบทดสอบที่ตรวจคำตอบได้ทันที และฝึกโจทย์จากแบบเรียน</p>
+<nav class="part-nav" aria-label="ส่วนของบทที่ 17"><a href="summary.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c5-2 9-1 12 2 3-3 7-4 12-2v19c-5-2-9-1-12 2-3-3-7-4-12-2ZM16 9v19"/></svg>สรุปและสูตร</a><a href="sim.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M13 11l8 5-8 5Z" fill="#fff"/></svg>แบบจำลอง</a><span aria-current="page"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M10 16l4 4 8-9"/></svg>แบบฝึกหัด</span></nav></div>
+<img src="../../assets/think.png" alt="การ์ตูนครูกำลังคิด"></header>
+<div class="note extra" style="margin-top:18px"><p class="note-title">วิธีใช้หน้านี้</p><p>เริ่มจากแบบทดสอบท้ายบท เลือกคำตอบแล้วกดตรวจได้ทันที จากนั้นลองทำโจทย์จากเอกสารลงสมุด แล้วนำไปตรวจกับครูในชั้นเรียน</p></div>
+<h2 class="sec">แบบทดสอบท้ายบท</h2>
+<div id="quiz-ch17"></div>
+<noscript><p>แบบทดสอบต้องเปิดใช้ JavaScript</p></noscript>
+<script type="application/json" data-quiz="quiz-ch17">
+{
+ "id": "ch17",
+ "items": [
+  {
+   "id": "q1",
+   "status": "VERIFIED",
+   "source": "เอกสารหน้า 2",
+   "q": "บนกราฟแรงกับระยะยืด เมื่อดึงเลยจุดใดแล้ว ลวดจะไม่กลับยาวเท่าเดิม",
+   "options": [
+    "ขีดจำกัดการแปรผันตรง",
+    "จุดคราก",
+    "ขีดจำกัดสภาพยืดหยุ่น",
+    "จุดแตกหัก"
+   ],
+   "answer": 2,
+   "explain": "หลังขีดจำกัดสภาพยืดหยุ่น ลวดเปลี่ยนรูปถาวร"
+  },
+  {
+   "id": "q2",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "แรง 200 N ดึงลวดพื้นที่หน้าตัด 2.0 mm² ความเค้นเท่าใด",
+   "options": [
+    "\\(1.0\\times10^{2}\\) Pa",
+    "\\(1.0\\times10^{8}\\) Pa",
+    "\\(1.0\\times10^{4}\\) Pa",
+    "\\(1.0\\times10^{6}\\) Pa"
+   ],
+   "answer": 1,
+   "explain": "\\(\\sigma = 200/(2.0\\times10^{-6})\\)"
+  },
+  {
+   "id": "q3",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "ลวดยาว 3.0 m พื้นที่หน้าตัด 1.5 mm² มี \\(Y = 2.0\\times10^{11}\\) N/m² แขวนมวล 10 kg ยืดเท่าใด (g = 10 m/s²)",
+   "options": [
+    "1.0 mm",
+    "0.1 mm",
+    "0.5 mm",
+    "10 mm"
+   ],
+   "answer": 0,
+   "explain": "\\(\\Delta L = FL/(AY) = (100)(3)/(1.5\\times10^{-6}\\times2\\times10^{11})\\)"
+  },
+  {
+   "id": "q4",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "ลวดชนิดเดียวกัน เส้นที่สองยาวเป็น 2 เท่า และเส้นผ่านศูนย์กลางเป็น 2 เท่า ดึงด้วยแรงเท่ากัน ระยะยืดเป็นกี่เท่าของเส้นแรก",
+   "options": [
+    "1 เท่า",
+    "2 เท่า",
+    "\\(\\tfrac14\\) เท่า",
+    "\\(\\tfrac12\\) เท่า"
+   ],
+   "answer": 3,
+   "explain": "\\(\\Delta L \\propto L/d^2 = 2/4\\)"
+  },
+  {
+   "id": "q5",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "กราฟแรงกับระยะยืดมีความชัน \\(5.0\\times10^{4}\\) N/m ลวดยาว 1.0 m พื้นที่หน้าตัด 0.50 mm² มอดุลัสของยังเท่าใด",
+   "options": [
+    "\\(2.5\\times10^{10}\\) N/m²",
+    "\\(5.0\\times10^{10}\\) N/m²",
+    "\\(1.0\\times10^{11}\\) N/m²",
+    "\\(1.0\\times10^{5}\\) N/m²"
+   ],
+   "answer": 2,
+   "explain": "\\(Y = kL/A\\)"
+  },
+  {
+   "id": "q6",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "ความดันเกจที่ความลึก 3.0 m ในน้ำเป็นเท่าใด (g = 10 m/s²)",
+   "options": [
+    "\\(3.0\\times10^{3}\\) Pa",
+    "\\(3.0\\times10^{4}\\) Pa",
+    "\\(1.3\\times10^{5}\\) Pa",
+    "\\(3.0\\times10^{5}\\) Pa"
+   ],
+   "answer": 1,
+   "explain": "\\(P_g = (1000)(10)(3.0)\\)"
+  },
+  {
+   "id": "q7",
+   "status": "VERIFIED",
+   "source": "เอกสารหน้า 15",
+   "q": "ภาชนะ 3 รูปร่างมีฐานเท่ากันและใส่น้ำสูงเท่ากัน ความดันที่ก้นเป็นอย่างไร",
+   "options": [
+    "เท่ากันทุกใบ",
+    "ใบปากบานมากที่สุด",
+    "ใบปากแคบมากที่สุด",
+    "ใบที่มีน้ำมากที่สุดมีความดันมากที่สุด"
+   ],
+   "answer": 0,
+   "explain": "ความดันขึ้นกับชนิดของเหลวและความลึกเท่านั้น"
+  },
+  {
+   "id": "q8",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "หลอดตัวยู น้ำมันสูง 10 cm สมดุลกับน้ำสูง 8.0 cm โดยวัดจากระดับรอยต่อ ความหนาแน่นน้ำมันเท่าใด",
+   "options": [
+    "1,250 kg/m³",
+    "200 kg/m³",
+    "1,000 kg/m³",
+    "800 kg/m³"
+   ],
+   "answer": 3,
+   "explain": "\\((1000)(8.0) = \\rho(10)\\)"
+  },
+  {
+   "id": "q9",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "แบรอมิเตอร์ปรอทสูง 75 cm (\\(\\rho = 13{,}600\\) kg/m³, g = 10 m/s²) ความดันอากาศเท่าใด",
+   "options": [
+    "\\(1.02\\times10^{4}\\) Pa",
+    "\\(7.5\\times10^{3}\\) Pa",
+    "\\(1.02\\times10^{5}\\) Pa",
+    "\\(1.02\\times10^{7}\\) Pa"
+   ],
+   "answer": 2,
+   "explain": "\\(P_a = (13600)(10)(0.75)\\)"
+  },
+  {
+   "id": "q10",
+   "status": "VERIFIED",
+   "source": "เอกสารหน้า 25",
+   "q": "ระดับน้ำหลังเขื่อนผนังตั้งเพิ่มเป็น 4 เท่า แรงต่อเขื่อนเป็นกี่เท่า",
+   "options": [
+    "4 เท่า",
+    "16 เท่า",
+    "8 เท่า",
+    "2 เท่า"
+   ],
+   "answer": 1,
+   "explain": "\\(F \\propto H^2\\)"
+  },
+  {
+   "id": "q11",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "ผนังตั้งกว้าง 5.0 m น้ำลึก 2.0 m แรงจากน้ำเท่าใด (g = 10 m/s²)",
+   "options": [
+    "\\(1.0\\times10^{5}\\) N",
+    "\\(2.0\\times10^{5}\\) N",
+    "\\(5.0\\times10^{4}\\) N",
+    "\\(1.0\\times10^{4}\\) N"
+   ],
+   "answer": 0,
+   "explain": "\\(F = \\tfrac12(1000)(10)(5.0)(2.0)^2\\)"
+  },
+  {
+   "id": "q12",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "เครื่องอัดไฮดรอลิก เส้นผ่านศูนย์กลางลูกสูบเป็น 1 : 5 กดลูกสูบเล็กด้วย 40 N ยกของได้หนักเท่าใด",
+   "options": [
+    "200 N",
+    "40 N",
+    "8 N",
+    "1,000 N"
+   ],
+   "answer": 3,
+   "explain": "\\(A/a = 25\\) จึงได้ \\(40\\times25\\)"
+  },
+  {
+   "id": "q13",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "ไม้ความหนาแน่น 600 kg/m³ ลอยในน้ำ จมกี่เปอร์เซ็นต์",
+   "options": [
+    "40%",
+    "6%",
+    "60%",
+    "100%"
+   ],
+   "answer": 2,
+   "explain": "\\(V_{จม}/V = 600/1000\\)"
+  },
+  {
+   "id": "q14",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "วัตถุมวล 2.0 kg ความหนาแน่น 4,000 kg/m³ ชั่งขณะจมในน้ำ ตาชั่งอ่านเท่าใด (g = 10 m/s²)",
+   "options": [
+    "20 N",
+    "15 N",
+    "5 N",
+    "25 N"
+   ],
+   "answer": 1,
+   "explain": "\\(V = 5\\times10^{-4}\\) m³, \\(F_B = 5\\) N, \\(T = 20-5\\)"
+  },
+  {
+   "id": "q15",
+   "status": "VERIFIED",
+   "source": "เอกสารหน้า 31",
+   "q": "เรือแล่นจากแม่น้ำออกสู่ทะเล ข้อใดถูก",
+   "options": [
+    "แรงลอยตัวเท่าเดิม และเรือจมน้อยลง",
+    "แรงลอยตัวมากขึ้น และเรือจมเท่าเดิม",
+    "แรงลอยตัวเท่าเดิม และเรือจมมากขึ้น",
+    "แรงลอยตัวน้อยลง และเรือจมน้อยลง"
+   ],
+   "answer": 0,
+   "explain": "เรือลอย แรงลอยตัวเท่าน้ำหนักเรือ น้ำทะเลหนาแน่นกว่าจึงแทนที่น้อยลง"
+  },
+  {
+   "id": "q16",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "โครงลวดมีลวดเลื่อน AB ยาว 5.0 cm ขึงฟิล์มสบู่ \\(\\gamma = 0.025\\) N/m แรงตึงผิวที่กระทำต่อ AB เท่าใด",
+   "options": [
+    "\\(1.25\\times10^{-3}\\) N",
+    "\\(5.0\\times10^{-3}\\) N",
+    "\\(2.5\\times10^{-1}\\) N",
+    "\\(2.5\\times10^{-3}\\) N"
+   ],
+   "answer": 3,
+   "explain": "ฟิล์มมี 2 ผิว \\(F = 2\\gamma l\\)"
+  },
+  {
+   "id": "q17",
+   "status": "VERIFIED",
+   "source": "เอกสารหน้า 39",
+   "q": "จุ่มหลอดแก้วรูเล็กลงในน้ำ จะเป็นอย่างไร",
+   "options": [
+    "ระดับในหลอดต่ำกว่า ผิวนูน เพราะแรงเชื่อมแน่นมากกว่าแรงยึดติด",
+    "ระดับในหลอดต่ำกว่า ผิวเว้า เพราะแรงยึดติดมากกว่าแรงเชื่อมแน่น",
+    "ระดับในหลอดสูงกว่า ผิวเว้า เพราะแรงยึดติดมากกว่าแรงเชื่อมแน่น",
+    "ระดับในหลอดสูงกว่า ผิวนูน เพราะแรงเชื่อมแน่นมากกว่าแรงยึดติด"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "q18",
+   "status": "VERIFIED",
+   "source": "เอกสารหน้า 42",
+   "q": "ลูกเหล็กตกในน้ำมันจนถึงความเร็วปลาย ข้อใดถูก",
+   "options": [
+    "แรงหนืดเป็นศูนย์",
+    "แรงลัพธ์และความเร่งเป็นศูนย์ แต่แรงหนืดไม่เป็นศูนย์",
+    "อัตราเร็วเป็นศูนย์",
+    "แรงลัพธ์คงตัวและไม่เป็นศูนย์"
+   ],
+   "answer": 1,
+   "explain": "แรงหนืดรวมกับแรงลอยตัวเท่ากับน้ำหนัก"
+  },
+  {
+   "id": "q19",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "ท่อพื้นที่หน้าตัด 6.0 cm² น้ำไหล 2.0 m/s เข้าส่วนที่มีพื้นที่ 2.0 cm² อัตราเร็วในส่วนแคบเท่าใด",
+   "options": [
+    "6.0 m/s",
+    "0.67 m/s",
+    "2.0 m/s",
+    "18 m/s"
+   ],
+   "answer": 0,
+   "explain": "\\(A_1v_1 = A_2v_2\\)"
+  },
+  {
+   "id": "q20",
+   "status": "VERIFIED",
+   "source": "แต่งเพิ่ม ตรวจคำตอบด้วยการคำนวณแล้ว",
+   "q": "รูข้างถังเปิดอยู่ต่ำกว่าผิวน้ำ 0.20 m น้ำพุ่งออกด้วยอัตราเร็วเท่าใด (g = 10 m/s²)",
+   "options": [
+    "4.0 m/s",
+    "1.4 m/s",
+    "0.40 m/s",
+    "2.0 m/s"
+   ],
+   "answer": 3,
+   "explain": "\\(v = \\sqrt{2(10)(0.20)}\\)"
+  }
+ ]
+}
+</script>
+<h2 class="sec">โจทย์จากเอกสารของครู</h2><p>ทำลงสมุด แล้วตรวจกับครูในชั้นเรียน</p><div class="box"><div class="table-scroll"><table class="data fit"><thead><tr><th scope="col">ชุด</th><th scope="col">เรื่อง</th><th scope="col">หน้า (เลขที่พิมพ์)</th></tr></thead><tbody><tr><td>ตัวอย่างและแบบทดสอบความเข้าใจ</td><td>ของแข็งและสภาพยืดหยุ่น</td><td>4–8</td></tr><tr><td>แบบฝึกหัด</td><td>ของแข็งและสภาพยืดหยุ่น</td><td>9–13</td></tr><tr><td>ตัวอย่างและแบบทดสอบความเข้าใจ</td><td>ความหนาแน่น ความดัน และเครื่องมือวัด</td><td>14–21</td></tr><tr><td>แบบฝึกหัด</td><td>ความดันในของเหลว</td><td>22–23</td></tr><tr><td>ตัวอย่างและแบบทดสอบความเข้าใจ และแบบฝึกหัด</td><td>แรงดันของของเหลว และกฎของพาสคัล</td><td>25–30</td></tr><tr><td>ตัวอย่างและแบบทดสอบความเข้าใจ และแบบฝึกหัด</td><td>แรงลอยตัว</td><td>32–37</td></tr><tr><td>ตัวอย่างและแบบทดสอบความเข้าใจ และแบบฝึกหัด</td><td>ความตึงผิว</td><td>39–41</td></tr><tr><td>ตัวอย่างและแบบทดสอบความเข้าใจ</td><td>ความหนืด</td><td>42–43</td></tr><tr><td>ตัวอย่างและแบบทดสอบความเข้าใจ</td><td>พลศาสตร์ของไหล</td><td>44–49</td></tr></tbody></table></div></div><h2 class="sec">เอกสารของครู</h2><div class="next"><a class="btn" href="https://drive.google.com/drive/folders/1DGgvrNjRgPlAi_dEgoyfPUd0HrQ3OFay?usp=drive_link" target="_blank" rel="noopener">เปิดโฟลเดอร์เอกสาร ม.6 เทอม 1</a></div>
+</main>
+<script defer src="../../js/quiz.js"></script>
+<script defer src="../../js/math.js"></script>
+<script>(function () {
+  var inner = window.frameElement && window.frameElement.id === 'lesson';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    if (inner && a.matches('.back')) { e.preventDefault(); window.parent.closeLesson(); return; }
+    if (a.matches('a.ch')) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.id = 'lesson';
+      f.title = 'บทเรียน';
+      f.src = a.getAttribute('href');
+      f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:10';
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(f);
+    }
+  });
+  window.closeLesson = function () {
+    var f = document.getElementById('lesson');
+    if (f) f.remove();
+    document.body.style.overflow = '';
+  };
+})();</script></body></html>
