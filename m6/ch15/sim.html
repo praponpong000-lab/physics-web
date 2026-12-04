@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บทที่ 15 แบบจำลอง | ฟิสิกส์กับครูสุวนันท์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="../../style.css?v=2"><link rel="stylesheet" href="../../lesson.css?v=4">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head><body style="--c:#2EC4F1"><main>
+<a class="back" href="../../m6.html">‹ บทเรียน ม.6 ทั้งหมด</a>
+<header class="lhead"><div>
+<div class="crumb"><span class="pill c">ม.6 บทที่ 15</span><span class="pill">แบบจำลอง</span></div>
+<h1>แม่เหล็กและไฟฟ้า</h1><p>แบบจำลอง 3 แบบ: ประจุในสนามแม่เหล็ก ไฟฟ้ากระแสสลับ และหม้อแปลง</p>
+<nav class="part-nav" aria-label="ส่วนของบทที่ 15"><a href="summary.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c5-2 9-1 12 2 3-3 7-4 12-2v19c-5-2-9-1-12 2-3-3-7-4-12-2ZM16 9v19"/></svg>สรุปและสูตร</a><span aria-current="page"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M13 11l8 5-8 5Z" fill="#fff"/></svg>แบบจำลอง</span><a href="practice.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M10 16l4 4 8-9"/></svg>แบบฝึกหัด</a></nav></div>
+<img src="../../assets/thumb.png" alt="การ์ตูนครูยกนิ้วให้กำลังใจ"></header>
+
+<h2 class="sec" id="cq">1. ประจุในสนามแม่เหล็ก</h2><section class="sim" aria-label="1. ประจุในสนามแม่เหล็ก"><div class="panel"><h3>B พุ่งเข้ากระดาษ</h3><canvas id="cqStage" role="img" aria-label="ประจุเคลื่อนที่เป็นวงกลมในสนามแม่เหล็กที่พุ่งเข้ากระดาษ ลูกศรแสดงความเร็วและแรง"></canvas><div class="readout"><div class="rx"><small>รัศมี r</small><b id="cqR"></b></div><div class="rv"><small>คาบ T</small><b id="cqT"></b></div><div class="ra"><small>แรง F</small><b id="cqF"></b></div></div></div><div class="panel ctrls"><div class="ctrl"><span style="font-weight:500">ชนิดประจุ</span><div class="seg" id="cqS" role="group" aria-label="ชนิดประจุ"><button type="button" data-v="1" aria-pressed="true">บวก</button><button type="button" data-v="-1" aria-pressed="false">ลบ</button></div></div><div class="ctrl"><label for="cqV">ความเร็ว v (×10⁶ m/s) <output id="cqVo"></output></label><input id="cqV" type="range" min="1" max="5" step="0.5" value="2"></div><div class="ctrl"><label for="cqB">สนาม B (T) <output id="cqBo"></output></label><input id="cqB" type="range" min="0.2" max="1" step="0.1" value="0.5"></div><p class="hint" style="margin:0">ใช้มวลโปรตอน และประจุขนาด \(1.6\times10^{-19}\) C (ประจุลบในแบบจำลองนี้สมมติให้มีมวลเท่ากัน)</p></div></section><div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>เพิ่ม v วงใหญ่ขึ้นแต่คาบเท่าเดิม · เพิ่ม B วงเล็กลงและหมุนเร็วขึ้น · เปลี่ยนชนิดประจุ ทิศการเลี้ยวกลับด้าน</p></div><h2 class="sec" id="ac">2. ไฟฟ้ากระแสสลับ</h2><section class="sim" aria-label="2. ไฟฟ้ากระแสสลับ"><div class="panel"><h3>กราฟ v–t</h3><canvas id="acStage" role="img" aria-label="กราฟความต่างศักย์รูปไซน์ตามเวลา มีเส้นบอกค่าสูงสุดและค่ายังผล"></canvas><div class="readout"><div class="rx"><small>ค่ายังผล V rms</small><b id="acR"></b></div><div class="rv"><small>คาบ T</small><b id="acT"></b></div><div class="ra"><small>ω</small><b id="acW"></b></div></div></div><div class="panel ctrls"><div class="ctrl"><label for="acV">ความต่างศักย์สูงสุด Vm (V) <output id="acVo"></output></label><input id="acV" type="range" min="50" max="400" step="10" value="310"></div><div class="ctrl"><label for="acF">ความถี่ f (Hz) <output id="acFo"></output></label><input id="acF" type="range" min="25" max="100" step="5" value="50"></div></div></section><div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>ตั้ง Vm ประมาณ 310 V จะได้ค่ายังผลใกล้ 220 V เหมือนไฟบ้าน · เพิ่มความถี่ คาบสั้นลง แต่ค่ายังผลไม่เปลี่ยน</p></div><h2 class="sec" id="tf">3. หม้อแปลงไฟฟ้า</h2><section class="sim" aria-label="3. หม้อแปลงไฟฟ้า"><div class="panel"><h3>ปฐมภูมิ (ซ้าย) และทุติยภูมิ (ขวา)</h3><canvas id="tfStage" role="img" aria-label="แกนเหล็กพันขดลวดปฐมภูมิด้านซ้ายและทุติยภูมิด้านขวา จำนวนรอบเปลี่ยนตามแถบเลื่อน"></canvas><div class="readout"><div class="rx"><small>E₂</small><b id="tfE"></b></div><div class="rv"><small>I₂</small><b id="tfI2"></b></div><div class="ra"><small>I₁</small><b id="tfI1"></b></div></div></div><div class="panel ctrls"><div class="ctrl"><label for="tfN1">จำนวนรอบ N₁ <output id="tfN1o"></output></label><input id="tfN1" type="range" min="100" max="2000" step="100" value="1000"></div><div class="ctrl"><label for="tfN2">จำนวนรอบ N₂ <output id="tfN2o"></output></label><input id="tfN2" type="range" min="100" max="2000" step="100" value="500"></div><div class="ctrl"><label for="tfEta">ประสิทธิภาพ (%) <output id="tfEtao"></output></label><input id="tfEta" type="range" min="50" max="100" step="5" value="100"></div><p class="hint" style="margin:0">กำหนด \(E_1 = 220\) V และต่อตัวต้านทาน 100 Ω ด้านทุติยภูมิ</p></div></section><div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>N₂ มากกว่า N₁ เป็นหม้อแปลงขึ้น · แรงดันด้านทุติยภูมิสูงขึ้น กระแสด้านปฐมภูมิก็ต้องมากขึ้น · ประสิทธิภาพต่ำลง ต้องดึงกระแสปฐมภูมิมากขึ้น</p></div><div class="note extra" style="margin-top:20px"><p class="note-title">คำอธิบายเพิ่มเติม</p><p>แบบจำลองสร้างขึ้นใหม่ ไม่ได้อยู่ในเอกสารของครู คำนวณด้วยสูตรมาตรฐานของฟิสิกส์ การเคลื่อนที่ในภาพทำให้ช้าลงเพื่อให้มองทัน</p></div>
+</main>
+<script defer src="../../js/em-sim.js"></script>
+<script defer src="../../js/math.js"></script>
+<script>(function () {
+  var inner = window.frameElement && window.frameElement.id === 'lesson';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    if (inner && a.matches('.back')) { e.preventDefault(); window.parent.closeLesson(); return; }
+    if (a.matches('a.ch')) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.id = 'lesson';
+      f.title = 'บทเรียน';
+      f.src = a.getAttribute('href');
+      f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:10';
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(f);
+    }
+  });
+  window.closeLesson = function () {
+    var f = document.getElementById('lesson');
+    if (f) f.remove();
+    document.body.style.overflow = '';
+  };
+})();</script></body></html>
