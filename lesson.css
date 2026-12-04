@@ -129,8 +129,8 @@ canvas{display:block;width:100%;touch-action:pan-y}
 .goals{margin-top:18px;background:color-mix(in srgb,var(--c) 9%,#fff);border:3px solid var(--ink);border-radius:var(--r-md);padding:16px 20px;box-shadow:0 5px 0 var(--ink)}
 .goals ul{margin:6px 0 0 1.2em;display:grid;gap:2px}
 .legend2{margin-top:10px;font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.k{border:2px solid var(--ink);border-radius:99px;padding:0 10px;font-weight:500}
-.k.simple{background:#FFF3BF}.k.ex{background:#DDF8E8}.k.oops{background:#FFE1EA}
+.kc{border:2px solid var(--ink);border-radius:99px;padding:0 10px;font-weight:500}
+.kc1{background:#FFF3BF}.kc2{background:#DDF8E8}.kc3{background:#FFE1EA}
 .tip-t{font-family:Mitr,sans-serif;font-weight:500;font-size:1.02rem}
 .tip,.ex{border:2px solid var(--ink);border-radius:16px;padding:12px 16px}
 .tip p+p{margin-top:6px}
