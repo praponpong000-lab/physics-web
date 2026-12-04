@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บทที่ 11 แบบจำลอง | ฟิสิกส์กับครูสุวนันท์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="../../style.css?v=2"><link rel="stylesheet" href="../../lesson.css?v=4">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head><body style="--c:#FFC72C"><main>
+<a class="back" href="../../m5.html">‹ บทเรียน ม.5 ทั้งหมด</a>
+<header class="lhead"><div>
+<div class="crumb"><span class="pill c">ม.5 บทที่ 11</span><span class="pill">แบบจำลอง</span></div>
+<h1>แสงเชิงรังสี</h1><p>แบบจำลอง 9 แบบ เรียงตามหัวข้อในสไลด์: การสะท้อน การหักเห เส้นใยนำแสง ลึกจริง-ลึกปรากฏ กระจกโค้งและเลนส์ แสงสี ปริซึมและรุ้ง</p>
+<nav class="part-nav" aria-label="ส่วนของบทที่ 11"><a href="summary.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c5-2 9-1 12 2 3-3 7-4 12-2v19c-5-2-9-1-12 2-3-3-7-4-12-2ZM16 9v19"/></svg>สรุปและสูตร</a><span aria-current="page"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M13 11l8 5-8 5Z" fill="#fff"/></svg>แบบจำลอง</span><a href="practice.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M10 16l4 4 8-9"/></svg>แบบฝึกหัด</a></nav></div>
+<img src="../../assets/thumb.png" alt="การ์ตูนครูยกนิ้วให้กำลังใจ"></header>
+
+<h2 class="sec" id="rf">1. กฎการสะท้อนและกระจกเงาราบ</h2>
+<section class="sim" aria-label="แบบจำลองการสะท้อนของแสงและภาพในกระจกเงาราบ">
+<div class="panel"><h3 id="rfH3">รังสีของแสงที่สะท้อนบนกระจกเงาราบ</h3>
+<canvas id="rfStage" role="img" aria-label="โหมดกฎการสะท้อน: รังสีตกกระทบและรังสีสะท้อนทำมุมกับเส้นแนวฉากเท่ากัน โหมดภาพในกระจก: วัตถุอยู่หน้ากระจก ภาพเสมือนอยู่หลังกระจกห่างเท่ากันและขนาดเท่าวัตถุ"></canvas>
+<div class="readout" id="rfLawRd"><div class="rx"><small>มุมตกกระทบ θ₁</small><b id="rfT1"></b></div><div class="rv"><small>มุมสะท้อน θ₂</small><b id="rfT2"></b></div><div class="ra"><small>มุมระหว่างรังสีทั้งสอง</small><b id="rfT12"></b></div></div>
+<div class="readout" id="rfImgRd" style="display:none"><div class="rx"><small>ระยะวัตถุ s</small><b id="rfS"></b></div><div class="rv"><small>ระยะภาพ s′</small><b id="rfSp"></b></div><div class="ra"><small>ขนาดภาพ ÷ ขนาดวัตถุ</small><b id="rfM"></b></div></div></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 1">
+<div class="ctrl"><span style="font-weight:500">เลือกดู</span><div class="seg" id="rfMode" role="group" aria-label="เลือกโหมดแบบจำลอง"><button type="button" data-v="law" aria-pressed="true">กฎการสะท้อน</button><button type="button" data-v="img" aria-pressed="false">ภาพในกระจกเงาราบ</button></div></div>
+<div class="ctrl" id="rfLawCtl"><label for="rfTh">มุมตกกระทบ θ₁ <output id="rfTho"></output></label><input id="rfTh" type="range" min="0" max="80" step="1" value="40"><p class="hint" style="margin:6px 0 0">ลากจุดสีแดงที่ปลายรังสีในรูปได้ด้วย</p></div>
+<div id="rfImgCtl" class="ctrls" style="display:none">
+<div class="ctrl"><label for="rfD">ระยะวัตถุถึงกระจก s <output id="rfDo"></output></label><input id="rfD" type="range" min="4" max="24" step="1" value="12"><p class="hint" style="margin:6px 0 0">ลากลูกศรวัตถุไปทางซ้าย–ขวาได้ด้วย</p></div>
+<div class="ctrl"><label for="rfH">ความสูงวัตถุ <output id="rfHo"></output></label><input id="rfH" type="range" min="2" max="8" step="1" value="6"></div>
+</div>
+<p class="hint" style="margin:0">กฎการสะท้อน \(\theta_1 = \theta_2\) และรังสีตกกระทบ รังสีสะท้อน เส้นแนวฉากอยู่ในระนาบเดียวกัน (สไลด์ 6) · กระจกเงาราบ \(s' = -s\) (สมการ 11.4 สไลด์ 33): เครื่องหมายลบหมายถึงภาพอยู่หลังกระจก</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>เพิ่มมุมตกกระทบ มุมสะท้อนเพิ่มตามเท่ากันเสมอ (θ₁ = θ₂) · ตั้ง θ₁ = 0° รังสีสะท้อนย้อนกลับทางเดิม · ในโหมดภาพ รังสีจริงหยุดที่กระจก ส่วนเส้นประหลังกระจกคือแนวที่ตาและสมองต่อออกไป จนตัดกันที่ภาพ P′ (สไลด์ 28–34) · ภาพอยู่หลังกระจกห่างเท่ากับวัตถุ และสูงเท่าวัตถุ เปลี่ยน s แล้วภาพเลื่อนตาม</p></div>
+
+<h2 class="sec" id="sn">2. การหักเหของแสงและกฎของสเนลล์</h2>
+<section class="sim" aria-label="แบบจำลองการหักเหของแสงและการสะท้อนกลับหมด">
+<div class="panel"><h3>รังสีที่รอยต่อของตัวกลางสองชนิด</h3>
+<canvas id="snStage" role="img" aria-label="รังสีตกกระทบจากตัวกลางด้านบนไปยังรอยต่อ เกิดรังสีหักเหในตัวกลางด้านล่าง หรือสะท้อนกลับหมดเมื่อมุมตกกระทบมากกว่ามุมวิกฤต เส้นประสีม่วงบอกมุมวิกฤต"></canvas>
+<div class="readout"><div class="rx"><small>มุมหักเห θ₂</small><b id="snT2"></b></div><div class="rv"><small>มุมวิกฤต θc</small><b id="snTc"></b></div><div class="ra"><small>ผลที่เกิด</small><b id="snSt"></b></div></div>
+<div class="readout"><div class="rx"><small>อัตราเร็วแสงใน n₁</small><b id="snV1"></b></div><div class="rv"><small>อัตราเร็วแสงใน n₂</small><b id="snV2"></b></div><div class="ra"><small>λ₂ ÷ λ₁ (ความถี่เท่าเดิม)</small><b id="snLam"></b></div></div></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 2">
+<div class="ctrl"><span style="font-weight:500">ตัวกลางที่แสงตกกระทบ (n₁ ด้านบน)</span><div class="seg" id="snM1" role="group" aria-label="ตัวกลางด้านบน"><button type="button" data-v="air" aria-pressed="true">อากาศ 1.00</button><button type="button" data-v="water" aria-pressed="false">น้ำ 1.333</button><button type="button" data-v="glass" aria-pressed="false">แก้ว 1.50</button><button type="button" data-v="diamond" aria-pressed="false">เพชร 2.42</button></div></div>
+<div class="ctrl"><span style="font-weight:500">ตัวกลางที่แสงเดินทางเข้าไป (n₂ ด้านล่าง)</span><div class="seg" id="snM2" role="group" aria-label="ตัวกลางด้านล่าง"><button type="button" data-v="air" aria-pressed="false">อากาศ 1.00</button><button type="button" data-v="water" aria-pressed="true">น้ำ 1.333</button><button type="button" data-v="glass" aria-pressed="false">แก้ว 1.50</button><button type="button" data-v="diamond" aria-pressed="false">เพชร 2.42</button></div></div>
+<div class="ctrl"><label for="snTh">มุมตกกระทบ θ₁ <output id="snTho"></output></label><input id="snTh" type="range" min="0" max="89" step="1" value="30"><p class="hint" style="margin:6px 0 0">ลากจุดสีแดงที่ปลายรังสีในรูปได้ด้วย</p></div>
+<p class="hint" style="margin:0" aria-live="polite">ค่าที่แทนในกฎของสเนลล์: <b id="snEq"></b></p>
+<p class="hint" style="margin:0">\(n = \dfrac{c}{v}\) (สไลด์ 11) · \(n_1\sin\theta_1 = n_2\sin\theta_2\) (กฎของสเนลล์ สไลด์ 13) · เมื่อ \(n_1 &gt; n_2\) มุมวิกฤต \(\sin\theta_c = \dfrac{n_2}{n_1}\) (สมการ 11.3 สไลด์ 16–19) ถ้า \(\theta_1 &gt; \theta_c\) เกิดการสะท้อนกลับหมด</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>อากาศ → น้ำ: รังสีหักเหเบนเข้าหาเส้นแนวฉาก (n มากขึ้น แสงช้าลง) · เลือก n₁ = น้ำ, n₂ = อากาศ แล้วเพิ่มมุมตกกระทบ จะเห็นมุมวิกฤต 48.6° และเมื่อเกินมุมนี้รังสีหักเหหายไป เหลือรังสีสะท้อนที่สว่างเต็มที่ (สะท้อนกลับหมด) · แก้ว → อากาศ มุมวิกฤต 41.8° (ตัวอย่าง 11.3) เพชร → อากาศ มุมวิกฤตเพียง 24.4° · ตัวกลางเดียวกัน (เช่น น้ำ → น้ำ) แสงไม่เบนทิศ · เมื่อแสงเข้าตัวกลางที่ n มากขึ้น อัตราเร็วและความยาวคลื่นลดลง แต่ความถี่เท่าเดิม</p></div>
+
+<h2 class="sec" id="fb">3. เส้นใยนำแสง</h2>
+<section class="sim" aria-label="แบบจำลองแสงในเส้นใยนำแสง">
+<div class="panel"><h3>แสงสะท้อนกลับหมดในแกนของเส้นใย</h3>
+<canvas id="fbStage" role="img" aria-label="แสงเข้าปลายเส้นใยนำแสงด้านซ้ายแล้วสะท้อนซิกแซกระหว่างผนังแกนกับเปลือกหุ้ม ถ้ามุมตกกระทบที่ผนังน้อยกว่ามุมวิกฤตแสงจะหลุดออกทางเปลือก"></canvas>
+<div class="readout"><div class="rx"><small>มุมวิกฤต แกน–เปลือก</small><b id="fbTc"></b></div><div class="rv"><small>มุมที่ยิงเข้าได้</small><b id="fbMax"></b></div><div class="ra"><small>มุมตกกระทบที่ผนังครั้งแรก</small><b id="fbInc"></b></div></div>
+<p id="fbMsg" style="margin:8px 2px 0;font-weight:500" aria-live="polite"></p></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 3">
+<div class="ctrl"><label for="fbNc">ดรรชนีหักเหของแกน n แกน <output id="fbNco"></output></label><input id="fbNc" type="range" min="1.40" max="1.80" step="0.01" value="1.60"></div>
+<div class="ctrl"><label for="fbNcl">ดรรชนีหักเหของเปลือก n เปลือก <output id="fbNclo"></output></label><input id="fbNcl" type="range" min="1.30" max="1.70" step="0.01" value="1.50"></div>
+<div class="ctrl"><label for="fbTh">มุมตกกระทบที่ปลายเส้นใย (จากอากาศ) <output id="fbTho"></output></label><input id="fbTh" type="range" min="0" max="60" step="1" value="20"></div>
+<div class="ctrl"><span style="font-weight:500">รูปร่างของเส้นใย</span><div class="seg" id="fbShape" role="group" aria-label="รูปร่างเส้นใย"><button type="button" data-v="straight" aria-pressed="true">ตรง</button><button type="button" data-v="bend" aria-pressed="false">โค้ง</button></div></div>
+<div class="ctrl" id="fbRctl" style="display:none"><label for="fbR">รัศมีความโค้ง <output id="fbRo"></output></label><input id="fbR" type="range" min="2" max="12" step="0.5" value="5"></div>
+<p class="hint" style="margin:0">ผนังแกน–เปลือก: สะท้อนกลับหมดเมื่อ \(\theta_{\text{ตกกระทบ}} \ge \theta_c\) โดย \(\sin\theta_c = \dfrac{n_{\text{เปลือก}}}{n_{\text{แกน}}}\) ต้องมี \(n_{\text{แกน}} &gt; n_{\text{เปลือก}}\) (สไลด์ 20–22) · ตัวอย่าง 11.4 (n แกน 1.60, n เปลือก 1.50) ต้องยิงด้วยมุมตกกระทบน้อยกว่า \(\approx 33.8^\circ\) จาก \(\sin\theta_1 = \sqrt{n_{\text{แกน}}^2 - n_{\text{เปลือก}}^2}\) (ตัวกลางด้านนอกเป็นอากาศ n = 1.00)</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>ตั้งค่าตามตัวอย่าง 11.4 แล้วเพิ่มมุมที่ยิงเข้า ผ่านประมาณ 33.8° แสงจะเริ่มหลุดออกที่ผนัง · เพิ่ม n เปลือกจนใกล้ n แกน มุมวิกฤตเพิ่มขึ้น ทำให้รับมุมได้แคบลง ถ้า n เปลือกเท่ากับหรือมากกว่า n แกน จะไม่เกิดการสะท้อนกลับหมด · เลือกเส้นใยโค้งแล้วลดรัศมี รังสีที่ผนังด้านนอกของส่วนโค้งตกกระทบเกือบตั้งฉากมากขึ้น จึงหลุดออกได้ทั้งที่เส้นใยตรงยังนำแสงได้</p></div>
+
+<h2 class="sec" id="dp">4. ลึกจริง-ลึกปรากฏ</h2>
+<section class="sim" aria-label="แบบจำลองความลึกจริงและความลึกปรากฏ">
+<div class="panel"><h3>มองวัตถุใต้ผิวตัวกลางจากอากาศ</h3>
+<canvas id="dpStage" role="img" aria-label="เหรียญอยู่ลึกใต้ผิวน้ำ รังสีจากเหรียญหักเหออกสู่อากาศเบนออกจากเส้นแนวฉาก เส้นประต่อย้อนกลับไปตัดกันที่ตำแหน่งภาพซึ่งตื้นกว่าเหรียญจริง"></canvas>
+<div class="readout"><div class="rx"><small>ลึกจริง s</small><b id="dpS"></b></div><div class="rv"><small>ลึกปรากฏ s′ = s·n₂/n₁</small><b id="dpSp"></b></div><div class="ra"><small>s′ ÷ s = n₂ ÷ n₁</small><b id="dpR"></b></div></div>
+<p class="hint" style="margin:8px 2px 0" aria-live="polite">ลึกปรากฏจากรังสีที่มุมที่เลือก: <b id="dpSp2"></b> · <span id="dpNote"></span></p></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 4">
+<div class="ctrl"><span style="font-weight:500">ตัวกลางที่วัตถุจมอยู่ (n₁) ตาอยู่ในอากาศ (n₂ = 1.00)</span><div class="seg" id="dpM" role="group" aria-label="ตัวกลางที่วัตถุอยู่"><button type="button" data-v="water" aria-pressed="true">น้ำ 1.333</button><button type="button" data-v="gly" aria-pressed="false">กลีเซอรีน 1.473</button><button type="button" data-v="glass" aria-pressed="false">แก้ว 1.50</button><button type="button" data-v="diamond" aria-pressed="false">เพชร 2.42</button></div></div>
+<div class="ctrl"><label for="dpSd">ความลึกจริง s <output id="dpSdo"></output></label><input id="dpSd" type="range" min="10" max="50" step="1" value="30"></div>
+<div class="ctrl"><label for="dpTh">มุมของรังสีในตัวกลาง θ₁ (0° คือมองตั้งฉาก) <output id="dpTho"></output></label><input id="dpTh" type="range" min="0" max="40" step="1" value="10"></div>
+<p class="hint" style="margin:0">\(\dfrac{s'}{s} = \dfrac{\tan\theta_1}{\tan\theta_2} \approx \dfrac{\sin\theta_1}{\sin\theta_2} = \dfrac{n_2}{n_1}\) (สมการ 11.5 สไลด์ 38) ใช้เมื่อมองตั้งฉากหรือรังสีเอียงน้อย ๆ (มุมเล็ก) · s คือความลึกจริง s′ คือความลึกปรากฏ n₁ คือตัวกลางที่วัตถุอยู่ n₂ คือตัวกลางที่ตาอยู่</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>ภาพอยู่ตื้นกว่าวัตถุจริงเสมอ เพราะแสงเบนออกจากเส้นแนวฉากเมื่อออกสู่อากาศ (สไลด์ 36) · n₁ มาก ภาพยิ่งตื้น: น้ำลึกปรากฏ ≈ 0.75 เท่า แก้ว ≈ 0.67 เท่า · ตั้งมุม θ₁ ให้น้อยใกล้ 0° ค่าจากรังสีตรงกับสูตร พอเพิ่มมุมมาก ๆ รังสีสองเส้นตัดกันที่ตำแหน่งตื้นกว่าสูตร ซึ่งแสดงว่าสูตรใช้ได้กับมุมเล็กเท่านั้น</p></div>
+
+<style>
+.rs-sim{grid-template-columns:1fr}
+.rs-sim .seg{margin-bottom:10px}
+.rs-sim canvas{border-radius:14px;background:#FBFDFF;border:2px solid #E2E8F0;cursor:default;outline-offset:2px}
+.rs-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 6px;font-size:.88rem}
+.rs-legend span{display:inline-flex;align-items:center;gap:6px}
+.rs-legend i{display:inline-block;width:22px;height:4px;border-radius:2px}
+.rs-read{grid-template-columns:repeat(4,1fr)}
+.rs-read .rf{border-color:#F59E0B}
+.rs-type{margin-top:8px;font-family:Mitr,sans-serif;font-weight:500;background:#F5F3FF;border:2px solid #7C3AED;border-radius:12px;padding:8px 12px;min-height:44px}
+.rs-ctrls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.rs-ctrls .rs-wide{grid-column:1/-1}
+.rs-pred{border:2px dashed #EC4899;border-radius:14px;padding:10px 12px;background:#FFF5FA;display:grid;gap:8px}
+.rs-pred[hidden]{display:none}
+#rsHide[aria-pressed=true]{background:#EC4899;color:#fff}
+.rs-sim .seg button,.rs-q .seg button{padding:4px 14px}
+.rs-pred .seg button{min-width:0;padding:4px 12px}
+.rs-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rs-row>span{font-weight:500;min-width:7.5em}
+.rs-fb{font-weight:500;min-height:1.6em}
+.rs-fb.good{color:#047857}.rs-fb.bad{color:#B91C1C}
+#rsTable caption{caption-side:top;text-align:left;font-family:Mitr,sans-serif;font-weight:500;padding:0 0 6px}
+#rsTable tr{transition:background-color 200ms ease}
+#rsTable tr.rs-on th,#rsTable tr.rs-on td{background:#FFF3BF;border-color:#F59E0B}
+#rsTable tr.rs-on th::before{content:"▶ ";color:#E8890C}
+.rs-q input[type=text]{font:inherit;font-family:Mitr,sans-serif;width:9em;min-height:44px;padding:4px 10px;border:2px solid var(--ink);border-radius:12px}
+.rs-sol{margin-top:10px;background:#EAFBF1;border:2px solid #0d8458;border-radius:14px;padding:10px 14px}
+.rs-sol p+p{margin-top:4px}
+@media(max-width:760px){.rs-ctrls{grid-template-columns:1fr}.rs-read{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#rsTable tr{transition:none}}
+</style>
+
+<h2 class="sec" id="rs">5. ภาพจากกระจกโค้งและเลนส์บาง</h2>
+<p>เลือกอุปกรณ์ แล้วลากลูกศร “วัตถุ” ไปทางซ้ายหรือขวา (หรือใช้แถบเลื่อน s) ดูรังสีหลัก 3 เส้นกับภาพที่เกิดทันที กระจกและเลนส์ใช้สมการเดียวกัน และใช้กฎเครื่องหมายเดียวกัน</p>
+<section class="sim rs-sim" aria-label="แบบจำลองการเกิดภาพจากกระจกโค้งและเลนส์บาง">
+<div class="panel"><h3>แผนภาพรังสีของ<span id="rsElemName">เลนส์นูน</span></h3>
+<div class="seg" id="rsDev" role="group" aria-label="เลือกอุปกรณ์"><button type="button" data-v="concM" aria-pressed="false">กระจกเว้า</button><button type="button" data-v="convM" aria-pressed="false">กระจกนูน</button><button type="button" data-v="convL" aria-pressed="true">เลนส์นูน</button><button type="button" data-v="concL" aria-pressed="false">เลนส์เว้า</button></div>
+<canvas id="rsStage" tabindex="0" role="img" aria-label="แผนภาพรังสี วัตถุเป็นลูกศรสีส้มทางซ้ายของกระจกหรือเลนส์ซึ่งอยู่กลางภาพ รังสีหลัก 3 เส้นจากปลายวัตถุไปพบกันเป็นภาพสีม่วง ภาพเสมือนวาดด้วยเส้นประ ลากวัตถุหรือกดลูกศรซ้ายขวาเพื่อเลื่อนวัตถุ"></canvas>
+<div class="rs-legend" aria-label="ความหมายของสีรังสี"><span><i style="background:#E11D48"></i><span id="rsRay1">① ขนานแกน</span></span><span><i style="background:#2563EB"></i><span id="rsRay2">② ผ่าน F</span></span><span><i style="background:#0D8458"></i><span id="rsRay3">③ ผ่านจุดกึ่งกลาง</span></span><span><i style="background:repeating-linear-gradient(90deg,#64748B 0 5px,transparent 5px 9px)"></i>ส่วนต่อของรังสี (ภาพเสมือน)</span></div>
+<div class="readout rs-read"><div class="rx"><small>ระยะวัตถุ s</small><b id="rsS"></b></div><div class="rv"><small>ระยะภาพ s′</small><b id="rsSp"></b></div><div class="rf"><small>ความยาวโฟกัส f</small><b id="rsF"></b></div><div class="ra"><small>กำลังขยาย m</small><b id="rsM"></b></div></div>
+<p class="rs-type" id="rsType" aria-live="polite"></p>
+</div>
+<div class="panel ctrls rs-ctrls" aria-label="ปรับค่าแบบจำลอง">
+<div class="ctrl"><label for="rsSlF">ความยาวโฟกัส f <output id="rsSlFo"></output></label><input id="rsSlF" type="range" min="5" max="20" step="1" value="10"><p class="hint" style="margin:0">เครื่องหมายของ f ขึ้นกับอุปกรณ์: กระจกเว้า/เลนส์นูน f เป็นบวก · กระจกนูน/เลนส์เว้า f เป็นลบ</p></div>
+<div class="ctrl"><label for="rsSlS">ระยะวัตถุ s <output id="rsSlSo"></output></label><input id="rsSlS" type="range" min="0.5" max="32" step="0.5" value="25"><p class="hint" style="margin:0">ทุกค่าเป็นเซนติเมตร (cm) ลองวางวัตถุที่ F และ 2F (หรือ C) พอดี</p></div>
+<div class="rs-wide"><p class="hint" style="margin:0">คำนวณจาก <b class="nw">1/f = 1/s + 1/s′</b> และ <b class="nw">m = −s′/s</b> · s′ เป็นบวก = ภาพจริง (หลังเลนส์ / หน้ากระจก) · s′ เป็นลบ = ภาพเสมือน (หน้าเลนส์ / หลังกระจก) · m เป็นลบ = หัวกลับ, m เป็นบวก = หัวตั้ง</p></div>
+<div class="rs-wide"><button type="button" class="btn btn-outline" id="rsHide" aria-pressed="false" aria-controls="rsPred">ทายก่อนดูภาพ</button></div>
+<div class="rs-pred rs-wide" id="rsPred" hidden>
+<p style="margin:0"><b>ทายก่อน</b> ภาพและค่า s′ ถูกซ่อนไว้ แตะบนแผนภาพเพื่อปักหมุดตำแหน่งที่คิดว่าภาพจะเกิด แล้วเลือกชนิดภาพ</p>
+<div class="rs-row"><span>จริงหรือเสมือน</span><div class="seg" id="rsGKind" role="group" aria-label="ทายว่าเป็นภาพจริงหรือภาพเสมือน"><button type="button" data-v="real" aria-pressed="false">ภาพจริง</button><button type="button" data-v="virt" aria-pressed="false">ภาพเสมือน</button></div></div>
+<div class="rs-row"><span>หัวตั้งหรือหัวกลับ</span><div class="seg" id="rsGOri" role="group" aria-label="ทายว่าภาพหัวตั้งหรือหัวกลับ"><button type="button" data-v="up" aria-pressed="false">หัวตั้ง</button><button type="button" data-v="down" aria-pressed="false">หัวกลับ</button></div></div>
+<div class="rs-row"><span>ขนาดภาพ</span><div class="seg" id="rsGSize" role="group" aria-label="ทายขนาดภาพ"><button type="button" data-v="big" aria-pressed="false">ขยาย</button><button type="button" data-v="small" aria-pressed="false">ย่อ</button><button type="button" data-v="same" aria-pressed="false">เท่าวัตถุ</button></div></div>
+<div class="rs-row"><button type="button" class="btn btn-primary" id="rsReveal" aria-expanded="false">แสดงคำตอบ</button></div>
+<p class="rs-fb" id="rsPredFb" aria-live="polite"></p>
+<p class="hint" style="margin:0">เมื่อเลื่อนวัตถุหรือเปลี่ยนอุปกรณ์ ภาพจะถูกซ่อนใหม่ ให้ทายรอบต่อไปได้เลย</p>
+</div>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>ภาพเกิดตรงจุดที่รังสีหลักตัดกันจริง (ภาพจริง) หรือตรงที่ส่วนต่อของรังสีตัดกัน (ภาพเสมือน เส้นประ) · กระจกเว้ากับเลนส์นูนให้ภาพเหมือนกันทุกช่วง ต่างกันแค่ภาพจริงของกระจกอยู่<b>หน้ากระจก</b> แต่ภาพจริงของเลนส์อยู่<b>หลังเลนส์</b> · กระจกนูนและเลนส์เว้าให้ภาพเสมือน หัวตั้ง ย่อ เสมอ · วางวัตถุที่ F พอดี รังสีออกไปขนานกัน ไม่เกิดภาพ</p></div>
+
+<h3 style="margin-top:22px">ตารางสรุปชนิดภาพ (แถวที่ไฮไลต์ = ตำแหน่งวัตถุตอนนี้)</h3>
+<div class="table-scroll" style="margin-top:8px"><table class="data fit" id="rsTable"></table></div>
+
+<h3 style="margin-top:22px">โจทย์สุ่ม: คำนวณแล้วตรวจกับแบบจำลอง</h3>
+<div class="problem rs-q" id="rsQuiz">
+<h4>คำนวณหาภาพ</h4>
+<p id="rsQText"></p>
+<div class="rs-row" style="margin-top:10px"><label for="rsQIn" style="font-weight:500">s′ =</label><input type="text" id="rsQIn" inputmode="decimal" autocomplete="off" placeholder="เช่น −6.5"><span>cm</span></div>
+<div class="rs-row" style="margin-top:8px"><span>ชนิดภาพ</span><div class="seg" id="rsQKind" role="group" aria-label="เลือกชนิดภาพ"><button type="button" data-v="real" aria-pressed="false">ภาพจริง</button><button type="button" data-v="virt" aria-pressed="false">ภาพเสมือน</button></div></div>
+<div class="rs-row" style="margin-top:8px"><span>ขนาดภาพ</span><div class="seg" id="rsQSize" role="group" aria-label="เลือกขนาดภาพ"><button type="button" data-v="big" aria-pressed="false">ขยาย</button><button type="button" data-v="small" aria-pressed="false">ย่อ</button><button type="button" data-v="same" aria-pressed="false">เท่าวัตถุ</button></div></div>
+<div class="q-actions"><button type="button" class="btn btn-primary" id="rsQCheck">ตรวจคำตอบ</button><button type="button" class="btn btn-outline" id="rsQShow">ดูวิธีทำและแบบจำลอง</button><button type="button" class="btn btn-outline" id="rsQNew">โจทย์ใหม่</button></div>
+<p class="rs-fb" id="rsQFb" aria-live="polite" style="margin-top:8px"></p>
+<div class="rs-sol" id="rsQSol" hidden></div>
+<p class="hint" style="margin-top:8px;color:var(--muted)">ใช้สมการ 1/f = 1/s + 1/s′ เหมือนกันทั้งกระจกและเลนส์ ใส่ f เป็นลบสำหรับกระจกนูนและเลนส์เว้า</p>
+</div>
+
+<h2 class="sec" id="mx">6. แสงสี แผ่นกรองแสง ปริซึมและรุ้ง</h2>
+<h3 id="mx1" style="font-family:Mitr;font-weight:500;margin:6px 0 10px">6.1 การผสมแสงสี</h3>
+<section class="sim" aria-label="แบบจำลองการผสมแสงสีปฐมภูมิ">
+<div class="panel"><h3>แสงสีแดง เขียว น้ำเงิน ซ้อนกัน</h3>
+<canvas id="mxStage" role="img" aria-label="วงกลมแสงสีแดง เขียว น้ำเงิน ซ้อนกันบนพื้นดำ ส่วนที่ซ้อนกันเกิดสีเหลือง น้ำเงินเขียว แดงม่วง และส่วนกลางเป็นสีขาว ด้านขวาเป็นช่องแสดงสีที่ผสมได้"></canvas>
+<div class="readout" style="grid-template-columns:1fr 1fr"><div class="rx"><small>สีที่ได้เมื่อรวมทั้งสามสี</small><b id="mxName"></b></div><div class="rv"><small>ความเข้มแดง : เขียว : น้ำเงิน</small><b id="mxRGB"></b></div></div></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 5.1">
+<div class="ctrl"><label for="mxR">แสงสีแดง <output id="mxRo"></output></label><input id="mxR" type="range" min="0" max="100" step="5" value="100" style="accent-color:#DC2626"></div>
+<div class="ctrl"><label for="mxG">แสงสีเขียว <output id="mxGo"></output></label><input id="mxG" type="range" min="0" max="100" step="5" value="100" style="accent-color:#16A34A"></div>
+<div class="ctrl"><label for="mxB">แสงสีน้ำเงิน <output id="mxBo"></output></label><input id="mxB" type="range" min="0" max="100" step="5" value="100" style="accent-color:#2563EB"></div>
+<div class="ctrl"><span style="font-weight:500">เลือกชุดสีสำเร็จรูป</span><div class="seg" id="mxPre" role="group" aria-label="ชุดสีสำเร็จรูป"><button type="button" data-v="0" aria-pressed="false">ปิดทุกสี</button><button type="button" data-v="3" aria-pressed="false">แดง+เขียว</button><button type="button" data-v="6" aria-pressed="false">เขียว+น้ำเงิน</button><button type="button" data-v="5" aria-pressed="false">แดง+น้ำเงิน</button><button type="button" data-v="7" aria-pressed="false">ทั้งสามสี</button></div></div>
+<p class="hint" style="margin:0">แสงสีปฐมภูมิ: แดง เขียว น้ำเงิน · แดง + เขียว = เหลือง · เขียว + น้ำเงิน = น้ำเงินเขียว · แดง + น้ำเงิน = แดงม่วง · ทั้งสามสี = ขาว (รูป 11.47 สไลด์ 89)</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>ปิดสีหนึ่งสี ส่วนที่เหลือซ้อนกันได้สีรอง · ลดความเข้มของทั้งสามสีลงพร้อมกัน สีขาวจะเปลี่ยนเป็นสีเทา · แสงสีเติมเต็ม เช่น น้ำเงิน + เหลือง (เหลืองคือแดง + เขียว) รวมกันได้แสงขาว</p></div>
+
+<h3 id="fl" style="font-family:Mitr;font-weight:500;margin:22px 0 10px">6.2 แผ่นกรองแสงและสีของวัตถุ</h3>
+<section class="sim" aria-label="แบบจำลองแผ่นกรองแสงและสีของวัตถุ">
+<div class="panel"><h3>แสงที่ผ่านแผ่นกรอง หรือสะท้อนจากวัตถุ</h3>
+<canvas id="flStage" role="img" aria-label="แสงสีจากแหล่งกำเนิดผ่านแผ่นกรองแสง หรือตกกระทบวัตถุสีแล้วสะท้อนเข้าตา สีของแสงที่ออกมาแสดงด้วยลำแสงด้านขวา"></canvas>
+<div class="readout" style="grid-template-columns:1fr 1fr"><div class="rx"><small>สีที่ได้</small><b id="flRes"></b></div><div class="rv"><small>สรุป</small><b id="flEq" style="font-size:.9rem"></b></div></div>
+<table class="data" style="min-width:0;margin-top:8px"><thead><tr><th scope="col">แสงสีปฐมภูมิ</th><th scope="col">อยู่ในแสงที่ตกกระทบ</th><th scope="col">ผลที่เกิดกับแสงนั้น</th></tr></thead><tbody id="flTbl"></tbody></table></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 5.2">
+<div class="ctrl"><span style="font-weight:500">เลือกดู</span><div class="seg" id="flMode" role="group" aria-label="เลือกโหมด"><button type="button" data-v="filter" aria-pressed="true">แผ่นกรองแสง</button><button type="button" data-v="obj" aria-pressed="false">วัตถุสีทึบ (สารสี)</button></div></div>
+<div class="ctrl"><span style="font-weight:500">สีของแสงที่ตกกระทบ</span><div class="seg" id="flL" role="group" aria-label="สีของแสงที่ตกกระทบ"><button type="button" data-v="7" aria-pressed="true">ขาว</button><button type="button" data-v="1" aria-pressed="false">แดง</button><button type="button" data-v="2" aria-pressed="false">เขียว</button><button type="button" data-v="4" aria-pressed="false">น้ำเงิน</button><button type="button" data-v="3" aria-pressed="false">เหลือง</button><button type="button" data-v="5" aria-pressed="false">แดงม่วง</button><button type="button" data-v="6" aria-pressed="false">น้ำเงินเขียว</button></div></div>
+<div class="ctrl"><span id="flCh" style="font-weight:500">สีของแผ่นกรองแสง</span><div class="seg" id="flC" role="group" aria-labelledby="flCh"><button type="button" data-v="7" aria-pressed="false">ขาว</button><button type="button" data-v="0" aria-pressed="false">ดำ</button><button type="button" data-v="1" aria-pressed="true">แดง</button><button type="button" data-v="2" aria-pressed="false">เขียว</button><button type="button" data-v="4" aria-pressed="false">น้ำเงิน</button><button type="button" data-v="3" aria-pressed="false">เหลือง</button><button type="button" data-v="5" aria-pressed="false">แดงม่วง</button><button type="button" data-v="6" aria-pressed="false">น้ำเงินเขียว</button></div></div>
+<p class="hint" style="margin:0">แผ่นกรองแสงสียอมให้แสงบางสีผ่านและกั้นสีอื่นไว้ (สไลด์ 92–97) · วัตถุมีสารสีดูดกลืนแสงบางสีและสะท้อนสีที่เหลือ (สไลด์ 92–97) · ตัวอย่างตามตาราง 11.3 สารสีเหลืองดูดกลืนน้ำเงิน สะท้อนแดงและเขียว จึงเห็นเป็นสีเหลือง</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>แสงขาวผ่านแผ่นแดง ได้แสงแดง · แสงแดงผ่านแผ่นเขียว ไม่มีแสงผ่าน (มืด) · วัตถุสีเหลืองในแสงน้ำเงิน ดูดกลืนหมด จึงเห็นเป็นสีดำ · วัตถุสีขาวสะท้อนทุกสี จึงเห็นเป็นสีเดียวกับแสงที่ตกกระทบ · วัตถุสีดำดูดกลืนทุกสี ไม่เห็นแสงสะท้อน</p></div>
+
+<h3 id="pz" style="font-family:Mitr;font-weight:500;margin:22px 0 10px">6.3 การกระจายแสงผ่านปริซึม</h3>
+<section class="sim" aria-label="แบบจำลองการกระจายแสงผ่านปริซึม">
+<div class="panel"><h3>แสงขาวผ่านปริซึมแก้ว</h3>
+<canvas id="pzStage" role="img" aria-label="แสงขาวตกกระทบปริซึมสามเหลี่ยมด้านซ้าย แล้วแยกเป็นแถบสีบนฉากด้านขวา แสงสีแดงเบนน้อยที่สุดอยู่ด้านบน แสงสีม่วงเบนมากที่สุดอยู่ด้านล่าง"></canvas>
+<table class="data" style="min-width:0;margin-top:8px"><thead><tr><th scope="col">สี</th><th scope="col">n ของแก้ว</th><th scope="col">มุมหักเหที่ผิวแรก</th><th scope="col">มุมเบี่ยงเบนรวม</th></tr></thead><tbody><tr><th scope="row">ม่วง (400 nm)</th><td id="pzNv"></td><td id="pzTv"></td><td id="pzDv"></td></tr><tr><th scope="row">แดง (700 nm)</th><td id="pzNr"></td><td id="pzTr"></td><td id="pzDr"></td></tr></tbody></table>
+<p class="hint" style="margin:8px 2px 0">ม่วงกับแดงเบนต่างกัน <b id="pzSp"></b> <span id="pzNote" style="color:#B45309"></span></p></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 5.3">
+<div class="ctrl"><span style="font-weight:500">แสงที่ใช้</span><div class="seg" id="pzLight" role="group" aria-label="แสงที่ใช้"><button type="button" data-v="w" aria-pressed="true">แสงขาว</button><button type="button" data-v="650" aria-pressed="false">แดง 650 nm</button><button type="button" data-v="530" aria-pressed="false">เขียว 530 nm</button><button type="button" data-v="410" aria-pressed="false">ม่วง 410 nm</button></div></div>
+<div class="ctrl"><label for="pzI">มุมตกกระทบที่ผิวแรก <output id="pzIo"></output></label><input id="pzI" type="range" min="30" max="65" step="1" value="45"></div>
+<p class="hint" style="margin:0">แสงขาวมีหลายสี แก้วมีดรรชนีหักเหต่างกันสำหรับแต่ละสี (ม่วงมากกว่าแดง) จึงหักเหต่างกัน เรียกว่าการกระจายแสง (สไลด์ 23–24) · ตัวอย่างในสไลด์: ตกกระทบแก้วคราวน์ 30.0° มุมหักเหของสีม่วง 19.1° สีแดง 19.3° · แบบจำลองใช้ปริซึมหน้าตัดสามเหลี่ยมหน้าจั่ว (มุมยอด 50° เท่ากับในหน้าสรุป) และให้ \(n\) ขึ้นกับความยาวคลื่นแบบง่าย \(n = A + \dfrac{B}{\lambda^2}\) (สูตรโคชี)</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>แสงสีแดงเบนน้อยที่สุดอยู่ด้านบน แสงสีม่วงเบนมากที่สุดอยู่ด้านล่าง · ตั้งมุมตกกระทบ 30° ตรวจมุมหักเหที่ผิวแรกของม่วง (19.1°) และแดง (19.3°) ให้ตรงกับสไลด์ · เลือกแสงสีเดียว ลำแสงไม่แยกเป็นสี (แสงสีเดียวมี n ค่าเดียว) · มุมตกกระทบที่ผิวแรกน้อย ๆ แสงสีม่วงอาจเกิดการสะท้อนกลับหมดที่ผิวที่สองและไม่ออกจากปริซึม</p></div>
+
+<h3 id="rb" style="font-family:Mitr;font-weight:500;margin:22px 0 10px">6.4 รุ้งจากหยดน้ำ</h3>
+<section class="sim" aria-label="แบบจำลองการเกิดรุ้งจากหยดน้ำ">
+<div class="panel"><h3>เส้นทางแสงในหยดน้ำ และมุมที่ตามองเห็น</h3>
+<canvas id="rbStage" role="img" aria-label="แสงอาทิตย์หักเหเข้าหยดน้ำ สะท้อนภายในหยด แล้วหักเหออก แสงสีม่วงเบนมากกว่าแสงสีแดง กราฟแสดงมุมที่มองเห็นเทียบกับมุมตกกระทบบนหยด จุดสูงสุดของกราฟคือมุมของรุ้ง"></canvas>
+<table class="data" style="min-width:0;margin-top:8px"><thead><tr><th scope="col">สี</th><th scope="col">มุมของรุ้ง</th><th scope="col">มุมที่ i ปัจจุบัน</th></tr></thead><tbody><tr><th scope="row">แดง</th><td id="rbMinR"></td><td id="rbCurR"></td></tr><tr><th scope="row">ม่วง</th><td id="rbMinV"></td><td id="rbCurV"></td></tr></tbody></table>
+<p class="hint" style="margin:8px 2px 0" aria-live="polite" id="rbTop"></p></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 5.4">
+<div class="ctrl"><span style="font-weight:500">ชนิดของรุ้ง</span><div class="seg" id="rbK" role="group" aria-label="ชนิดของรุ้ง"><button type="button" data-v="1" aria-pressed="true">ปฐมภูมิ (สะท้อน 1 ครั้ง)</button><button type="button" data-v="2" aria-pressed="false">ทุติยภูมิ (สะท้อน 2 ครั้ง)</button></div></div>
+<div class="ctrl"><label for="rbI">มุมตกกระทบบนหยดน้ำ i <output id="rbIo"></output></label><input id="rbI" type="range" min="20" max="89" step="1" value="59"></div>
+<p class="hint" style="margin:0">แสงอาทิตย์หักเหเข้าหยดน้ำ สะท้อนภายในหยดแล้วหักเหออก หยดน้ำทำหน้าที่คล้ายปริซึม (สไลด์ 104–109) · แสงสีม่วงเข้มที่สุดเมื่อทำมุม 40.8° กับแนวแสงอาทิตย์เดิม แสงสีแดง 42.5° ผู้สังเกตเห็นแดงอยู่ด้านบน ม่วงอยู่ด้านล่าง แต่ละสีมาจากหยดน้ำคนละหยด · แบบจำลองใช้ n ของน้ำที่ขึ้นกับความยาวคลื่นแบบง่าย โดยปรับให้ได้มุม 42.5° และ 40.8° ตามสไลด์ (n ที่ 589 nm ≈ 1.333)</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>เลื่อน i ไปที่ราว 59° ซึ่งเป็นจุดสูงสุดของกราฟ มุมที่มองเห็นเกือบไม่เปลี่ยนเมื่อ i เปลี่ยนเล็กน้อย แสงจึงรวมกันแรงที่มุมนี้ นี่คือมุมของรุ้ง (แดง 42.5° ม่วง 40.8°) · ม่วงเบนมากกว่าแดง จึงมีมุมรุ้งน้อยกว่า ม่วงอยู่ด้านในของรุ้ง · รุ้งทุติยภูมิ (สะท้อน 2 ครั้ง) อยู่ที่มุมประมาณ 50°–53° และสีสลับกับรุ้งปฐมภูมิ (ค่านี้คำนวณจากแบบจำลอง ไม่ได้ระบุในสไลด์) · มุมคงที่รอบแนวสายตา จึงเห็นรุ้งเป็นส่วนโค้งวงกลม</p></div>
+
+<div class="note extra" style="margin-top:20px"><p class="note-title">คำอธิบายเพิ่มเติม</p><p>แบบจำลองส่วนนี้สร้างขึ้นใหม่ ไม่ได้อยู่ในเอกสารของครู ใช้กฎและสมการตามสไลด์: กฎการสะท้อน กฎของสเนลล์ มุมวิกฤต และลึกจริง-ลึกปรากฏสำหรับมุมเล็ก แบบจำลองเรื่องแสงสีใช้สีปฐมภูมิ 3 สีแบบอุดมคติ (แผ่นกรองและสารสีผ่านหรือสะท้อนครบหรือไม่ผ่านเลยแต่ละสีปฐมภูมิ) ค่า n ที่ขึ้นกับความยาวคลื่นของแก้วและน้ำเป็นสูตรโคชีแบบง่ายที่ปรับให้สอดคล้องกับตัวเลขในสไลด์ ส่วนสีที่แสดงบนจอเป็นสีโดยประมาณ</p></div>
+
+<div class="note extra" style="margin-top:14px"><p class="note-title">คำอธิบายเพิ่มเติม</p><p>แบบจำลองนี้สร้างขึ้นใหม่ ไม่ได้อยู่ในเอกสารของครู วาดแบบกระจกและเลนส์บาง (รังสีหักเหหรือสะท้อนที่เส้นกลางของอุปกรณ์) ระยะในแนวตั้งขยายให้เห็นชัด จึงไม่ได้ใช้มาตราส่วนเดียวกับแนวนอน กำลังขยายใช้รูป m = −s′/s เพื่อให้ m เป็นลบเมื่อภาพหัวกลับ</p></div>
+
+
+</main>
+<script defer src="../../js/geo-sim.js"></script>
+<script defer src="../../js/ray-sim.js"></script>
+<script defer src="../../js/math.js"></script>
+<script>(function () {
+  var inner = window.frameElement && window.frameElement.id === 'lesson';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    if (inner && a.matches('.back')) { e.preventDefault(); window.parent.closeLesson(); return; }
+    if (a.matches('a.ch')) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.id = 'lesson';
+      f.title = 'บทเรียน';
+      f.src = a.getAttribute('href');
+      f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:10';
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(f);
+    }
+  });
+  window.closeLesson = function () {
+    var f = document.getElementById('lesson');
+    if (f) f.remove();
+    document.body.style.overflow = '';
+  };
+})();</script></body></html>
