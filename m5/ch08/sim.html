@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บทที่ 8 แบบจำลอง | ฟิสิกส์กับครูศุวนันท์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../lesson.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head><body style="--c:#FF5A5F"><main>
+<header class="lhead"><div>
+<div class="crumb"><span class="pill c">ม.5 บทที่ 8</span><span class="pill">แบบจำลอง</span></div>
+<h1><span class="nw">การเคลื่อนที่แบบ</span><wbr><span class="nw">ฮาร์มอนิก</span><wbr><span class="nw">อย่างง่าย</span></h1><p>ปรับแอมพลิจูด ความถี่ และเฟสเริ่มต้น แล้วดูการสั่นของมวลติดสปริงกับกราฟ x, v, a ไปพร้อมกัน</p>
+<nav class="part-nav" aria-label="ส่วนของบทที่ 8"><a href="summary.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c5-2 9-1 12 2 3-3 7-4 12-2v19c-5-2-9-1-12 2-3-3-7-4-12-2ZM16 9v19"/></svg>สรุปและสูตร</a><span aria-current="page"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M13 11l8 5-8 5Z" fill="#fff"/></svg>แบบจำลอง</span><a href="practice.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M10 16l4 4 8-9"/></svg>แบบฝึกหัด</a></nav></div>
+<img src="../../assets/thumb.png" alt="การ์ตูนครูยกนิ้วให้กำลังใจ"></header>
+<section class="sim" style="margin-top:22px" aria-label="แบบจำลองการเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย">
+<div class="panel"><h3>มวลติดสปริง กับจุดบนวงกลมอ้างอิง</h3>
+<canvas id="stage" role="img" aria-label="มวลติดสปริงเคลื่อนที่กลับไปกลับมาผ่านตำแหน่งสมดุล ตรงกับเงาของจุดที่เคลื่อนที่บนวงกลมรัศมี A ลูกศรสีเขียวคือความเร็ว ลูกศรสีชมพูคือความเร่ง"></canvas>
+<div class="readout" aria-live="off">
+<div class="rx"><small>การกระจัด x</small><b id="rx">0</b></div>
+<div class="rv"><small>ความเร็ว v</small><b id="rv">0</b></div>
+<div class="ra"><small>ความเร่ง a</small><b id="ra">0</b></div></div></div>
+<div class="panel"><h3>กราฟ x, v, a กับเวลา (2 คาบ)</h3>
+<canvas id="graph" role="img" aria-label="กราฟการกระจัด ความเร็ว และความเร่ง กับเวลา ช่วงสองคาบ จุดวงกลมบอกค่าที่เวลาปัจจุบัน"></canvas></div>
+</section>
+<section class="sim" style="margin-top:16px">
+<div class="panel ctrls" aria-label="ปรับค่า">
+<div class="ctrl"><label for="A">แอมพลิจูด A <output id="oA">0.20 m</output></label><input id="A" type="range" min="0.05" max="0.30" step="0.01" value="0.20"></div>
+<div class="ctrl"><label for="f">ความถี่ f <output id="of">0.50 Hz</output></label><input id="f" type="range" min="0.20" max="1.50" step="0.05" value="0.50"></div>
+<div class="ctrl"><span style="font-weight:500">เฟสเริ่มต้น \(\varnothing\)</span><div class="seg" role="group" aria-label="เฟสเริ่มต้น">
+<button type="button" data-p="0" aria-pressed="true">0</button><button type="button" data-p="0.5" aria-pressed="false">\(\tfrac{\pi}{2}\)</button><button type="button" data-p="1" aria-pressed="false">\(\pi\)</button><button type="button" data-p="1.5" aria-pressed="false">\(\tfrac{3\pi}{2}\)</button></div></div>
+<div class="play"><button id="play" class="btn btn-primary" type="button" aria-pressed="false">เล่น</button><button id="step" class="btn btn-outline" type="button">เดินทีละ ⅛ คาบ</button><button id="reset" class="btn btn-outline" type="button">เริ่มใหม่</button></div>
+</div>
+<div class="panel"><h3>ค่าที่คำนวณได้</h3>
+<table class="data" style="min-width:0"><tbody>
+<tr><th scope="row">เวลา \(t\)</th><td id="rt"></td></tr>
+<tr><th scope="row">คาบ \(T = 1/f\)</th><td id="rT"></td></tr>
+<tr><th scope="row">\(\omega = 2\pi f\)</th><td id="rw"></td></tr>
+<tr><th scope="row">\(v_{max} = A\omega\)</th><td id="rvm"></td></tr>
+<tr><th scope="row">\(a_{max} = A\omega^2\)</th><td id="ram"></td></tr></tbody></table></div>
+</section>
+<div class="note extra" style="margin-top:20px"><p class="note-title">คำอธิบายเพิ่มเติม</p>
+<p>แบบจำลองนี้สร้างขึ้นใหม่ ไม่ได้อยู่ในเอกสารของครู คำนวณจาก \(x = A\sin(\omega t + \varnothing)\) (สไลด์ 15), \(v = A\omega\cos(\omega t + \varnothing)\) (สไลด์ 23), \(a = -A\omega^2\sin(\omega t + \varnothing)\) (สไลด์ 29) และ \(\omega = 2\pi f\) (สไลด์ 13)</p>
+<p>ลองสังเกต: ที่ตำแหน่งสมดุล ความเร็วมีขนาดมากที่สุดและความเร่งเป็นศูนย์ ส่วนที่ปลายทั้งสองข้าง ความเร็วเป็นศูนย์และความเร่งมีขนาดมากที่สุด โดยชี้เข้าหาตำแหน่งสมดุลเสมอ</p></div>
+</main>
+<script defer src="../../js/shm-sim.js"></script>
+<script defer src="../../js/math.js"></script>
+</body></html>
