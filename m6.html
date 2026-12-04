@@ -11,4 +11,26 @@
 <ol class="grid"><li><div class="ch soon" style="--c:#8E5CFF"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 14v14M10 28h12M16 14l-5 14M16 14l5 14"/><path d="M11 8a7 7 0 0 1 10 0M8 5a11 11 0 0 1 16 0"/><circle cx="16" cy="13" r="2"/></svg></span><span><span class="num">บทที่ 18</span><b>คลื่นแม่เหล็กไฟฟ้า</b><span class=soon-tag>เร็ว ๆ นี้</span></span></div></li><li><div class="ch soon" style="--c:#C45CF0"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="2.5" fill="#2563EB"/><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(-60 16 16)"/></svg></span><span><span class="num">บทที่ 19</span><b>ฟิสิกส์อะตอม</b><span class=soon-tag>เร็ว ๆ นี้</span></span></div></li><li><div class="ch soon" style="--c:#FF5CB8"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="13" r="4" fill="#EC4899"/><circle cx="19" cy="13" r="4" fill="#2563EB"/><circle cx="16" cy="18" r="4" fill="#F59E0B"/><path d="M4 28l3-3M28 28l-3-3M4 4l3 3M28 4l-3 3"/></svg></span><span><span class="num">บทที่ 20</span><b>ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค</b><span class=soon-tag>เร็ว ๆ นี้</span></span></div></li></ol>
 </section>
 <aside class="cheer"><img src="assets/thumb.png" alt="การ์ตูนครูยกนิ้วให้กำลังใจ"><p>ค่อย ๆ เรียนทีละบท<br>ครูเป็นกำลังใจให้นะคะ</p></aside>
-</main><script src="js/frame.js"></script></body></html>
+</main><script>(function () {
+  var inner = window.frameElement && window.frameElement.id === 'lesson';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    if (inner && a.matches('.back')) { e.preventDefault(); window.parent.closeLesson(); return; }
+    if (a.matches('a.ch')) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.id = 'lesson';
+      f.title = 'บทเรียน';
+      f.src = a.getAttribute('href');
+      f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:10';
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(f);
+    }
+  });
+  window.closeLesson = function () {
+    var f = document.getElementById('lesson');
+    if (f) f.remove();
+    document.body.style.overflow = '';
+  };
+})();</script></body></html>
