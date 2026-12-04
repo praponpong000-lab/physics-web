@@ -156,7 +156,7 @@ canvas{display:block;width:100%;touch-action:pan-y}
 table.data.fit{min-width:0;font-size:.92rem}table.data.fit th,table.data.fit td{padding:6px 8px}.body .table-scroll{max-width:100%}
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .dgrid>div{display:flex;flex-direction:column;gap:6px}
-.dgrid svg{width:100%;height:auto;display:block}
+.dgrid img{width:100%;height:auto;display:block;border-radius:12px;border:2px solid var(--ink)}
 .dgrid p{margin:0;font-size:.92rem;line-height:1.6}
 .dgrid b{display:block;font-family:Mitr;font-weight:500;font-size:1.15rem;color:var(--c)}
 @media (max-width:560px){.dgrid{grid-template-columns:1fr;gap:12px}.dgrid>div{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:12px}}
