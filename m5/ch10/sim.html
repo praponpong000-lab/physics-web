@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บทที่ 10 แบบจำลอง | ฟิสิกส์กับครูสุวนันท์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="../../style.css?v=2"><link rel="stylesheet" href="../../lesson.css?v=4">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head><body style="--c:#FF9F1C"><main>
+<a class="back" href="../../m5.html">‹ บทเรียน ม.5 ทั้งหมด</a>
+<header class="lhead"><div>
+<div class="crumb"><span class="pill c">ม.5 บทที่ 10</span><span class="pill">แบบจำลอง</span></div>
+<h1>แสงเชิงคลื่น</h1><p>แบบจำลอง 3 แบบ เรียงตามเนื้อหาในสไลด์: การแทรกสอดผ่านสลิตคู่ การเลี้ยวเบนผ่านสลิตเดี่ยว และเกรตติง</p>
+<nav class="part-nav" aria-label="ส่วนของบทที่ 10"><a href="summary.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c5-2 9-1 12 2 3-3 7-4 12-2v19c-5-2-9-1-12 2-3-3-7-4-12-2ZM16 9v19"/></svg>สรุปและสูตร</a><span aria-current="page"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M13 11l8 5-8 5Z" fill="#fff"/></svg>แบบจำลอง</span><a href="practice.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M10 16l4 4 8-9"/></svg>แบบฝึกหัด</a></nav></div>
+<img src="../../assets/thumb.png" alt="การ์ตูนครูยกนิ้วให้กำลังใจ"></header>
+
+<h2 class="sec" id="ds">1. การแทรกสอดผ่านสลิตคู่</h2>
+<section class="sim" aria-label="แบบจำลองการแทรกสอดของแสงผ่านสลิตคู่">
+<div class="panel"><h3>ภาพบนฉาก และกราฟความเข้มแสง</h3>
+<canvas id="dsStage" role="img" aria-label="แถบด้านบนคือภาพบนฉาก มีแถบสว่างและแถบมืดสลับกัน ด้านล่างคือกราฟความเข้มแสงตามตำแหน่ง x เป็นมิลลิเมตร เส้นประบอกอันดับของแถบสว่าง"></canvas>
+<div class="readout"><div class="rx"><small>ระยะห่างแถบ Δx</small><b id="dsDx"></b></div><div class="rv"><small>แถบสว่างที่ 1</small><b id="dsB1"></b></div><div class="ra"><small>แถบมืดที่ 1</small><b id="dsD1"></b></div></div></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 1">
+<div class="ctrl"><label for="dsL">ความยาวคลื่น λ <output id="dsLo"></output> <span id="dsCol" class="hint"></span></label><input id="dsL" type="range" min="400" max="700" step="10" value="600"></div>
+<div class="ctrl"><label for="dsD">ระยะห่างระหว่างช่อง d <output id="dsDo"></output></label><input id="dsD" type="range" min="0.10" max="0.50" step="0.05" value="0.20"></div>
+<div class="ctrl"><label for="dsS">ระยะสลิตถึงฉาก L <output id="dsSo"></output></label><input id="dsS" type="range" min="1" max="3" step="0.1" value="1.5"></div>
+<p class="hint" style="margin:0">คำนวณจาก \(\Delta x = \dfrac{\lambda L}{d}\) (สรุปจาก \(d\,\dfrac{x}{L} = n\lambda\) ในสไลด์ 12) ตำแหน่ง x นับจากกึ่งกลางแถบสว่างกลาง</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>แถบสว่างทุกแถบสว่างเท่ากันและห่างเท่ากัน (เอกสารหน้า 3) · เปลี่ยนจากแสงสีเขียวเป็นสีแดง แถบกว้างขึ้น · เพิ่ม d แถบแคบลง (สไลด์ 7) · แถบมืดที่ 1 อยู่กึ่งกลางระหว่างแถบสว่างกลางกับแถบสว่างที่ 1</p></div>
+
+<h2 class="sec" id="ss">2. การเลี้ยวเบนผ่านสลิตเดี่ยว</h2>
+<section class="sim" aria-label="แบบจำลองการเลี้ยวเบนของแสงผ่านสลิตเดี่ยว">
+<div class="panel"><h3>ภาพบนฉาก และกราฟความเข้มแสง</h3>
+<canvas id="ssStage" role="img" aria-label="แถบด้านบนคือภาพบนฉาก แถบสว่างกลางกว้างและสว่างที่สุด ด้านล่างคือกราฟความเข้มแสง เส้นประบอกตำแหน่งแถบมืด"></canvas>
+<div class="readout" style="grid-template-columns:1fr 1fr"><div class="rx"><small>แถบมืดที่ 1 ห่างจากกลาง</small><b id="ssX1"></b></div><div class="rv"><small>ความกว้างแถบสว่างกลาง</small><b id="ssW"></b></div></div></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 2">
+<div class="ctrl"><label for="ssL">ความยาวคลื่น λ <output id="ssLo"></output> <span id="ssCol" class="hint"></span></label><input id="ssL" type="range" min="400" max="700" step="10" value="600"></div>
+<div class="ctrl"><label for="ssA">ความกว้างของสลิต a <output id="ssAo"></output></label><input id="ssA" type="range" min="0.05" max="0.30" step="0.01" value="0.10"></div>
+<div class="ctrl"><label for="ssS">ระยะสลิตถึงฉาก L <output id="ssSo"></output></label><input id="ssS" type="range" min="1" max="3" step="0.1" value="1.5"></div>
+<p class="hint" style="margin:0">แถบมืดจาก \(a\,\dfrac{x}{L} = n\lambda\) (สไลด์ 23) แถบสว่างกลางกว้าง \(\dfrac{2\lambda L}{a}\)</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>แถบสว่างกลางกว้างเป็น 2 เท่าของแถบสว่างอื่น และสว่างที่สุด · ลด a ลง ภาพแผ่กว้างขึ้น (สไลด์ 18) · เทียบกับแบบจำลองที่ 1: สลิตเดี่ยว \(n\lambda\) คือตำแหน่ง<b>มืด</b> แต่สลิตคู่ \(n\lambda\) คือตำแหน่ง<b>สว่าง</b></p></div>
+
+<h2 class="sec" id="gr">3. เกรตติง</h2>
+<section class="sim" aria-label="แบบจำลองแสงผ่านเกรตติง">
+<div class="panel"><h3>ทิศของแถบสว่างที่ออกจากเกรตติง</h3>
+<canvas id="grStage" role="img" aria-label="มองจากด้านบน แสงผ่านเกรตติงที่ด้านล่าง แล้วแผ่ออกเป็นลำแสงในทิศของแถบสว่างแต่ละอันดับ มีเส้นบอกมุม 0 30 และ 60 องศา"></canvas>
+<div class="readout"><div class="rx"><small>ระยะช่อง d</small><b id="grD"></b></div><div class="rv"><small>มุมแถบสว่างที่ 1</small><b id="grT1"></b></div><div class="ra"><small>อันดับสูงสุด</small><b id="grNmax"></b></div></div></div>
+<div class="panel ctrls" aria-label="ปรับค่าแบบจำลองที่ 3">
+<div class="ctrl"><span style="font-weight:500">แสงที่ใช้</span><div class="seg" id="grLight" role="group" aria-label="แสงที่ใช้"><button type="button" data-v="410" aria-pressed="false">ม่วง 410 nm</button><button type="button" data-v="530" aria-pressed="false">เขียว 530 nm</button><button type="button" data-v="650" aria-pressed="true">แดง 650 nm</button><button type="button" data-v="w" aria-pressed="false">แสงขาว</button></div></div>
+<div class="ctrl"><label for="grN">จำนวนเส้นของเกรตติง <output id="grNo"></output></label><input id="grN" type="range" min="100" max="1000" step="50" value="300"></div>
+<table class="data" style="min-width:0"><tbody><tr><th scope="row">จำนวนจุดสว่างทั้งหมด</th><td id="grCount"></td></tr></tbody></table>
+<p class="hint" style="margin:0">\(d = \dfrac{1\ \text{mm}}{\text{จำนวนเส้น}}\) (สไลด์ 30) และ \(d\sin\theta = n\lambda\) (สไลด์ 31) อันดับที่ทำให้ \(\sin\theta \ge 1\) จะไม่เกิด</p>
+</div></section>
+<div class="note extra" style="margin-top:14px"><p class="note-title">ลองสังเกต</p><p>เพิ่มจำนวนเส้นต่อมิลลิเมตร d เล็กลง มุมเลี้ยวเบนกว้างขึ้นและจำนวนจุดสว่างลดลง · แสงสีแดงเบนมากกว่าสีม่วง · เลือกแสงขาว แนวกลางเป็นสีขาว ส่วนอันดับอื่นแยกเป็นสีรุ้ง สีม่วงอยู่ด้านใน สีแดงอยู่ด้านนอก (สไลด์ 32)</p></div>
+
+<div class="note extra" style="margin-top:20px"><p class="note-title">คำอธิบายเพิ่มเติม</p><p>แบบจำลองทั้ง 3 แบบสร้างขึ้นใหม่ ไม่ได้อยู่ในเอกสารของครู แบบจำลองที่ 1–2 ใช้สมการของมุมเล็กตามสไลด์ 12 และ 23 ส่วนรูปร่างกราฟความเข้มแสงใช้สูตรมาตรฐานของฟิสิกส์ (สลิตคู่ไม่คิดผลของความกว้างช่อง) สีของแสงบนจอเป็นสีโดยประมาณ</p></div>
+</main>
+<script defer src="../../js/light-sim.js"></script>
+<script defer src="../../js/math.js"></script>
+<script>(function () {
+  var inner = window.frameElement && window.frameElement.id === 'lesson';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    if (inner && a.matches('.back')) { e.preventDefault(); window.parent.closeLesson(); return; }
+    if (a.matches('a.ch')) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.id = 'lesson';
+      f.title = 'บทเรียน';
+      f.src = a.getAttribute('href');
+      f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:10';
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(f);
+    }
+  });
+  window.closeLesson = function () {
+    var f = document.getElementById('lesson');
+    if (f) f.remove();
+    document.body.style.overflow = '';
+  };
+})();</script></body></html>
