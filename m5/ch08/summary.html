@@ -14,14 +14,17 @@
 <h1><span class="nw">การเคลื่อนที่แบบ</span><wbr><span class="nw">ฮาร์มอนิก</span><wbr><span class="nw">อย่างง่าย</span></h1><p>สรุปเนื้อหาและสูตรจากแบบเรียนและสไลด์ของครู กดหัวข้อเพื่อเปิดอ่าน</p>
 <nav class="part-nav" aria-label="ส่วนของบทที่ 8"><span aria-current="page"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c5-2 9-1 12 2 3-3 7-4 12-2v19c-5-2-9-1-12 2-3-3-7-4-12-2ZM16 9v19"/></svg>สรุปและสูตร</span><a href="sim.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M13 11l8 5-8 5Z" fill="#fff"/></svg>แบบจำลอง</a><a href="practice.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M10 16l4 4 8-9"/></svg>แบบฝึกหัด</a></nav></div>
 <img src="../../assets/book.png" alt="การ์ตูนครูถือหนังสือฟิสิกส์"></header>
-<div class="note review" style="margin-top:18px"><p class="note-title">ฉบับร่าง รอครูตรวจ</p><p>เนื้อหาคัดจากเอกสารของครู ใต้แต่ละหัวข้อบอกชื่อไฟล์และเลขหน้า "แบบเรียน" อ้างเลขหน้าตามไฟล์ PDF และ "สไลด์" อ้างเลขสไลด์</p></div><h2 class="sec">สูตรสำคัญของบทนี้</h2><div class="fgrid">
+<section class="goals"><p class="tip-t">บทนี้จะได้เรียนรู้</p><ul><li>บอกได้ว่าการเคลื่อนที่แบบใดเป็นการเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย</li><li>ใช้แอมพลิจูด คาบ ความถี่ และความถี่เชิงมุมอธิบายการสั่น</li><li>หาการกระจัด ความเร็ว และความเร่งจากสมการและกราฟ</li><li>คำนวณคาบของลูกตุ้มอย่างง่ายและมวลติดสปริง</li><li>อธิบายความถี่ธรรมชาติและการสั่นพ้อง</li></ul><p class="legend2">ในแต่ละหัวข้อมี <span class="k simple">พูดง่าย ๆ</span> <span class="k ex">ตัวอย่างโจทย์</span> <span class="k oops">ระวังเข้าใจผิด</span></p></section><h2 class="sec">สูตรสำคัญของบทนี้</h2><div class="fgrid">
 <div class="fcard x"><h3>การกระจัด</h3><div class="m">\(x = A\sin(\varnothing + \omega t)\)</div><small>สไลด์ 15</small></div>
 <div class="fcard k"><h3>ความถี่เชิงมุม</h3><div class="m">\(\omega = \dfrac{2\pi}{T} = 2\pi f\)</div><small>สไลด์ 12–13</small></div>
 <div class="fcard v"><h3>ความเร็ว</h3><div class="m">\(v = A\omega\cos(\omega t + \varnothing)\)</div><small>สไลด์ 23</small></div>
-<div class="fcard a"><h3>ความเร่ง</h3><div class="m">\(a = -A\omega^2\sin(\omega t + \varnothing)\)</div><small>สไลด์ 29 · ดูจุดที่ต้องตรวจข้อ 1</small></div>
+<div class="fcard a"><h3>ความเร่ง</h3><div class="m">\(a = -A\omega^2\sin(\omega t + \varnothing)\)</div><small>สไลด์ 29</small></div>
 <div class="fcard k"><h3>ค่าสูงสุด</h3><div class="m">\(v_{max} = A\omega \quad a_{max} = A\omega^2\)</div><small>สไลด์ 33</small></div>
 <div class="fcard a"><h3>ความเร่งกับการกระจัด</h3><div class="m">\(a = -\omega^2 x\)</div><small>สไลด์ 31</small></div>
 <div class="fcard v"><h3>ความเร็วกับการกระจัด</h3><div class="m">\(v = \pm\,\omega\sqrt{A^2 - x^2}\)</div><small>สไลด์ 32</small></div>
+<div class="fcard k"><h3>คาบกับความถี่</h3><div class="m">\(f = \dfrac{1}{T}\)</div><small>หัวข้อ 2</small></div>
+<div class="fcard x"><h3>คาบลูกตุ้มอย่างง่าย</h3><div class="m">\(T = 2\pi\sqrt{\dfrac{\ell}{g}}\)</div><small>หัวข้อ 9</small></div>
+<div class="fcard v"><h3>คาบมวลติดสปริง</h3><div class="m">\(T = 2\pi\sqrt{\dfrac{m}{k}}\)</div><small>หัวข้อ 9</small></div>
 </div><h2 class="sec">เนื้อหาทีละหัวข้อ</h2><details class="topic" open><summary><span class="n">1</span>ลักษณะการเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย</summary><div class="body"><p class="source"><b>ที่มา:</b> สไลด์ 2, แบบเรียน หน้า 3</p>
       <p>การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย เป็นการเคลื่อนที่แบบกลับไปกลับมาซ้ำรอยเดิมผ่านตำแหน่งสมดุล โดยมีแอมพลิจูดและคาบคงตัว</p>
       <p>ตัวอย่างในแบบเรียน: การสั่นของมวลติดสปริง การแกว่งของลูกตุ้มนาฬิกา และเงาของการเคลื่อนที่แบบวงกลม</p>
@@ -40,7 +43,7 @@
           <text x="363" y="16" text-anchor="middle" font-size="13" fill="#c0336f">ปลายอีกด้าน</text>
         </svg>
         <figcaption id="f1c">รถทดลองติดปลายสปริง เคลื่อนที่กลับไปกลับมาผ่านตำแหน่งสมดุล x₀ (วาดใหม่ตามแนวคิดของรูป 8.1 ในสไลด์ 2–3)</figcaption>
-      </figure></div></details>
+      </figure><div class="tip simple"><p class="tip-t">พูดง่าย ๆ</p><p>นึกถึงชิงช้าหรือสปริงที่เด้งขึ้นลง วัตถุวิ่งผ่านจุดกลางไปมา และใช้เวลาไปกลับเท่ากันทุกรอบ จุดกลางนี้คือ <b>ตำแหน่งสมดุล</b></p></div><div class="tip oops"><p class="tip-t">ระวังเข้าใจผิด</p><ul><li>การเคลื่อนที่กลับไปกลับมาไม่ได้เป็นแบบฮาร์มอนิกอย่างง่ายทุกแบบ เช่น ลูกบอลกระดอนพื้น เพราะการเคลื่อนที่แบบนี้ต้องมีแรงดึงกลับเข้าหาตำแหน่งสมดุล และแรงนั้นต้องมากขึ้นเมื่ออยู่ไกลตำแหน่งสมดุลมากขึ้น (ดูหัวข้อ 8)</li></ul></div></div></details>
 <details class="topic"><summary><span class="n">2</span>ปริมาณที่เกี่ยวข้องกับการเคลื่อนที่</summary><div class="body"><p class="source"><b>ที่มา:</b> สไลด์ 3, 16, 17</p>
       <dl class="defs">
         <div><dt>ตำแหน่งสมดุล \(x_0\)</dt><dd>ตำแหน่งที่รถทดลองอยู่นิ่ง หรือตำแหน่งที่แรงลัพธ์กระทำต่อวัตถุมีค่าเป็น 0</dd></div>
@@ -49,14 +52,29 @@
         <div><dt>การกระจัด \(\vec{x}\)</dt><dd>ระยะที่วัตถุอยู่วัดจากตำแหน่งสมดุล โดยมีการเขียนเวกเตอร์บอกทิศทาง</dd></div>
         <div><dt>แอมพลิจูด \(A\)</dt><dd>ขนาดการกระจัดสูงสุด</dd></div>
       </dl>
-      <p>หน่วยของมุม: ในระบบเอสไอ มุมมีหน่วยเป็นเรเดียน (radian) เช่น มุม \(\pi\) เรเดียน เท่ากับ 180 องศา และมุม \(2\pi\) เรเดียน เท่ากับ 360 องศา (สไลด์ 16)</p>
-      <div class="note extra">
-        <p class="note-title">คำอธิบายเพิ่มเติม</p>
-        <p>ความสัมพันธ์ \(f = \dfrac{1}{T}\) ไม่ได้เขียนไว้ตรง ๆ ในสไลด์ แต่ได้จากนิยามของคาบและความถี่ข้างบน: ถ้าเคลื่อนที่ 1 รอบใช้เวลา \(T\) วินาที ใน 1 วินาทีจะเคลื่อนที่ได้ \(1/T\) รอบ</p>
-      </div></div></details>
+      <p>หน่วยของมุม: ในระบบเอสไอ มุมมีหน่วยเป็นเรเดียน (radian) เช่น มุม \(\pi\) เรเดียน เท่ากับ 180 องศา และมุม \(2\pi\) เรเดียน เท่ากับ 360 องศา (สไลด์ 16)</p><div class="formula key"><p class="f-title">คาบกับความถี่</p><div class="f-math">\[f = \frac{1}{T}\]</div><p class="f-vars">ถ้าไป 1 รอบใช้เวลา \(T\) วินาที ใน 1 วินาทีจะไปได้ \(1/T\) รอบ ความถี่มีหน่วยเป็นรอบต่อวินาที หรือเฮิรตซ์ (Hz)</p></div><div class="ex"><p class="tip-t">ตัวอย่างที่ 1</p><p class="q">ลูกตุ้มแกว่งครบ 20 รอบ ในเวลา 10 วินาที จงหาคาบ ความถี่ และความถี่เชิงมุม</p><details class="ex-sol"><summary>ดูวิธีทำทีละขั้น</summary><ol class="steps"><li><span>คาบ = เวลา ÷ จำนวนรอบ: \(T = \dfrac{10}{20} = 0.5\) s</span></li><li><span>ความถี่: \(f = \dfrac{1}{T} = \dfrac{1}{0.5} = 2\) Hz</span></li><li><span>ความถี่เชิงมุม: \(\omega = 2\pi f = 2\pi(2) = 4\pi \approx 12.6\) rad/s</span></li></ol><p class="ans">ตอบ \(T = 0.5\) s, \(f = 2\) Hz, \(\omega = 4\pi\) rad/s</p></details></div><div class="tip oops"><p class="tip-t">ระวังเข้าใจผิด</p><ul><li>แอมพลิจูดวัดจาก<b>ตำแหน่งสมดุลถึงปลาย</b> ไม่ใช่จากปลายถึงปลาย ระยะจากปลายถึงปลายเท่ากับ \(2A\)</li><li>ใน 1 รอบ วัตถุเดินทางได้ระยะทาง \(4A\) (ไปปลายหนึ่ง กลับมา ไปอีกปลาย แล้วกลับมา) แต่การกระจัดเมื่อครบรอบเป็น 0</li></ul></div></div></details>
 <details class="topic"><summary><span class="n">3</span>การกระจัดกับเวลา</summary><div class="body"><p class="source"><b>ที่มา:</b> สไลด์ 6–15, แบบเรียน หน้า 3 (หัวข้อ 4.1)</p>
       <p>ให้จุดหนึ่งเคลื่อนที่เป็นวงกลมรัศมี \(A\) ด้วยอัตราเร็วคงตัว เงาของจุดนั้นเคลื่อนที่กลับไปกลับมาแบบฮาร์มอนิกอย่างง่าย เมื่อจุดกวาดมุม \(\theta\) การกระจัดของเงาคือ \(x = A\sin\theta\) และจาก \(\theta = \omega t\) จะได้</p>
-      <div class="formula key">
+      <figure class="fig"><svg viewBox="0 0 420 220" role="img" aria-labelledby="fcc">
+<line x1="40" y1="110" x2="210" y2="110" stroke="#94A3B8" stroke-dasharray="4 4"/>
+<circle cx="120" cy="110" r="80" fill="none" stroke="#0F172A" stroke-width="2.5"/>
+<path d="M150 110 A30 30 0 0 0 139.3 87" fill="none" stroke="#F59E0B" stroke-width="3"/>
+<text x="156" y="100" font-size="15" fill="#B45309">θ</text>
+<line x1="120" y1="110" x2="171.4" y2="48.7" stroke="#0F172A" stroke-width="2.5"/>
+<text x="128" y="72" font-size="14" fill="#0F172A">A</text>
+<line x1="171.4" y1="48.7" x2="300" y2="48.7" stroke="#FF5A5F" stroke-dasharray="5 4" stroke-width="2"/>
+<circle cx="171.4" cy="48.7" r="8" fill="#FF5A5F" stroke="#0F172A" stroke-width="2"/>
+<line x1="300" y1="24" x2="300" y2="196" stroke="#0F172A" stroke-width="3"/>
+<line x1="296" y1="110" x2="304" y2="110" stroke="#0F172A" stroke-width="2"/>
+<rect x="292" y="40" width="16" height="17" rx="4" fill="#0F172A"/>
+<line x1="330" y1="110" x2="330" y2="52" stroke="#2563EB" stroke-width="2.5" marker-end="url(#ah)"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker></defs>
+<text x="338" y="86" font-size="14" fill="#2563EB">x = A sin θ</text>
+<text x="312" y="114" font-size="13" fill="#475569">0</text>
+<text x="250" y="40" font-size="13" fill="#B91C1C">เงา</text>
+<text x="64" y="208" font-size="13" fill="#475569">จุดวิ่งเป็นวงกลม</text>
+<text x="262" y="214" font-size="13" fill="#475569">เงาบนฉาก</text>
+</svg><figcaption id="fcc">จุดสีแดงวิ่งรอบวงกลมด้วยอัตราเร็วคงตัว เงาของมันบนฉากวิ่งขึ้นลงแบบฮาร์มอนิกอย่างง่าย สูงสุดได้เท่ากับรัศมี A</figcaption></figure><div class="formula key">
         <p class="f-title">สมการการกระจัด (กรณีเริ่มจากตำแหน่งสมดุล)</p>
         <div class="f-math">\[x = A\sin\omega t\]</div>
         <div class="f-vars">เมื่อ
@@ -86,7 +104,7 @@
         <div class="f-math">\[x = A\sin(\varnothing + \omega t)\]</div>
         <p class="f-vars">\(\varnothing\) คือ เฟสเริ่มต้น หรือมุมเริ่มต้นที่เวลา \(t = 0\)</p>
       </div>
-      <p class="source"><b>ที่มา:</b> สไลด์ 14–15 (เอกสารใช้สัญลักษณ์ ∅ แทนเฟสเริ่มต้น)</p></div></details>
+      <p class="source"><b>ที่มา:</b> สไลด์ 14–15 (เอกสารใช้สัญลักษณ์ ∅ แทนเฟสเริ่มต้น)</p><div class="ex"><p class="tip-t">ตัวอย่างที่ 2</p><p class="q">วัตถุเคลื่อนที่ตามสมการ \(x = 0.05\sin(4\pi t)\) เมตร จงหาแอมพลิจูด คาบ และการกระจัดที่เวลา \(t = \tfrac{1}{24}\) วินาที</p><details class="ex-sol"><summary>ดูวิธีทำทีละขั้น</summary><ol class="steps"><li><span>เทียบกับ \(x = A\sin\omega t\): \(A = 0.05\) m และ \(\omega = 4\pi\) rad/s</span></li><li><span>คาบ: \(T = \dfrac{2\pi}{\omega} = \dfrac{2\pi}{4\pi} = 0.5\) s</span></li><li><span>แทน \(t = \tfrac{1}{24}\): มุม \(= 4\pi \times \tfrac{1}{24} = \tfrac{\pi}{6}\) เรเดียน (30°)</span></li><li><span>\(x = 0.05\sin\tfrac{\pi}{6} = 0.05 \times 0.5 = 0.025\) m</span></li></ol><p class="ans">ตอบ \(A = 0.05\) m, \(T = 0.5\) s, \(x = 0.025\) m (2.5 cm)</p></details></div><div class="tip oops"><p class="tip-t">ระวังเข้าใจผิด</p><ul><li>มุม \(\omega t + \varnothing\) มีหน่วยเป็น<b>เรเดียน</b> ถ้าใช้เครื่องคิดเลขต้องตั้งโหมด Rad หรือแปลงเป็นองศาก่อน (\(\pi\) rad = 180°)</li><li>\(\omega\) ไม่ใช่ความถี่ \(f\) ต้องใช้ \(\omega = 2\pi f\) แปลงก่อนเสมอ</li></ul></div></div></details>
 <details class="topic"><summary><span class="n">4</span>ความเร็วกับเวลา</summary><div class="body"><p class="source"><b>ที่มา:</b> สไลด์ 21–25, แบบเรียน หน้า 6 (หัวข้อ 4.2)</p>
       <p>ความเร็วของเงาหาได้จากองค์ประกอบของความเร็วของวัตถุที่กำลังเคลื่อนที่แบบวงกลมด้วยอัตราเร็ว \(v_0\) ขณะเวลาใด ๆ ความเร็วของเงาเท่ากับความเร็วตามแนวระดับของวัตถุ: \(v = v_0\cos\theta\)</p>
       <p>จาก \(\theta = \omega t + \varnothing\) และ \(v_0 = A\omega\) จะได้</p>
@@ -95,7 +113,7 @@
         <div class="f-math">\[v = A\omega\cos(\omega t + \varnothing)\]</div>
         <p class="f-vars">\(v\) คือ ความเร็วของเงา (m/s) ตัวแปรอื่นมีความหมายเหมือนสมการการกระจัด</p>
       </div>
-      <p>เมื่อ \(\varnothing = 0\) กราฟความเร็วกับเวลา 1 รอบเป็นรูปโคไซน์ มีค่าระหว่าง \(A\omega\) กับ \(-A\omega\) (สไลด์ 25)</p></div></details>
+      <p>เมื่อ \(\varnothing = 0\) กราฟความเร็วกับเวลา 1 รอบเป็นรูปโคไซน์ มีค่าระหว่าง \(A\omega\) กับ \(-A\omega\) (สไลด์ 25)</p><div class="tip simple"><p class="tip-t">พูดง่าย ๆ</p><p>ความเร็วมีค่ามากที่สุดตอนวิ่งผ่านตำแหน่งสมดุล และเป็นศูนย์ชั่วขณะที่ปลายทั้งสองข้าง เหมือนชิงช้าที่หยุดนิ่งแวบหนึ่งตอนขึ้นไปสูงสุด แล้วจึงตกกลับลงมา</p></div></div></details>
 <details class="topic"><summary><span class="n">5</span>ความเร่งกับเวลา</summary><div class="body"><p class="source"><b>ที่มา:</b> สไลด์ 26–30, แบบเรียน หน้า 6 (หัวข้อ 4.3)</p>
       <p>ความเร่งของเงามาจากความเร่งสู่ศูนย์กลาง \(a_c = A\omega^2\) ของวัตถุที่เคลื่อนที่แบบวงกลม จาก \(\theta = \omega t + \varnothing\) จะได้</p>
       <div class="formula key">
@@ -103,19 +121,26 @@
         <div class="f-math">\[a = -A\omega^2\sin(\omega t + \varnothing)\]</div>
         <p class="f-vars">\(a\) คือ ความเร่ง (m/s²)</p>
       </div>
-      <p>เมื่อ \(\varnothing = 0\) กราฟความเร่งกับเวลา 1 รอบมีลักษณะแบบไซน์ที่กลับทิศ คือเริ่มจาก 0 แล้วลดลงไปถึง \(-A\omega^2\) ก่อน (สไลด์ 30)</p>
-      <div class="note review">
-        <p class="note-title">REVIEW REQUIRED</p>
-        <p>สไลด์ 34 เขียนว่า \(a = a_{max}\sin(\omega t + \varnothing)\) <strong>ไม่มีเครื่องหมายลบ</strong> ซึ่งไม่ตรงกับสไลด์ 29, 31 และ 33 และแบบเรียนหน้า 42 ที่มีเครื่องหมายลบ หน้านี้ใช้รูปที่มีเครื่องหมายลบตามสไลด์ 29 รอครูยืนยัน</p>
-        <p>สไลด์ 29 ในรายการตัวแปรเขียนว่า "\(v\) คือ ความเร็วของเงา" ทั้งที่สมการเป็นของความเร่ง น่าจะเป็นการพิมพ์ตกหล่น</p>
-      </div></div></details>
+      <p>เมื่อ \(\varnothing = 0\) กราฟความเร่งกับเวลา 1 รอบมีลักษณะแบบไซน์ที่กลับทิศ คือเริ่มจาก 0 แล้วลดลงไปถึง \(-A\omega^2\) ก่อน (สไลด์ 30)</p><div class="tip simple"><p class="tip-t">พูดง่าย ๆ</p><p>ความเร่งชี้เข้าหาตำแหน่งสมดุลเสมอ ยิ่งวัตถุอยู่ไกลจากจุดกลาง ยิ่งถูกดึงกลับแรง ความเร่งจึงมากที่สุดที่ปลายทั้งสองข้าง</p></div></div></details>
 <details class="topic"><summary><span class="n">6</span>ความเร็วสูงสุดและความเร่งสูงสุด</summary><div class="body"><p class="source"><b>ที่มา:</b> สไลด์ 33–34, แบบเรียน หน้า 6 (หัวข้อ 4.4)</p>
       <p>ขนาดความเร็วมีค่าสูงสุดเมื่อ \(|\cos(\omega t + \varnothing)| = 1\) และขนาดความเร่งมีค่าสูงสุดเมื่อ \(|\sin(\omega t + \varnothing)| = 1\)</p>
       <div class="formula key">
         <p class="f-title">ความเร็วสูงสุดและความเร่งสูงสุด</p>
         <div class="f-math">\[v_{max} = A\omega \qquad\qquad a_{max} = A\omega^2\]</div>
         <p class="f-vars">จึงเขียนสมการความเร็วได้เป็น \(v = v_{max}\cos(\omega t + \varnothing)\) (สไลด์ 34)</p>
-      </div></div></details>
+      </div><figure class="fig"><svg viewBox="0 0 600 160" role="img" aria-labelledby="fpc">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0d8458"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c0336f"/></marker></defs>
+<line x1="60" y1="110" x2="540" y2="110" stroke="#0F172A" stroke-width="2.5"/>
+<g stroke="#0F172A" stroke-width="2"><line x1="100" y1="102" x2="100" y2="118"/><line x1="300" y1="102" x2="300" y2="118"/><line x1="500" y1="102" x2="500" y2="118"/></g>
+<g font-size="19" fill="#0F172A" text-anchor="middle"><text x="100" y="142">−A</text><text x="300" y="140">0 (สมดุล)</text><text x="500" y="140">+A</text></g>
+<g stroke="#0F172A" stroke-width="2"><circle cx="100" cy="110" r="13" fill="#FFC72C"/><circle cx="300" cy="110" r="13" fill="#FFC72C"/><circle cx="500" cy="110" r="13" fill="#FFC72C"/></g>
+<line x1="270" y1="72" x2="350" y2="72" stroke="#0d8458" stroke-width="4" marker-end="url(#ag)"/>
+<line x1="100" y1="72" x2="170" y2="72" stroke="#c0336f" stroke-width="4" marker-end="url(#ar)"/>
+<line x1="500" y1="72" x2="430" y2="72" stroke="#c0336f" stroke-width="4" marker-end="url(#ar)"/>
+<g font-size="19" text-anchor="middle"><text x="300" y="45" fill="#0d8458">v มากที่สุด · a = 0</text>
+<text x="118" y="45" fill="#c0336f">a มากที่สุด · v = 0</text><text x="482" y="45" fill="#c0336f">a มากที่สุด · v = 0</text></g>
+</svg><figcaption id="fpc">ลูกศรเขียวคือความเร็ว ลูกศรชมพูคือความเร่ง ซึ่งชี้เข้าหาตำแหน่งสมดุลเสมอ</figcaption></figure><div class="table-scroll"><table class="data fit"><thead><tr><th scope="col">ตำแหน่ง</th><th scope="col">การกระจัด</th><th scope="col">ความเร็ว</th><th scope="col">ความเร่ง</th></tr></thead><tbody><tr><td>ตำแหน่งสมดุล (\(x = 0\))</td><td>0</td><td>มากที่สุด \(A\omega\)</td><td>0</td></tr><tr><td>ตำแหน่งปลาย (\(x = \pm A\))</td><td>มากที่สุด \(A\)</td><td>0</td><td>มากที่สุด \(A\omega^2\)</td></tr></tbody></table></div><div class="ex"><p class="tip-t">ตัวอย่างที่ 3</p><p class="q">วัตถุสั่นแบบฮาร์มอนิกอย่างง่าย แอมพลิจูด 0.1 m ความถี่ 2 Hz จงหาขนาดความเร็วสูงสุดและความเร่งสูงสุด</p><details class="ex-sol"><summary>ดูวิธีทำทีละขั้น</summary><ol class="steps"><li><span>หาความถี่เชิงมุม: \(\omega = 2\pi f = 2\pi(2) = 4\pi\) rad/s</span></li><li><span>\(v_{max} = A\omega = 0.1 \times 4\pi = 0.4\pi \approx 1.26\) m/s</span></li><li><span>\(a_{max} = A\omega^2 = 0.1 \times (4\pi)^2 = 1.6\pi^2 \approx 15.8\) m/s²</span></li></ol><p class="ans">ตอบ \(v_{max} \approx 1.26\) m/s, \(a_{max} \approx 15.8\) m/s²</p></details></div><div class="tip oops"><p class="tip-t">ระวังเข้าใจผิด</p><ul><li>ที่ตำแหน่งสมดุลวัตถุ<b>ไม่ได้หยุด</b> แต่วิ่งเร็วที่สุด ส่วนความเร่งเป็นศูนย์</li><li>ที่ตำแหน่งปลายวัตถุหยุดชั่วขณะ แต่ความเร่ง<b>ไม่เป็นศูนย์</b> กลับมากที่สุด</li></ul></div></div></details>
 <details class="topic"><summary><span class="n">7</span>กราฟการกระจัด ความเร็ว ความเร่ง กับเวลา</summary><div class="body"><p class="source"><b>ที่มา:</b> สไลด์ 11, 25, 30 (กราฟ 1 รอบ เมื่อ ∅ = 0), แบบเรียน หน้า 11–12 (หัวข้อ 5 ช่องว่างให้นักเรียนวาด), แบบเรียน หน้า 42 ข้อ 12</p>
       <h3>5.1 กรณีวัตถุเริ่มเคลื่อนที่จากตำแหน่งสมดุล (\(t = 0\) และ \(x = 0\))</h3>
       <figure class="fig">
@@ -153,11 +178,7 @@
       <div class="formula">
         <p class="f-title">สมการกรณีเริ่มจากตำแหน่งปลาย</p>
         <div class="f-math">\[y = A\cos\omega t \qquad v = -\omega A\sin\omega t \qquad a = -\omega^2 A\cos\omega t\]</div>
-      </div>
-      <div class="note review">
-        <p class="note-title">REVIEW REQUIRED</p>
-        <p>หน้าปกแบบเรียน (หน้า 1) มีสูตร \(v = -A\omega\sin(\omega t + \phi)\) เป็นภาพตกแต่ง ซึ่งเป็นรูปเดียวกับกรณีเริ่มจากตำแหน่งปลาย ไม่ใช่สูตร \(v = A\omega\cos(\omega t + \varnothing)\) ในสไลด์ ครูควรยืนยันว่าจะให้นักเรียนใช้รูปใดเป็นหลัก</p>
-      </div></div></details>
+      </div><div class="tip simple"><p class="tip-t">ทริกเชื่อมสองกรณี</p><div class="f-math">\[A\cos\omega t = A\sin\left(\omega t + \tfrac{\pi}{2}\right)\]</div><p>แปลว่ากรณีเริ่มที่ตำแหน่งปลาย ก็คือสมการรูปทั่วไปที่มีเฟสเริ่มต้น \(\varnothing = \tfrac{\pi}{2}\) นั่นเอง เป็นการเคลื่อนที่แบบเดียวกัน ต่างกันแค่จุดเริ่มจับเวลา</p></div><div class="tip oops"><p class="tip-t">ระวังเข้าใจผิด</p><ul><li>กราฟ \(x\)–\(t\) ไม่ใช่ภาพเส้นทางที่วัตถุเคลื่อนที่ วัตถุจริงเคลื่อนที่ไปกลับเป็นเส้นตรง กราฟเป็นรูปคลื่นเพราะแกนนอนคือเวลา</li><li>จุดที่กราฟ \(x\)–\(t\) สูงสุดหรือต่ำสุด (ปลาย) กราฟ \(v\)–\(t\) จะเป็นศูนย์ และกราฟ \(a\)–\(t\) จะมีขนาดมากที่สุดเสมอ</li></ul></div></div></details>
 <details class="topic"><summary><span class="n">8</span>ความเร็วและความเร่ง กับการกระจัด</summary><div class="body"><p class="source"><b>ที่มา:</b> สไลด์ 31–32, แบบเรียน หน้า 18 (หัวข้อ 6)</p>
       <p>จาก \(x = A\sin(\varnothing + \omega t)\) แทนค่าในสมการ \(a = -\omega^2 A\sin(\omega t + \varnothing)\) จะได้</p>
       <div class="formula key">
@@ -170,46 +191,47 @@
         <p class="f-title">ความเร็วกับการกระจัด</p>
         <div class="f-math">\[v = \pm\,\omega\sqrt{A^2 - x^2}\]</div>
         <div class="f-vars">หน่วยที่ใช้ (แบบเรียน หน้า 18): \(v\) อัตราเร็วของวัตถุ (m/s), \(x\) การกระจัด (m), \(a\) ความเร่ง (m/s²), \(\omega\) อัตราเร็วเชิงมุม (rad/s), \(A\) แอมพลิจูด (m)</div>
-      </div></div></details>
-<details class="topic"><summary><span class="n">9</span>ลูกตุ้มอย่างง่ายและมวลติดสปริง</summary><div class="body"><p class="source"><b>ที่มา:</b> แบบเรียน หน้า 27 (หัวข้อ 7 และ 8), หน้า 1 (หน้าปก)</p>
-      <h3>คาบการแกว่งของลูกตุ้มนาฬิกาอย่างง่าย</h3>
-      <p>ตัวแปรที่แบบเรียนกำหนด: \(T\) คือ คาบการแกว่งของลูกตุ้มนาฬิกา (s), \(\ell\) คือ ความยาวของสายแขวนลูกตุ้ม (m), \(g\) คือ ความเร่งเนื่องจากแรงโน้มถ่วงของโลก (m/s²)</p>
-      <div class="note review">
-        <p class="note-title">REVIEW REQUIRED</p>
-        <p>กรอบสูตรในแบบเรียนหน้า 27 <strong>ว่างไว้</strong> ให้นักเรียนเติมเอง เอกสารทั้งสองไฟล์ไม่ได้เขียนสูตรคาบของลูกตุ้มไว้ เว็บนี้จึงยังไม่แสดงสูตรนี้ รอครูยืนยันสูตรที่จะใช้</p>
-      </div>
+      </div><div class="ex"><p class="tip-t">ตัวอย่างที่ 4</p><p class="q">วัตถุสั่นด้วยแอมพลิจูด 10 cm และ \(\omega = 3\) rad/s จงหาความเร็วและความเร่งขณะการกระจัดเป็น 6 cm</p><details class="ex-sol"><summary>ดูวิธีทำทีละขั้น</summary><ol class="steps"><li><span>ความเร็ว: \(v = \pm\,\omega\sqrt{A^2 - x^2} = \pm\,3\sqrt{10^2 - 6^2}\)</span></li><li><span>\(= \pm\,3\sqrt{64} = \pm\,3(8) = \pm\,24\) cm/s</span></li><li><span>ความเร่ง: \(a = -\omega^2 x = -(3^2)(6) = -54\) cm/s²</span></li><li><span>เครื่องหมายลบบอกว่าความเร่งมีทิศเข้าหาตำแหน่งสมดุล ตรงข้ามกับการกระจัด</span></li></ol><p class="ans">ตอบ ความเร็ว ±24 cm/s, ความเร่ง 54 cm/s² ทิศเข้าหาตำแหน่งสมดุล</p></details></div><div class="tip oops"><p class="tip-t">ระวังเข้าใจผิด</p><ul><li>เครื่องหมายลบใน \(a = -\omega^2 x\) บอก<b>ทิศ</b> (ตรงข้ามกับการกระจัด) ไม่ได้แปลว่าวัตถุกำลังช้าลงเสมอ</li><li>ความเร็วมีเครื่องหมาย ± เพราะที่ตำแหน่งเดียวกัน วัตถุอาจกำลังวิ่งออกไปหรือวิ่งกลับมาก็ได้</li><li>หน่วยต้องเข้าชุดกัน ถ้า \(A\) และ \(x\) เป็น cm คำตอบความเร็วจะเป็น cm/s</li></ul></div></div></details>
+<details class="topic"><summary><span class="n">9</span>ลูกตุ้มอย่างง่ายและมวลติดสปริง</summary><div class="body"><p class="source"><b>ที่มา:</b> แบบเรียน หน้า 27 (หัวข้อ 7 และ 8), หน้า 1 (หน้าปก)</p><figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-labelledby="fpd">
+<rect x="70" y="14" width="120" height="8" fill="#94A3B8"/>
+<line x1="130" y1="22" x2="130" y2="190" stroke="#94A3B8" stroke-dasharray="5 5"/>
+<line x1="130" y1="22" x2="185" y2="168" stroke="#0F172A" stroke-width="2.5"/>
+<path d="M130 72 A50 50 0 0 0 147.6 68.8" fill="none" stroke="#F59E0B" stroke-width="3"/>
+<text x="138" y="92" font-size="14" fill="#B45309">θ</text>
+<text x="166" y="96" font-size="16" fill="#2563EB">ℓ</text>
+<circle cx="185" cy="168" r="16" fill="#FF5A5F" stroke="#0F172A" stroke-width="2.5"/>
+<text x="130" y="220" font-size="14" fill="#0F172A" text-anchor="middle">ลูกตุ้มอย่างง่าย</text>
+<rect x="380" y="14" width="140" height="8" fill="#94A3B8"/>
+<path d="M450 22v8l15 6-30 12 30 12-30 12 30 12-30 12 30 12-15 6v8" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="476" y="78" font-size="16" fill="#2563EB">k</text>
+<rect x="420" y="124" width="60" height="46" rx="8" fill="#22C7A9" stroke="#0F172A" stroke-width="2.5"/>
+<text x="450" y="153" font-size="16" fill="#0F172A" text-anchor="middle">m</text>
+<path d="M505 124v46" stroke="#475569" stroke-width="2" marker-start="url(#ub)" marker-end="url(#ub)"/>
+<defs><marker id="ub" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<text x="512" y="152" font-size="13" fill="#475569">สั่นขึ้นลง</text>
+<text x="450" y="220" font-size="14" fill="#0F172A" text-anchor="middle">มวลติดสปริง</text>
+</svg><figcaption id="fpd">ลูกตุ้มอย่างง่าย (สายยาว ℓ) และมวล m ติดสปริงที่มีค่านิจ k</figcaption></figure><h3>คาบการแกว่งของลูกตุ้มนาฬิกาอย่างง่าย</h3>
+      <div class="formula key"><p class="f-title">คาบของลูกตุ้มอย่างง่าย</p><div class="f-math">\[T = 2\pi\sqrt{\frac{\ell}{g}}\]</div>
+      <p class="f-vars">\(T\) คือ คาบการแกว่ง (s), \(\ell\) คือ ความยาวของสายแขวนลูกตุ้ม (m), \(g\) คือ ความเร่งเนื่องจากแรงโน้มถ่วงของโลก (m/s²) ใช้ได้เมื่อแกว่งเป็นมุมเล็ก ๆ</p></div>
       <h3>คาบการสั่นของมวลติดสปริง</h3>
-      <p>ตัวแปรที่แบบเรียนกำหนด: \(T\) คือ คาบการแกว่งของมวลติดสปริง (s), \(m\) คือ มวลที่ติดกับสปริง (kg), \(k\) คือ ค่านิจของสปริง (N/m)</p>
-      <div class="formula">
-        <p class="f-title">คาบของมวลติดสปริง <span class="badge review">REVIEW REQUIRED</span></p>
-        <div class="f-math">\[T = 2\pi\sqrt{\frac{m}{k}}\]</div>
-        <p class="f-vars">สูตรนี้ปรากฏบนหน้าปกแบบเรียน (หน้า 1) ส่วนกรอบสูตรในหน้า 27 ว่างไว้ ครูควรยืนยันว่าเป็นสูตรของหัวข้อนี้</p>
-      </div>
-      <h3>โจทย์ในแบบเรียนหัวข้อนี้ (อยู่ในหน้าแบบฝึกหัด)</h3>
-      <ul>
-        <li>Ex1–Ex7 ลูกตุ้มอย่างง่าย (แบบเรียน หน้า 28–29) เช่น Ex3 ถ้าต้องการให้ลูกตุ้มนาฬิกาอย่างง่ายแกว่ง 50 รอบ ในเวลา 80 วินาที ต้องใช้ความยาวสายแขวนกี่เซนติเมตร (กำหนดให้ \(\pi^2 \approx g\))</li>
-        <li>Ex8–Ex14 มวลติดสปริง (แบบเรียน หน้า 30–31) เช่น Ex10 มวล 4.0 kg ติดสปริงสั่นด้วยคาบ 2.0 s ถ้าเปลี่ยนเป็นมวล 8.0 kg ความถี่จะเป็นเท่าใด</li>
-      </ul>
-      <p class="no-answer">ยังไม่มีร่างวิธีทำในหัวข้อนี้ เพราะต้องใช้สูตรที่ยังรอครูยืนยัน</p></div></details>
+      <div class="formula key"><p class="f-title">คาบของมวลติดสปริง</p><div class="f-math">\[T = 2\pi\sqrt{\frac{m}{k}}\]</div>
+      <p class="f-vars">\(T\) คือ คาบการสั่น (s), \(m\) คือ มวลที่ติดกับสปริง (kg), \(k\) คือ ค่านิจของสปริง (N/m)</p></div><div class="tip simple"><p class="tip-t">พูดง่าย ๆ</p><p>ลูกตุ้มสายยาวแกว่งช้า (คาบมาก) สายสั้นแกว่งเร็ว ส่วนสปริง ถ้ามวลหนักจะสั่นช้า ถ้าสปริงแข็ง (k มาก) จะสั่นเร็ว</p></div><div class="ex"><p class="tip-t">ตัวอย่างที่ 5</p><p class="q">ก. ลูกตุ้มอย่างง่ายสายยาว 1.0 m แกว่งที่ \(g = 9.8\) m/s² มีคาบเท่าใด<br>ข. มวล 0.5 kg ติดสปริงที่มีค่านิจ 200 N/m มีคาบเท่าใด</p><details class="ex-sol"><summary>ดูวิธีทำทีละขั้น</summary><ol class="steps"><li><span>ก. \(T = 2\pi\sqrt{\dfrac{\ell}{g}} = 2\pi\sqrt{\dfrac{1.0}{9.8}}\)</span></li><li><span>\(\approx 2\pi(0.319) \approx 2.0\) s</span></li><li><span>ข. \(T = 2\pi\sqrt{\dfrac{m}{k}} = 2\pi\sqrt{\dfrac{0.5}{200}} = 2\pi\sqrt{0.0025}\)</span></li><li><span>\(= 2\pi(0.05) = 0.1\pi \approx 0.31\) s</span></li></ol><p class="ans">ตอบ ก. ประมาณ 2.0 s ข. ประมาณ 0.31 s</p></details></div><div class="tip oops"><p class="tip-t">ระวังเข้าใจผิด</p><ul><li>คาบของลูกตุ้มอย่างง่าย<b>ไม่ขึ้นกับมวล</b>ของลูกตุ้ม ลูกตุ้มหนักหรือเบา ถ้าสายยาวเท่ากันก็แกว่งด้วยคาบเท่ากัน</li><li>คาบของมวลติดสปริง<b>ไม่ขึ้นกับ \(g\)</b> นำไปสั่นบนดวงจันทร์ก็ได้คาบเท่าเดิม</li><li>ความยาวสายเพิ่มเป็น 4 เท่า คาบเพิ่มเพียง 2 เท่า เพราะความยาวอยู่ในรูท</li></ul></div><h3>โจทย์ในแบบเรียนหัวข้อนี้</h3>
+      <p>Ex1–Ex7 ลูกตุ้มอย่างง่าย (แบบเรียน หน้า 28–29) และ Ex8–Ex14 มวลติดสปริง (แบบเรียน หน้า 30–31) ดูรายการทั้งหมดในหน้าแบบฝึกหัด</p></div></details>
 <details class="topic"><summary><span class="n">10</span>ความถี่ธรรมชาติและการสั่นพ้อง</summary><div class="body"><p class="source"><b>ที่มา:</b> แบบเรียน หน้า 37 (หัวข้อ 9)</p>
-      <div class="note review">
-        <p class="note-title">REVIEW REQUIRED</p>
-        <p>แบบเรียนเว้นบรรทัดว่างให้นักเรียนเขียนความหมายของ "ความถี่ธรรมชาติ (Natural Frequency)" และ "การสั่นพ้อง (resonance)" เอง ไม่มีนิยามในเอกสาร หน้านี้จึงยังไม่ใส่นิยาม รอครูให้ข้อความ</p>
-      </div>
-      <p>โจทย์ในหัวข้อนี้: ตัวอย่าง 1 ลูกตุ้มขนาดเล็กใช้เวลาแกว่งครบ 1 รอบเท่ากับ 0.5 วินาที การแกว่งนี้มีความถี่ธรรมชาติเท่าใด และ exercise 8.4 ข้อ 1–2 (แบบเรียน หน้า 37)</p></div></details>
-<h2 class="sec">เอกสารของครู</h2>
-<div class="box pdf">
-<div class="file"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h11l6 6v20H8Z"/><path d="M19 3v6h6M12 17h9M12 21h9M12 13h4"/></svg><span><b>แบบเรียน SHM ฉบับปรับปรุง 2569</b><small>44 หน้า · ลิงก์ Google Drive ยังไม่ได้ใส่</small></span></div>
-<div class="file"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h11l6 6v20H8Z"/><path d="M19 3v6h6M12 17h9M12 21h9M12 13h4"/></svg><span><b>สไลด์ ปริมาณที่เกี่ยวข้องกับการเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย</b><small>36 สไลด์ · ลิงก์ Google Drive ยังไม่ได้ใส่</small></span></div>
-</div><h2 class="sec">จุดที่ต้องตรวจ (REVIEW REQUIRED)</h2><div class="box"><ol>
-        <li>สไลด์ 34: สมการความเร่งขาดเครื่องหมายลบ (หัวข้อ 5)</li>
-        <li>สไลด์ 29: รายการตัวแปรเขียน \(v\) แทน \(a\) (หัวข้อ 5)</li>
-        <li>หน้าปกแบบเรียน: สูตรความเร็วรูป \(-A\omega\sin\) ต่างจากสไลด์ (หัวข้อ 7)</li>
-        <li>แบบเรียนหน้า 27: กรอบสูตรคาบลูกตุ้มและคาบมวลติดสปริงว่าง (หัวข้อ 9)</li>
-        <li>แบบเรียนหน้า 37: นิยามความถี่ธรรมชาติและการสั่นพ้องว่าง (หัวข้อ 10)</li>
-        <li>แบบเรียนหน้า 7 ตัวอย่าง 2: ต้องอ่านค่าจากกราฟ (หัวข้อ 6)</li>
-        <li>ร่างวิธีทำทุกข้อที่ติดป้าย AI DRAFT รอครูตรวจ</li>
-      </ol></div>
+      <dl class="defs">
+        <div><dt>ความถี่ธรรมชาติ (natural frequency)</dt><dd>ความถี่ที่วัตถุสั่นได้เองเมื่อถูกรบกวนแล้วปล่อยให้สั่นอย่างอิสระ ขึ้นกับลักษณะของวัตถุนั้น เช่น ความยาวสายของลูกตุ้ม หรือมวลและค่านิจของสปริง</dd></div>
+        <div><dt>การสั่นพ้อง (resonance)</dt><dd>ปรากฏการณ์ที่วัตถุสั่นด้วยแอมพลิจูดมากที่สุด เมื่อมีแรงภายนอกมากระทำเป็นจังหวะด้วยความถี่เท่ากับความถี่ธรรมชาติของวัตถุ</dd></div>
+      </dl><figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-labelledby="frc">
+<line x1="60" y1="190" x2="570" y2="190" stroke="#0F172A" stroke-width="2"/>
+<line x1="60" y1="190" x2="60" y2="16" stroke="#0F172A" stroke-width="2"/>
+<line x1="300" y1="190" x2="300" y2="30" stroke="#94A3B8" stroke-dasharray="5 5"/>
+<path d="M60 176C190 172 245 150 275 75Q300 22 325 75C355 150 410 172 570 179" fill="none" stroke="#8E5CFF" stroke-width="4"/>
+<text x="300" y="210" font-size="13" fill="#0F172A" text-anchor="middle">ความถี่ธรรมชาติ</text>
+<text x="565" y="210" font-size="13" fill="#475569" text-anchor="end">ความถี่ของแรงที่มากระทำ →</text>
+<text x="70" y="22" font-size="13" fill="#475569">แอมพลิจูด ↑</text>
+<text x="320" y="36" font-size="14" fill="#6D28D9">สั่นพ้อง!</text>
+</svg><figcaption id="frc">เมื่อออกแรงเป็นจังหวะด้วยความถี่เท่ากับความถี่ธรรมชาติ วัตถุจะสั่นแรงที่สุด</figcaption></figure><div class="tip simple"><p class="tip-t">พูดง่าย ๆ</p><p>ถ้าผลักชิงช้าตรงจังหวะที่มันแกว่งกลับมาพอดี ออกแรงนิดเดียวชิงช้าก็ขึ้นสูงขึ้นเรื่อย ๆ นี่คือการสั่นพ้อง</p><p>ตัวอย่างในชีวิตจริง: ทหารเดินข้ามสะพานต้องเลิกเดินพร้อมกัน เพื่อไม่ให้จังหวะเท้าตรงกับความถี่ธรรมชาติของสะพาน และนักร้องเสียงสูงบางคนทำให้แก้วสั่นจนแตกได้</p></div><div class="ex"><p class="tip-t">ตัวอย่างที่ 6</p><p class="q">ชิงช้าแกว่งครบ 1 รอบใช้เวลา 2 วินาที ถ้าต้องการให้ชิงช้าแกว่งสูงขึ้นเรื่อย ๆ ควรผลักด้วยความถี่เท่าใด</p><details class="ex-sol"><summary>ดูวิธีทำทีละขั้น</summary><ol class="steps"><li><span>ความถี่ธรรมชาติของชิงช้า: \(f = \dfrac{1}{T} = \dfrac{1}{2} = 0.5\) Hz</span></li><li><span>จะเกิดการสั่นพ้องเมื่อผลักด้วยความถี่เท่ากับความถี่ธรรมชาติ</span></li></ol><p class="ans">ตอบ 0.5 Hz คือผลัก 1 ครั้งทุก 2 วินาที</p></details></div><div class="tip oops"><p class="tip-t">ระวังเข้าใจผิด</p><ul><li>การสั่นพ้อง<b>ไม่ได้ต้องใช้แรงมาก</b> สิ่งสำคัญคือจังหวะ (ความถี่) ต้องตรงกับความถี่ธรรมชาติ</li></ul></div><p>โจทย์ในแบบเรียนหัวข้อนี้: ตัวอย่าง 1 และ exercise 8.4 ข้อ 1–2 (แบบเรียน หน้า 37)</p></div></details>
+<h2 class="sec">อ่านจบแล้ว ไปต่อกัน</h2><div class="next"><a class="btn btn-primary" href="sim.html">ลองเล่นแบบจำลอง</a><a class="btn" href="practice.html">ทำแบบฝึกหัด</a></div>
 </main>
 
 <script defer src="../../js/math.js"></script>
