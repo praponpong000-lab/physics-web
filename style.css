@@ -161,3 +161,25 @@ a.ch{color:var(--ink);text-decoration:none;height:100%;cursor:pointer}
 .grade-head+.term{margin-top:8px}
 .term .pdf{margin-left:auto;font:500 .9rem Mitr,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:99px;padding:3px 12px;text-decoration:none;white-space:nowrap}
 .term .pdf:hover{background:#FFF8D9}
+
+/* ---- round 5: roomier greeting bubble, cuter cheer card ---- */
+.bubble{border-radius:22px;top:34px;right:calc(100% + 18px);rotate:-4deg}
+.bubble::after{content:"";position:absolute;right:-11px;top:50%;width:16px;height:16px;background:#fff;border:solid var(--ink);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.cheer{position:relative;overflow:hidden;justify-content:center;gap:18px;min-height:210px;padding:18px 18px 0;background:radial-gradient(#fff 2.5px,transparent 3px) 0 0/26px 26px,linear-gradient(135deg,#E7FFF3,#FFF3C4 55%,#FFE3F1)}
+.cheer img{position:relative;z-index:1;height:190px;filter:drop-shadow(0 4px 0 rgba(15,23,42,.15))}
+.cheer-talk{position:relative;z-index:1;align-self:center;margin-bottom:18px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:14px 20px;box-shadow:0 5px 0 var(--ink);text-align:center}
+.cheer-talk::before{content:"";position:absolute;left:-11px;top:50%;width:16px;height:16px;background:#fff;border:solid var(--ink);border-width:0 0 3px 3px;transform:translateY(-50%) rotate(45deg)}
+.cheer .cheer-talk p{font-size:1.2rem;line-height:1.55}
+.cheer .cheer-talk .go-go{display:inline-block;margin-top:8px;padding:1px 16px;font-size:1.05rem;background:#FF5CB8;color:#fff;border:2px solid var(--ink);border-radius:99px;box-shadow:0 3px 0 var(--ink);rotate:-3deg}
+.cheer::before,.cheer::after{content:"";position:absolute;width:34px;height:34px;pointer-events:none}
+.cheer::before{left:16px;top:16px;rotate:-14deg;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%2028C6%2021%203%2016%203%2011a7%207%200%200%201%2013-3%207%207%200%200%201%2013%203c0%205-3%2010-13%2017Z%22%20fill%3D%22%23FF5CB8%22%20stroke%3D%22%230F172A%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+.cheer::after{right:12px;top:10px;rotate:14deg;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%203l3.6%208%208.4.8-6.4%205.6%202%208.3L16%2021.4%208.4%2025.7l2-8.3L4%2011.8l8.4-.8Z%22%20fill%3D%22%23FFC72C%22%20stroke%3D%22%230F172A%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:700px){
+ .stage{padding-top:84px}.bubble{right:auto;left:50%;top:8px;rotate:-3deg}
+ .bubble::after{right:auto;left:50%;top:auto;bottom:-11px;border-width:0 3px 3px 0;transform:translateX(-50%) rotate(45deg)}
+ .cheer{gap:14px;padding:22px 12px 0;min-height:200px}
+ .cheer img{height:180px}
+ .cheer-talk{padding:12px 12px}.cheer .cheer-talk p{font-size:1rem}
+ .cheer::before{width:26px;height:26px;left:auto;right:46px;top:6px}.cheer::after{width:28px;height:28px;top:6px;right:10px}
+}
+@media(min-width:701px){.f1{top:200px;left:57%}}
