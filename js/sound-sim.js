@@ -46,21 +46,36 @@
     return s;
   }
 
-  // ---- audio: one shared context, tones stop by themselves ----
-  var ac = null, playing = [];
-  function stop() { playing.forEach(function (o) { try { o.stop(); } catch (e) {} }); playing = []; }
-  function play(list, secs) {
-    var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
-    stop(); ac = ac || new A(); ac.resume();
+  // ---- audio: the tone is built as a WAV file and played by an <audio> element, because
+  // phones mute Web Audio when the silent switch is on but still play media ----
+  var player = null;
+  function wav(list, secs) {
+    var rate = 22050, n = Math.round(rate * secs), buf = new Uint8Array(44 + n * 2), v = new DataView(buf.buffer);
     var total = list.reduce(function (a, p) { return a + p[1]; }, 0) || 1;
-    list.forEach(function (p) {
-      if (!p[1]) return;
-      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
-      o.frequency.value = p[0];
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.18 * p[1] / total, t + 0.05);
-      g.gain.setValueAtTime(0.18 * p[1] / total, t + secs - 0.1); g.gain.linearRampToValueAtTime(0, t + secs);
-      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + secs); playing.push(o);
-    });
+    function str(at, t) { for (var i = 0; i < t.length; i++) buf[at + i] = t.charCodeAt(i); }
+    str(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); str(8, "WAVEfmt "); v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, n * 2, true);
+    for (var i = 0; i < n; i++) {
+      var t = i / rate, y = 0, fade = Math.min(1, t / 0.03, (secs - t) / 0.08);
+      for (var k = 0; k < list.length; k++) y += list[k][1] / total * Math.sin(TAU * list[k][0] * t);
+      v.setInt16(44 + i * 2, Math.round(y * fade * 0.8 * 32767), true);
+    }
+    var bin = "";
+    for (var j = 0; j < buf.length; j += 8192) bin += String.fromCharCode.apply(null, buf.subarray(j, j + 8192));
+    return "data:audio/wav;base64," + btoa(bin);
+  }
+  function play(list, secs, btn) {
+    function fail() {
+      if (!btn.nextElementSibling || !btn.nextElementSibling.classList.contains("audio-msg")) {
+        btn.insertAdjacentHTML("afterend", '<p class="hint audio-msg" role="status" style="margin:0">เล่นเสียงไม่ได้ ลองเปิดหน้านี้ใน Chrome หรือ Safari</p>');
+      }
+    }
+    try {
+      player = player || new Audio();
+      player.pause(); player.src = wav(list, secs);
+      var r = player.play(); if (r && r.catch) r.catch(fail);
+    } catch (e) { fail(); }
   }
   function button(id, fn) { var b = $(id); if (b) b.addEventListener("click", fn); }
 
@@ -218,7 +233,7 @@
     if (!s) return;
     slider("tnFr", function (v) { p.f = v; s.draw(0); });
     [0, 1, 2].forEach(function (k) { slider("tnA" + (k + 1), function (v) { p.a[k] = v; s.draw(0); }); });
-    button("tnPlay", function () { play([[p.f, p.a[0]], [2 * p.f, p.a[1]], [3 * p.f, p.a[2]]], 1.5); });
+    button("tnPlay", function () { play([[p.f, p.a[0]], [2 * p.f, p.a[1]], [3 * p.f, p.a[2]]], 1.5, this); });
   })();
 
   // 5) standing wave and resonance in a pipe
@@ -254,7 +269,7 @@
     seg("tbType", function (v) { p.type = v; s.draw(s.t); });
     slider("tbN", function (v) { p.n = v; s.draw(s.t); });
     slider("tbLen", function (v) { p.L = v; s.draw(s.t); });
-    button("tbPlay", function () { play([[freq().f, 100]], 1.5); });
+    button("tbPlay", function () { play([[freq().f, 100]], 1.5, this); });
   })();
 
   // 6) beats
@@ -279,7 +294,7 @@
     if (!s) return;
     slider("btF1", function (v) { p.f1 = v; s.draw(0); });
     slider("btF2", function (v) { p.f2 = v; s.draw(0); });
-    button("btPlay", function () { play([[p.f1, 50], [p.f2, 50]], 3); });
+    button("btPlay", function () { play([[p.f1, 50], [p.f2, 50]], 3, this); });
   })();
 
   // 7) Doppler and shock wave
