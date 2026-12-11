@@ -186,4 +186,14 @@ a.ch{color:var(--ink);text-decoration:none;height:100%;cursor:pointer}
 
 /* ---- M.4: pink, chapters not written yet ---- */
 .m4 .tag{background:#FF8FCF}
-.m4 .ico{background:color-mix(in srgb,var(--c) 55%,#fff)}
+.m4 .ico{background:var(--c)}
+.m4 .ch{background:color-mix(in srgb,var(--c) 22%,#fff)}
+
+/* ---- cheer banner: one colour per level, rainbow on the home page ---- */
+.cheer{--wash:linear-gradient(135deg,#FFC9CB,#FFE08A 30%,#B8F0C8 55%,#B3E3FF 78%,#E3C8FF)}
+.m4~.cheer{--wash:linear-gradient(#FFD6EC,#FFD6EC)}
+.m5~.cheer{--wash:linear-gradient(#FFE2B8,#FFE2B8)}
+.m6~.cheer{--wash:linear-gradient(#E2D4FF,#E2D4FF)}
+.cheer{background:radial-gradient(#fff 2.5px,transparent 3px) 0 0/26px 26px,var(--wash)}
+.m5~.cheer .cheer-talk .go-go{background:#FF9F1C;color:var(--ink)}
+.m6~.cheer .cheer-talk .go-go{background:#8E5CFF}
