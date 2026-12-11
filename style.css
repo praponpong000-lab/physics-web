@@ -133,10 +133,10 @@ svg.stk path[fill=none],svg.stk ellipse{stroke:var(--s);stroke-width:3;filter:no
 }
 
 /* ---- level pages and links ---- */
-.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
 .door{position:relative;display:grid;justify-items:start;gap:4px;padding:22px 56px 22px 22px;color:var(--ink);text-decoration:none;border:3px solid var(--ink);border-radius:var(--r-lg);box-shadow:0 7px 0 var(--ink)}
-.d5{background:#FFEBCB}.d6{background:#ECE3FF}
-.door .tag{background:#FF9F1C}.d6 .tag{background:#8E5CFF;color:#fff}
+.d4{background:#FFE1F1}.d5{background:#FFEBCB}.d6{background:#ECE3FF}
+.door .tag{background:#FF9F1C}.d6 .tag{background:#8E5CFF;color:#fff}.d4 .tag{background:#FF8FCF}
 .door b{font:500 1.5rem Mitr,sans-serif;margin-top:6px}
 .door .go,.ch .go{font:600 2rem/1 Mitr,sans-serif}
 .door .go{position:absolute;right:22px;top:50%;translate:0 -50%}
@@ -151,7 +151,7 @@ a.ch{color:var(--ink);text-decoration:none;height:100%;cursor:pointer}
 .back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;padding:6px 18px;background:#fff;color:var(--ink);text-decoration:none;font-weight:500;border:2px solid var(--ink);border-radius:99px;box-shadow:0 3px 0 var(--ink)}
 .back+.grade{margin-top:6px}
 .door:active,.back:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-@media(max-width:560px){.doors{grid-template-columns:1fr}}
+@media(max-width:640px){.doors{grid-template-columns:1fr}}
 .nw{white-space:nowrap}
 
 /* term headings on level pages */
@@ -183,3 +183,7 @@ a.ch{color:var(--ink);text-decoration:none;height:100%;cursor:pointer}
  .cheer::before{width:26px;height:26px;left:auto;right:46px;top:6px}.cheer::after{width:28px;height:28px;top:6px;right:10px}
 }
 @media(min-width:701px){.f1{top:200px;left:57%}}
+
+/* ---- M.4: pink, chapters not written yet ---- */
+.m4 .tag{background:#FF8FCF}
+.m4 .ico{background:color-mix(in srgb,var(--c) 55%,#fff)}
