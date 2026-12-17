@@ -30,7 +30,7 @@
 
     var form = el("form", { "class": "quiz", novalidate: "" });
     form.appendChild(el("p", { "class": "hint" },
-      "มี " + items.length + " ข้อ เลือกคำตอบทุกข้อแล้วกด “ตรวจคำตอบ” ทุกข้อมีเฉลยพร้อมบอกที่มา"));
+      "มี " + items.length + " ข้อ เลือกคำตอบทุกข้อแล้วกด “ตรวจคำตอบ” ทุกข้อมีเฉลย" + (items.every(function (it) { return it.source; }) ? "พร้อมบอกที่มา" : "")));
 
     items.forEach(function (it, i) {
       var fs = el("fieldset", { "data-i": String(i) });
@@ -74,7 +74,7 @@
         if (!picked) { blank++; msg = "ยังไม่ได้ตอบ คำตอบที่ถูกคือข้อที่มีกรอบสีเขียว"; }
         else if (Number(picked.value) === it.answer) { right++; msg = "ถูกต้อง"; }
         else { picked.parentNode.classList.add("is-wrong"); msg = "ยังไม่ถูก คำตอบที่ถูกคือข้อที่มีกรอบสีเขียว"; }
-        fb.textContent = msg + (it.explain ? " — " + it.explain : "") + " (ที่มา: " + it.source + ")";
+        fb.textContent = msg + (it.explain ? " — " + it.explain : "") + (it.source ? " (ที่มา: " + it.source + ")" : "");
         fb.hidden = false;
         if (typeof window.renderMathInElement === "function") {
           window.renderMathInElement(fb, { delimiters: [{ left: "\\(", right: "\\)", display: false }], throwOnError: false });

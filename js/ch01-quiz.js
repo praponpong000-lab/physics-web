@@ -55,7 +55,7 @@
         }
         if (ok) right++;
         fs.classList.add(ok ? "is-right" : "is-bad");
-        fb.textContent = msg + " — เฉลย " + it.show + (it.unit ? " " + it.unit : "") + (it.explain ? " (" + it.explain + ")" : "") + " (ที่มา: " + it.source + ")";
+        fb.textContent = msg + " — เฉลย " + it.show + (it.unit ? " " + it.unit : "") + (it.explain ? " (" + it.explain + ")" : "") + (it.source ? " (ที่มา: " + it.source + ")" : "");
         fb.hidden = false;
       });
       score.textContent = "ได้ " + right + " จาก " + data.items.length + " คะแนน" + (blank ? " (ไม่ได้ตอบ " + blank + " ข้อ)" : "");

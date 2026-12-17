@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บทที่ 3 แบบฝึกหัด | ฟิสิกส์กับครูสุวนันท์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="../../style.css?v=2"><link rel="stylesheet" href="../../lesson.css?v=4">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>.numrow{display:flex;gap:10px;align-items:center;margin-top:8px}.numrow input{font:inherit;min-height:44px;width:10em;border:2px solid var(--ink,#0F172A);border-radius:10px;padding:4px 10px;background:#fff}fieldset.is-right{border-color:#0d8458;background:#F0FDF6}fieldset.is-bad{border-color:#B91C1C;background:#FEF2F2}.table-scroll{overflow-x:auto}table.data td{vertical-align:top}</style>
+<style>
+.grp{border-color:#FDBA74}.rbox{background:#FFF9F0}.chips button{background:#FFF7E8}
+.sim .panel>h3{background:#FFEDD5}.sim .grp legend{color:#9A3412}
+</style></head><body style="--c:#FFA62B"><main>
+<a class="back" href="../../m4.html">‹ บทเรียน ม.4 ทั้งหมด</a>
+<header class="lhead"><div>
+<div class="crumb"><span class="pill c">ม.4 บทที่ 3</span><span class="pill">แบบฝึกหัด</span></div>
+<h1>แรงและกฎการเคลื่อนที่</h1><p>ทำแบบทดสอบที่ตรวจคำตอบได้ทันที และดูว่าใบงานแต่ละส่วนควรทบทวนหัวข้อไหน</p>
+<nav class="part-nav" aria-label="ส่วนของบทที่ 3"><a href="summary.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c5-2 9-1 12 2 3-3 7-4 12-2v19c-5-2-9-1-12 2-3-3-7-4-12-2ZM16 9v19"/></svg>สรุปและสูตร</a><a href="sim.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M13 11l8 5-8 5Z" fill="#fff"/></svg>แบบจำลอง</a><span aria-current="page"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M10 16l4 4 8-9"/></svg>แบบฝึกหัด</span></nav></div>
+<img src="../../assets/thumb.png" alt="การ์ตูนครูยกนิ้วให้กำลังใจ"></header>
+<div class="note extra" style="margin-top:18px"><p class="note-title">วิธีใช้หน้านี้</p><p>ทำแบบทดสอบ 2 ชุดที่ตรวจคำตอบได้ทันที แล้วดูตารางด้านล่างเพื่อรู้ว่าแต่ละเรื่องควรกลับไปอ่านหัวข้อไหน ใช้ g = 9.8 N/kg ข้อสอบทุกข้อเขียนขึ้นใหม่ ไม่ซ้ำกับใบงานของครู</p></div><h2 class="sec">แบบทดสอบเลือกคำตอบ</h2><div id="quiz-ch03"></div><noscript><p>แบบทดสอบต้องเปิดใช้ JavaScript</p></noscript><script type="application/json" data-quiz="quiz-ch03">
+{
+ "id": "ch03",
+ "items": [
+  {
+   "id": "q1",
+   "status": "VERIFIED",
+   "q": "ข้อใดเป็นแรงที่กระทำต่อวัตถุได้โดยไม่ต้องสัมผัส",
+   "options": [
+    "แรงเสียดทาน",
+    "แรงดึงของเชือก",
+    "น้ำหนัก",
+    "แรงแนวฉากจากพื้น"
+   ],
+   "answer": 2,
+   "explain": "น้ำหนักคือแรงที่โลกดึงดูดวัตถุ แม้ไม่ได้สัมผัส ส่วนที่เหลือเกิดเมื่อสัมผัสกัน"
+  },
+  {
+   "id": "q2",
+   "status": "VERIFIED",
+   "q": "โคมไฟห้อยนิ่งจากเพดานด้วยเชือกเส้นเดียว แผนภาพวัตถุอิสระของโคมไฟควรมีแรงใดบ้าง",
+   "options": [
+    "น้ำหนักลง และแรงดึงเชือกขึ้น",
+    "น้ำหนักลง แรงดึงเชือกขึ้น และแรงที่โคมดึงเชือกลง",
+    "แรงดึงเชือกขึ้นอย่างเดียว",
+    "น้ำหนักลง และแรงที่เพดานดันขึ้น"
+   ],
+   "answer": 0,
+   "explain": "โคมถูกโลกดึง (W) และถูกเชือกดึง (T) แรงที่โคมดึงเชือกกระทำต่อเชือก จึงไม่ใส่ใน FBD ของโคม ส่วนเพดานไม่ได้แตะโคมโดยตรง"
+  },
+  {
+   "id": "q3",
+   "status": "VERIFIED",
+   "q": "กระเป๋ามวล 6.0 kg มีน้ำหนักกี่นิวตัน",
+   "options": [
+    "5.9 N",
+    "0.61 N",
+    "588 N",
+    "58.8 N"
+   ],
+   "answer": 3,
+   "explain": "W = mg = 6.0 × 9.8 = 58.8 N"
+  },
+  {
+   "id": "q4",
+   "status": "VERIFIED",
+   "q": "วัตถุถูกแรง 40 N ไปทางตะวันออก และ 40 N ไปทางตะวันตกพร้อมกัน ถ้าวัตถุกำลังเคลื่อนที่ด้วยความเร็ว 3 m/s ไปทางตะวันออก ต่อมาจะเป็นอย่างไร",
+   "options": [
+    "หยุดนิ่งทันที",
+    "ความเร็วคงตัว 3 m/s",
+    "เร็วขึ้นเรื่อย ๆ",
+    "ช้าลงจนหยุด"
+   ],
+   "answer": 1,
+   "explain": "แรงลัพธ์เป็นศูนย์ ตามกฎข้อที่ 1 ความเร็วจึงไม่เปลี่ยน"
+  },
+  {
+   "id": "q5",
+   "status": "VERIFIED",
+   "q": "แรง 8 N ไปทางตะวันออก และ 15 N ไปทางเหนือ ที่กระทำต่อวัตถุเดียวกัน มีแรงลัพธ์ขนาดกี่นิวตัน",
+   "options": [
+    "7 N",
+    "23 N",
+    "120 N",
+    "17 N"
+   ],
+   "answer": 3,
+   "explain": "ตั้งฉากกัน √(8² + 15²) = √289 = 17"
+  },
+  {
+   "id": "q6",
+   "status": "VERIFIED",
+   "q": "แรงสองแรงขนาด 7 N และ 3 N กระทำต่อวัตถุเดียวกัน ขนาดแรงลัพธ์ข้อใดเป็นไปไม่ได้",
+   "options": [
+    "4 N",
+    "5 N",
+    "11 N",
+    "8 N"
+   ],
+   "answer": 2,
+   "explain": "แรงลัพธ์อยู่ระหว่าง 7 − 3 = 4 N ถึง 7 + 3 = 10 N จึงเป็น 11 N ไม่ได้"
+  },
+  {
+   "id": "q7",
+   "status": "VERIFIED",
+   "q": "แรง 50 N ทำมุม 37° กับแนวระดับ (sin37° = 0.6, cos37° = 0.8) องค์ประกอบในแนวดิ่งเท่ากับกี่นิวตัน",
+   "options": [
+    "30 N",
+    "20 N",
+    "40 N",
+    "83 N"
+   ],
+   "answer": 0,
+   "explain": "Fy = F sin37° = 50 × 0.6 = 30 N"
+  },
+  {
+   "id": "q8",
+   "status": "VERIFIED",
+   "q": "รถโดยสารจอดนิ่งแล้วออกตัวกะทันหัน ผู้โดยสารที่ยืนอยู่เอนตัวไปข้างหลัง ปรากฏการณ์นี้อธิบายด้วยอะไร",
+   "options": [
+    "กฎข้อที่ 2 แรงยิ่งมาก ความเร่งยิ่งมาก",
+    "กฎข้อที่ 1 ตัวคนพยายามรักษาสภาพนิ่งเดิมไว้",
+    "กฎข้อที่ 3 แรงคู่กิริยา–ปฏิกิริยาหักล้างกัน",
+    "มีแรงเฉื่อยผลักคนไปข้างหลัง"
+   ],
+   "answer": 1,
+   "explain": "พื้นรถพาเท้าไปข้างหน้าก่อน ส่วนลำตัวยังพยายามอยู่นิ่งตามความเฉื่อย จึงดูเหมือนเอนไปข้างหลัง ความเฉื่อยไม่ใช่แรง"
+  },
+  {
+   "id": "q9",
+   "status": "VERIFIED",
+   "q": "แรงลัพธ์เท่ากันกระทำต่อวัตถุสองก้อน ก้อนแรกมวล m ก้อนที่สองมวล 3m ความเร่งของก้อนที่สองเป็นกี่เท่าของก้อนแรก",
+   "options": [
+    "1/3 เท่า",
+    "3 เท่า",
+    "เท่ากัน",
+    "9 เท่า"
+   ],
+   "answer": 0,
+   "explain": "a = ΣF/m จึงแปรผกผันกับมวล มวล 3 เท่า ความเร่งเหลือ 1/3"
+  },
+  {
+   "id": "q10",
+   "status": "VERIFIED",
+   "q": "แรงลัพธ์ 21 N กระทำต่อวัตถุมวล 6.0 kg ความเร่งกี่ m/s²",
+   "options": [
+    "0.29",
+    "126",
+    "2.1",
+    "3.5"
+   ],
+   "answer": 3,
+   "explain": "a = ΣF/m = 21 ÷ 6.0 = 3.5"
+  },
+  {
+   "id": "q11",
+   "status": "VERIFIED",
+   "q": "ข้อใดเป็นคู่แรงกิริยา–ปฏิกิริยา",
+   "options": [
+    "น้ำหนักของหนังสือ / แรงแนวฉากจากโต๊ะ",
+    "โลกดึงแอปเปิล / แอปเปิลดึงโลก",
+    "แรงผลักกล่อง / แรงเสียดทานของพื้น",
+    "แรงดึงเชือก / น้ำหนักของวัตถุ"
+   ],
+   "answer": 1,
+   "explain": "คู่กิริยา–ปฏิกิริยาเป็นแรงชนิดเดียวกัน ขนาดเท่ากัน กระทำต่อวัตถุคนละก้อน"
+  },
+  {
+   "id": "q12",
+   "status": "VERIFIED",
+   "q": "รถบรรทุกชนรถเล็ก ขณะชนแรงที่รถบรรทุกกระทำต่อรถเล็กเทียบกับแรงที่รถเล็กกระทำต่อรถบรรทุก เป็นอย่างไร",
+   "options": [
+    "มากกว่า",
+    "น้อยกว่า",
+    "เท่ากัน",
+    "ขึ้นกับความเร็ว ไม่แน่นอน"
+   ],
+   "answer": 2,
+   "explain": "กฎข้อที่ 3 แรงคู่นี้ขนาดเท่ากันเสมอ ที่ต่างกันคือความเร่งของรถ เพราะมวลต่างกัน"
+  },
+  {
+   "id": "q13",
+   "status": "VERIFIED",
+   "q": "กล่อง 15 kg วางบนพื้นราบ μₛ = 0.60 ถูกผลักด้วยแรง 70 N ในแนวระดับ แรงเสียดทานกี่นิวตัน",
+   "options": [
+    "88.2 N",
+    "70 N",
+    "0 N",
+    "147 N"
+   ],
+   "answer": 1,
+   "explain": "fₛ,max = 0.60 × 147 = 88.2 N มากกว่า 70 N กล่องยังไม่เคลื่อนที่ fₛ จึงเท่ากับ 70 N"
+  },
+  {
+   "id": "q14",
+   "status": "VERIFIED",
+   "q": "กล่องมวล 10 kg ไถลบนพื้นราบ μₖ = 0.30 แรงเสียดทานจลน์กี่นิวตัน",
+   "options": [
+    "3.0 N",
+    "98 N",
+    "32.7 N",
+    "29.4 N"
+   ],
+   "answer": 3,
+   "explain": "fₖ = μₖ mg = 0.30 × 10 × 9.8 = 29.4 N"
+  },
+  {
+   "id": "q15",
+   "status": "VERIFIED",
+   "q": "ลังวางบนกระบะรถบรรทุกที่กำลังเร่งไปข้างหน้า ลังไม่ไถลบนกระบะ แรงเสียดทานที่กระบะกระทำต่อลังมีทิศใด",
+   "options": [
+    "ไปข้างหน้า ทิศเดียวกับความเร่งของรถ",
+    "ไปข้างหลัง ตรงข้ามกับการเคลื่อนที่",
+    "ลงสู่พื้นกระบะ",
+    "ไม่มีแรงเสียดทาน เพราะลังไม่ไถล"
+   ],
+   "answer": 0,
+   "explain": "ลังเร่งไปข้างหน้าพร้อมรถ ต้องมีแรงลัพธ์ไปข้างหน้า แรงเดียวในแนวระดับคือแรงเสียดทานสถิตจากกระบะ จึงชี้ไปข้างหน้า"
+  },
+  {
+   "id": "q16",
+   "status": "VERIFIED",
+   "q": "ดึงกล่องมวล 12 kg ให้เคลื่อนที่ด้วยความเร็วคงตัวบนพื้นราบด้วยแรงระดับ 36 N ค่า μₖ ใกล้เคียงข้อใดที่สุด",
+   "options": [
+    "0.60",
+    "3.0",
+    "0.31",
+    "0.03"
+   ],
+   "answer": 2,
+   "explain": "ความเร็วคงตัว fₖ = 36 N, N = 117.6 N, μₖ = 36 ÷ 117.6 = 0.306"
+  },
+  {
+   "id": "q17",
+   "status": "VERIFIED",
+   "q": "ถ้าระยะห่างระหว่างมวลสองก้อนเพิ่มขึ้นเป็น 3 เท่า แรงดึงดูดระหว่างมวลทั้งสองเปลี่ยนเป็นเท่าใด",
+   "options": [
+    "1/3 เท่า",
+    "9 เท่า",
+    "3 เท่า",
+    "1/9 เท่า"
+   ],
+   "answer": 3,
+   "explain": "F ∝ 1/R² จึงเหลือ 1/3² = 1/9"
+  },
+  {
+   "id": "q18",
+   "status": "VERIFIED",
+   "q": "ที่ระยะ 5R จากใจกลางโลก ค่า g เป็นเท่าใด เมื่อ g ที่ผิวโลกเป็น 9.8 N/kg",
+   "options": [
+    "1.96 N/kg",
+    "0.39 N/kg",
+    "2.45 N/kg",
+    "0.078 N/kg"
+   ],
+   "answer": 1,
+   "explain": "g ∝ 1/r² ระยะเป็น 5 เท่า g จึงเหลือ 9.8 ÷ 25 = 0.392 N/kg"
+  },
+  {
+   "id": "q19",
+   "status": "VERIFIED",
+   "q": "ที่ผิวดาวอังคาร g = 3.72 N/kg คนมวล 50 kg มีมวลและน้ำหนักบนดาวอังคารเท่าใด",
+   "options": [
+    "มวล 19 kg น้ำหนัก 186 N",
+    "มวล 50 kg น้ำหนัก 490 N",
+    "มวล 50 kg น้ำหนัก 186 N",
+    "มวล 50 kg น้ำหนัก 13.4 N"
+   ],
+   "answer": 2,
+   "explain": "มวลไม่เปลี่ยน W = 50 × 3.72 = 186 N"
+  },
+  {
+   "id": "q20",
+   "status": "VERIFIED",
+   "q": "กล่องไถลลงพื้นเอียงเกลี้ยงที่เอียง 53° (sin53° = 0.8) ความเร่งกี่ m/s²",
+   "options": [
+    "7.84",
+    "4.9",
+    "5.9",
+    "9.8"
+   ],
+   "answer": 0,
+   "explain": "a = g sinθ = 9.8 × 0.8 = 7.84 ไม่ขึ้นกับมวล"
+  },
+  {
+   "id": "q21",
+   "status": "VERIFIED",
+   "q": "คนมวล 60 kg ยืนบนเครื่องชั่งในลิฟต์ที่เร่งลงด้วย 2.0 m/s² เครื่องชั่งอ่านกี่นิวตัน",
+   "options": [
+    "588 N",
+    "468 N",
+    "708 N",
+    "120 N"
+   ],
+   "answer": 1,
+   "explain": "N = m(g + a) = 60(9.8 − 2.0) = 468 N"
+  },
+  {
+   "id": "q22",
+   "status": "VERIFIED",
+   "q": "ลิฟต์เคลื่อนที่ขึ้นด้วยความเร็วคงตัว เครื่องชั่งในลิฟต์อ่านค่าเทียบกับน้ำหนักจริงของคนเป็นอย่างไร",
+   "options": [
+    "มากกว่า",
+    "น้อยกว่า",
+    "เป็นศูนย์",
+    "เท่ากัน"
+   ],
+   "answer": 3,
+   "explain": "ความเร็วคงตัว a = 0 จึง N = mg"
+  },
+  {
+   "id": "q23",
+   "status": "VERIFIED",
+   "q": "รถ 2.0 kg และ 3.0 kg ผูกด้วยเชือกเบา ออกแรง 20 N ดึงรถ 2.0 kg ไปข้างหน้าบนพื้นเกลี้ยง แรงดึงเชือกกี่นิวตัน",
+   "options": [
+    "8 N",
+    "20 N",
+    "12 N",
+    "4 N"
+   ],
+   "answer": 2,
+   "explain": "a = 20 ÷ 5 = 4 m/s² รถ 3.0 kg ถูกเชือกดึงอย่างเดียว T = 3.0 × 4 = 12 N"
+  },
+  {
+   "id": "q24",
+   "status": "VERIFIED",
+   "q": "เครื่องแอตวูดมีมวล 3.0 kg กับ 7.0 kg ความเร่งของมวลทั้งสองกี่ m/s²",
+   "options": [
+    "3.92",
+    "2.94",
+    "9.8",
+    "5.88"
+   ],
+   "answer": 0,
+   "explain": "a = (7 − 3)(9.8) ÷ (7 + 3) = 3.92"
+  }
+ ]
+}
+</script><h2 class="sec">แบบทดสอบกรอกตัวเลข</h2><div id="numq-ch03"></div><script type="application/json" data-numq="numq-ch03">
+{
+ "id": "ch03n",
+ "items": [
+  {
+   "id": "n1",
+   "q": "แรง 25 N และ 10 N ไปทางขวา กับแรง 40 N ไปทางซ้าย กระทำต่อวัตถุเดียว ขนาดแรงลัพธ์กี่นิวตัน",
+   "unit": "N",
+   "answer": 5,
+   "tol": 0.01,
+   "show": "5",
+   "explain": "(25 + 10) − 40 = −5 ขนาด 5 N ไปทางซ้าย"
+  },
+  {
+   "id": "n2",
+   "q": "แรง 120 N ทำมุม 25° กับแนวระดับ องค์ประกอบในแนวระดับกี่นิวตัน (ปัดทศนิยม 1 ตำแหน่ง)",
+   "unit": "N",
+   "answer": 108.8,
+   "tol": 0.1,
+   "show": "108.8",
+   "explain": "120 cos25° = 108.76"
+  },
+  {
+   "id": "n3",
+   "q": "แรงลัพธ์ 4200 N กระทำต่อรถมวล 1500 kg ความเร่งกี่ m/s²",
+   "unit": "m/s²",
+   "answer": 2.8,
+   "tol": 0.01,
+   "show": "2.8",
+   "explain": "4200 ÷ 1500"
+  },
+  {
+   "id": "n4",
+   "q": "รถมวล 1200 kg เพิ่มความเร็วจาก 10 m/s เป็น 30 m/s ใน 5.0 s แรงลัพธ์กี่นิวตัน",
+   "unit": "N",
+   "answer": 4800,
+   "tol": 1,
+   "show": "4800",
+   "explain": "a = 20 ÷ 5.0 = 4.0 m/s² ΣF = 1200 × 4.0"
+  },
+  {
+   "id": "n5",
+   "q": "เลื่อนมวล 60 kg ไถลบนพื้นราบ μₖ = 0.15 แรงเสียดทานจลน์กี่นิวตัน (ปัดทศนิยม 1 ตำแหน่ง)",
+   "unit": "N",
+   "answer": 88.2,
+   "tol": 0.1,
+   "show": "88.2",
+   "explain": "0.15 × 60 × 9.8"
+  },
+  {
+   "id": "n6",
+   "q": "ออกแรงผลัก 90 N ในแนวระดับ ให้กล่องมวล 30 kg ไถลบนพื้นราบ μₖ = 0.20 ความเร่งกี่ m/s² (ปัดทศนิยม 2 ตำแหน่ง)",
+   "unit": "m/s²",
+   "answer": 1.04,
+   "tol": 0.01,
+   "show": "1.04",
+   "explain": "f = 0.2 × 294 = 58.8 → a = (90 − 58.8) ÷ 30"
+  },
+  {
+   "id": "n7",
+   "q": "มวล 5.0 kg กับ 20 kg ห่างกัน 0.50 m แรงดึงดูดระหว่างกันกี่ ×10⁻⁸ N (G = 6.67 × 10⁻¹¹ N·m²/kg²)",
+   "unit": "×10⁻⁸ N",
+   "answer": 2.67,
+   "tol": 0.01,
+   "show": "2.67",
+   "explain": "(6.67×10⁻¹¹)(5)(20) ÷ 0.25 = 2.668 × 10⁻⁸"
+  },
+  {
+   "id": "n8",
+   "q": "ที่ระยะ 1.25 เท่าของรัศมีโลกจากใจกลางโลก ค่า g กี่ N/kg (ปัดทศนิยม 2 ตำแหน่ง)",
+   "unit": "N/kg",
+   "answer": 6.27,
+   "tol": 0.01,
+   "show": "6.27",
+   "explain": "9.8 ÷ 1.25² = 9.8 ÷ 1.5625 = 6.272"
+  },
+  {
+   "id": "n9",
+   "q": "กล่องมวล 5.0 kg ไถลลงพื้นเอียง 30° μₖ = 0.10 ความเร่งกี่ m/s² (ปัดทศนิยม 2 ตำแหน่ง)",
+   "unit": "m/s²",
+   "answer": 4.05,
+   "tol": 0.01,
+   "show": "4.05",
+   "explain": "a = 9.8(0.5 − 0.10 × 0.866)"
+  },
+  {
+   "id": "n10",
+   "q": "คนมวล 65 kg ยืนในลิฟต์ที่เร่งขึ้น 0.80 m/s² เครื่องชั่งอ่านกี่นิวตัน",
+   "unit": "N",
+   "answer": 689,
+   "tol": 0.5,
+   "show": "689",
+   "explain": "N = 65(9.8 + 0.8)"
+  },
+  {
+   "id": "n11",
+   "q": "เครื่องแอตวูดมวล 4.0 kg กับ 6.0 kg แรงดึงเชือกกี่นิวตัน (ปัดทศนิยม 2 ตำแหน่ง)",
+   "unit": "N",
+   "answer": 47.04,
+   "tol": 0.02,
+   "show": "47.04",
+   "explain": "a = 1.96, T = 4(9.8 + 1.96)"
+  },
+  {
+   "id": "n12",
+   "q": "รถวิ่ง 15 m/s แล้วล็อกล้อไถลบนพื้นราบ μₖ = 0.50 ระยะไถลกี่เมตร (ปัดทศนิยม 2 ตำแหน่ง)",
+   "unit": "m",
+   "answer": 22.96,
+   "tol": 0.02,
+   "show": "22.96",
+   "explain": "d = v² ÷ (2μg) = 225 ÷ 9.8"
+  }
+ ]
+}
+</script><h2 class="sec">ทบทวนตรงไหนดี</h2><div class="box"><div class="table-scroll"><table class="data"><thead><tr><th>เรื่องในเอกสารประกอบการเรียน</th><th>อ่านสรุป</th><th>เล่นแบบจำลอง</th><th>ข้อในหน้านี้</th></tr></thead><tbody><tr><td>1 ลักษณะของแรง แผนภาพวัตถุอิสระ แรงบางชนิด</td><td>หัวข้อ 1–4</td><td>1, 8</td><td>ข้อ 1–3</td></tr><tr><td>2 แรงลัพธ์ (แนวเดียวกัน ทำมุมกัน องค์ประกอบ)</td><td>หัวข้อ 5–8</td><td>1</td><td>ข้อ 4–7 และกรอกข้อ 1–2</td></tr><tr><td>3 กฎของนิวตัน</td><td>หัวข้อ 9–13</td><td>2, 8</td><td>ข้อ 8–12 และกรอกข้อ 3–4</td></tr><tr><td>4 แรงบนพื้นราบ แรงเสียดทาน</td><td>หัวข้อ 12, 14–16</td><td>2, 3</td><td>ข้อ 13–16 และกรอกข้อ 5–6, 12</td></tr><tr><td>5 แรงในแนวดิ่ง ลิฟต์</td><td>หัวข้อ 21</td><td>7</td><td>ข้อ 21–22 และกรอกข้อ 10</td></tr><tr><td>6 พื้นเอียง</td><td>หัวข้อ 20</td><td>4</td><td>ข้อ 20 และกรอกข้อ 9</td></tr><tr><td>7 แรงระหว่างวัตถุ รอก</td><td>หัวข้อ 22–23</td><td>5</td><td>ข้อ 23–24 และกรอกข้อ 11</td></tr><tr><td>8 แรงดึงดูดระหว่างมวล สนามโน้มถ่วง</td><td>หัวข้อ 17–19</td><td>6</td><td>ข้อ 17–19 และกรอกข้อ 7–8</td></tr></tbody></table></div></div><h2 class="sec">ไปต่อ</h2><div class="next"><a class="btn" href="summary.html">กลับไปอ่านเนื้อหา</a><a class="btn btn-primary" href="sim.html">ลองเล่นแบบจำลอง</a></div>
+</main>
+<script defer src="../../js/quiz.js?v=2"></script><script defer src="../../js/ch01-lib.js?v=12"></script><script defer src="../../js/ch01-quiz.js?v=2"></script><script defer src="../../js/math.js"></script>
+<script>(function () {
+  var inner = window.frameElement && window.frameElement.id === 'lesson';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    if (inner && a.matches('.back')) { e.preventDefault(); window.parent.closeLesson(); return; }
+    if (a.matches('a.ch')) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.id = 'lesson';
+      f.title = 'บทเรียน';
+      f.src = a.getAttribute('href');
+      f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:10';
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(f);
+    }
+  });
+  window.closeLesson = function () {
+    var f = document.getElementById('lesson');
+    if (f) f.remove();
+    document.body.style.overflow = '';
+  };
+})();</script></body></html>
