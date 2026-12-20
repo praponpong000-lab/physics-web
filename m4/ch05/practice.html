@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บทที่ 5 แบบฝึกหัด | ฟิสิกส์กับครูสุวนันท์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="../../style.css?v=2"><link rel="stylesheet" href="../../lesson.css?v=4">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>.numrow{display:flex;gap:10px;align-items:center;margin-top:8px}.numrow input{font:inherit;min-height:44px;width:10em;border:2px solid var(--ink,#0F172A);border-radius:10px;padding:4px 10px;background:#fff}fieldset.is-right{border-color:#0d8458;background:#F0FDF6}fieldset.is-bad{border-color:#B91C1C;background:#FEF2F2}.table-scroll{overflow-x:auto}table.data td{vertical-align:top}</style>
+<style>
+.grp{border-color:#99F6E4}.rbox{background:#F0FDFA}.chips button{background:#CCFBF1}
+.sim .panel>h3{background:#CCFBF1}.sim .grp legend{color:#115E59}
+</style></head><body style="--c:#3DD9B3"><main>
+<a class="back" href="../../m4.html">‹ บทเรียน ม.4 ทั้งหมด</a>
+<header class="lhead"><div>
+<div class="crumb"><span class="pill c">ม.4 บทที่ 5</span><span class="pill">แบบฝึกหัด</span></div>
+<h1>งานและพลังงาน</h1><p>ทำแบบทดสอบที่ตรวจคำตอบได้ทันที และดูว่าแต่ละเรื่องควรทบทวนหัวข้อไหน</p>
+<nav class="part-nav" aria-label="ส่วนของบทที่ 5"><a href="summary.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c5-2 9-1 12 2 3-3 7-4 12-2v19c-5-2-9-1-12 2-3-3-7-4-12-2ZM16 9v19"/></svg>สรุปและสูตร</a><a href="sim.html"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M13 11l8 5-8 5Z" fill="#fff"/></svg>แบบจำลอง</a><span aria-current="page"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M10 16l4 4 8-9"/></svg>แบบฝึกหัด</span></nav></div>
+<img src="../../assets/thumb.png" alt="การ์ตูนครูยกนิ้วให้กำลังใจ"></header>
+<div class="note extra" style="margin-top:18px"><p class="note-title">วิธีใช้หน้านี้</p><p>ทำแบบทดสอบ 2 ชุดที่ตรวจคำตอบได้ทันที แล้วดูตารางด้านล่างเพื่อรู้ว่าแต่ละเรื่องควรกลับไปอ่านหัวข้อไหน บทนี้ใช้ g = 10 m/s² ตามใบงานครู</p></div><h2 class="sec">แบบทดสอบเลือกคำตอบ</h2><div id="quiz-ch05"></div><noscript><p>แบบทดสอบต้องเปิดใช้ JavaScript</p></noscript><script type="application/json" data-quiz="quiz-ch05">
+{
+ "id": "ch05",
+ "items": [
+  {
+   "id": "q1",
+   "status": "VERIFIED",
+   "q": "ข้อใดมีการทำงานในทางฟิสิกส์",
+   "options": [
+    "ดันกำแพงสุดแรงแต่กำแพงไม่ขยับ",
+    "ถือกระเป๋ายืนนิ่ง ๆ",
+    "ลากลังไปบนพื้น",
+    "แบกกระเป๋าเดินบนพื้นราบด้วยความเร็วคงที่ (คิดแรงที่แบกขึ้น)"
+   ],
+   "answer": 2,
+   "explain": "ต้องมีการกระจัดในแนวเดียวกับส่วนของแรง"
+  },
+  {
+   "id": "q2",
+   "status": "VERIFIED",
+   "q": "แรงใดต่อไปนี้ทำงานเป็นลบ ขณะกล่องไถลไปข้างหน้าบนพื้นฝืด",
+   "options": [
+    "แรงเสียดทาน",
+    "น้ำหนักกล่อง",
+    "แรงปฏิกิริยาตั้งฉากจากพื้น",
+    "ไม่มีแรงใดทำงานลบ"
+   ],
+   "answer": 0,
+   "explain": "แรงเสียดทานสวนการกระจัด θ = 180°"
+  },
+  {
+   "id": "q3",
+   "status": "VERIFIED",
+   "q": "ดึงของด้วยแรง 20 N ทำมุม 60° กับแนวราบ ไปได้ 6 m งานของแรงดึงเท่าใด",
+   "options": [
+    "120 J",
+    "104 J",
+    "0 J",
+    "60 J"
+   ],
+   "answer": 3,
+   "explain": "W = 20 × 6 × cos60° = 60 J"
+  },
+  {
+   "id": "q4",
+   "status": "VERIFIED",
+   "q": "ยกของ 5 kg ขึ้นจากพื้นสูง 2 m ด้วยความเร็วคงที่ งานของแรงยกเท่าใด",
+   "options": [
+    "10 J",
+    "100 J",
+    "50 J",
+    "200 J"
+   ],
+   "answer": 1,
+   "explain": "F = mg = 50 N, W = 50 × 2 = 100 J"
+  },
+  {
+   "id": "q5",
+   "status": "VERIFIED",
+   "q": "แบกของ 8 kg เดินไปตามทางราบ 10 m ด้วยความเร็วคงที่ งานของแรงแบกเท่าใด",
+   "options": [
+    "800 J",
+    "80 J",
+    "−800 J",
+    "0 J"
+   ],
+   "answer": 3,
+   "explain": "แรงแบกชี้ขึ้น ตั้งฉากกับการเดิน"
+  },
+  {
+   "id": "q6",
+   "status": "VERIFIED",
+   "q": "กราฟ F–s: แรง 10 N คงที่ในช่วง 0–3 m แล้ว −5 N ในช่วง 3–5 m งานรวมเท่าใด",
+   "options": [
+    "40 J",
+    "30 J",
+    "20 J",
+    "10 J"
+   ],
+   "answer": 2,
+   "explain": "30 − 10 = 20 J"
+  },
+  {
+   "id": "q7",
+   "status": "VERIFIED",
+   "q": "สปริงค่าคงตัว 400 N/m ถูกกด 5 cm มีพลังงานศักย์ยืดหยุ่นเท่าใด",
+   "options": [
+    "0.5 J",
+    "1.0 J",
+    "10 J",
+    "20 J"
+   ],
+   "answer": 0,
+   "explain": "½ × 400 × 0.05² = 0.5 J"
+  },
+  {
+   "id": "q8",
+   "status": "VERIFIED",
+   "q": "ยืดสปริงจาก 0 ถึง x ใช้งาน W ถ้ายืดต่อจาก x ถึง 2x ต้องใช้งานเพิ่มเท่าใด",
+   "options": [
+    "W",
+    "3W",
+    "2W",
+    "4W"
+   ],
+   "answer": 1,
+   "explain": "½k(4x² − x²) = 3 × ½kx²"
+  },
+  {
+   "id": "q9",
+   "status": "VERIFIED",
+   "q": "มอเตอร์สองตัวยกของชุดเดียวกันสูงเท่ากัน ตัว A ใช้ 5 s ตัว B ใช้ 20 s ข้อใดถูก",
+   "options": [
+    "A กำลังเป็น 4 เท่าของ B",
+    "A ทำงานมากกว่า B 4 เท่า",
+    "B กำลังมากกว่า A",
+    "กำลังเท่ากันเพราะงานเท่ากัน"
+   ],
+   "answer": 0,
+   "explain": "งานเท่ากัน P = W/t"
+  },
+  {
+   "id": "q10",
+   "status": "VERIFIED",
+   "q": "รถเข็นถูกลากด้วยแรง 80 N ให้เคลื่อนที่ 1.5 m/s ในแนวแรง กำลังของแรงลากเท่าใด",
+   "options": [
+    "53 W",
+    "81.5 W",
+    "180 W",
+    "120 W"
+   ],
+   "answer": 3,
+   "explain": "P = Fv = 80 × 1.5 = 120 W"
+  },
+  {
+   "id": "q11",
+   "status": "VERIFIED",
+   "q": "อัตราเร็วของรถเพิ่มเป็น 3 เท่า พลังงานจลน์เป็นกี่เท่า",
+   "options": [
+    "3 เท่า",
+    "9 เท่า",
+    "6 เท่า",
+    "เท่าเดิม"
+   ],
+   "answer": 1,
+   "explain": "Ek แปรตาม v²"
+  },
+  {
+   "id": "q12",
+   "status": "VERIFIED",
+   "q": "ของมวล 2 kg อยู่ต่ำกว่าระดับอ้างอิง 3 m พลังงานศักย์โน้มถ่วงเท่าใด",
+   "options": [
+    "60 J",
+    "0 J",
+    "−60 J",
+    "−6 J"
+   ],
+   "answer": 2,
+   "explain": "Ep = mgh โดย h = −3 m"
+  },
+  {
+   "id": "q13",
+   "status": "VERIFIED",
+   "q": "ปล่อยลูกบอลจากความสูงเดียวกัน ลูกหนัก 2 kg กับ 5 kg (ไม่มีแรงต้าน) ถึงพื้นด้วยอัตราเร็ว",
+   "options": [
+    "ลูกหนักเร็วกว่า",
+    "เท่ากัน",
+    "ลูกเบาเร็วกว่า",
+    "ขึ้นกับรูปทรง"
+   ],
+   "answer": 1,
+   "explain": "v = √(2gh) ไม่มีมวล"
+  },
+  {
+   "id": "q14",
+   "status": "VERIFIED",
+   "q": "ปล่อยจากความสูง h ได้อัตราเร็ว v ที่พื้น ถ้าต้องการ 3v ต้องปล่อยจากความสูง",
+   "options": [
+    "3h",
+    "6h",
+    "√3 h",
+    "9h"
+   ],
+   "answer": 3,
+   "explain": "h แปรตาม v²"
+  },
+  {
+   "id": "q15",
+   "status": "VERIFIED",
+   "q": "กล่องไถลบนพื้นฝืดจนหยุด พลังงานจลน์ที่หายไปเป็นอย่างไร",
+   "options": [
+    "เปลี่ยนเป็นความร้อนและเสียง",
+    "หายไปเฉย ๆ",
+    "เปลี่ยนเป็นพลังงานศักย์โน้มถ่วง",
+    "ยังอยู่ในกล่องเป็นพลังงานจลน์"
+   ],
+   "answer": 0,
+   "explain": "พลังงานรวมไม่หาย แค่เปลี่ยนรูป"
+  },
+  {
+   "id": "q16",
+   "status": "VERIFIED",
+   "q": "ลูกตุ้มแกว่งในสุญญากาศ ที่จุดใดพลังงานจลน์มากที่สุด",
+   "options": [
+    "จุดสูงสุดฝั่งซ้าย",
+    "จุดสูงสุดฝั่งขวา",
+    "จุดต่ำสุด",
+    "เท่ากันทุกจุด"
+   ],
+   "answer": 2,
+   "explain": "Ep น้อยสุดที่จุดต่ำสุด Ek จึงมากสุด"
+  },
+  {
+   "id": "q17",
+   "status": "VERIFIED",
+   "q": "ข้อใดกล่าวถึงเครื่องกลได้ถูกต้อง",
+   "options": [
+    "ช่วยให้ทำงานน้อยลง",
+    "ประสิทธิภาพมากกว่า 100% ได้",
+    "M.A. ต้องมากกว่า 1 เสมอ",
+    "ช่วยผ่อนแรงแต่ไม่ลดงานที่ต้องทำ"
+   ],
+   "answer": 3,
+   "explain": "งานเข้าไม่น้อยกว่างานออก"
+  },
+  {
+   "id": "q18",
+   "status": "VERIFIED",
+   "q": "รอกเดี่ยวตายตัวที่ไม่มีแรงเสียดทานมี M.A. เท่าใด",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "4"
+   ],
+   "answer": 1,
+   "explain": "เปลี่ยนแค่ทิศแรง"
+  },
+  {
+   "id": "q19",
+   "status": "VERIFIED",
+   "q": "พื้นเอียงยาว 4 m สูง 1 m (ลื่น) มี M.A. เท่าใด",
+   "options": [
+    "0.25",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "explain": "M.A. = s/h = 4"
+  },
+  {
+   "id": "q20",
+   "status": "VERIFIED",
+   "q": "ล้อกับเพลามี R = 40 cm r = 8 cm (ไม่มีแรงเสียดทาน) ยกของ 500 N ต้องใช้แรง",
+   "options": [
+    "100 N",
+    "62.5 N",
+    "200 N",
+    "2500 N"
+   ],
+   "answer": 0,
+   "explain": "F = 500 × 8 ÷ 40 = 100 N"
+  }
+ ]
+}
+</script><h2 class="sec">แบบทดสอบกรอกตัวเลข</h2><div id="numq-ch05"></div><script type="application/json" data-numq="numq-ch05">
+{
+ "id": "ch05n",
+ "items": [
+  {
+   "id": "n1",
+   "q": "ออกแรง 50 N ดึงกล่องทำมุม 53° กับพื้นราบ ไป 8 m งานของแรงดึงเป็นกี่จูล",
+   "unit": "J",
+   "answer": 240,
+   "tol": 0.5,
+   "show": "240",
+   "explain": "50 × 8 × cos53° (0.6)"
+  },
+  {
+   "id": "n2",
+   "q": "ลากกล่อง 20 kg บนพื้นราบ μ = 0.3 ไป 10 m ด้วยความเร็วคงที่ด้วยแรงแนวราบ งานของแรงลากเป็นกี่จูล",
+   "unit": "J",
+   "answer": 600,
+   "tol": 1,
+   "show": "600",
+   "explain": "F = f = 0.3 × 200 = 60 N"
+  },
+  {
+   "id": "n3",
+   "q": "สปริง k = 500 N/m ยืดอยู่ 10 cm ดึงต่อจนยืด 30 cm ต้องทำงานกี่จูล",
+   "unit": "J",
+   "answer": 20,
+   "tol": 0.1,
+   "show": "20",
+   "explain": "½ × 500 × (0.3² − 0.1²)"
+  },
+  {
+   "id": "n4",
+   "q": "ปั๊มน้ำยกน้ำ 300 kg ขึ้นสูง 12 m ใน 1 นาที กำลังกี่วัตต์ (ไม่คิดการสูญเสีย)",
+   "unit": "W",
+   "answer": 600,
+   "tol": 1,
+   "show": "600",
+   "explain": "mgh ÷ 60"
+  },
+  {
+   "id": "n5",
+   "q": "รถมวล 800 kg วิ่ง 90 km/h มีพลังงานจลน์กี่กิโลจูล",
+   "unit": "kJ",
+   "answer": 250,
+   "tol": 0.5,
+   "show": "250",
+   "explain": "90 km/h = 25 m/s, ½ × 800 × 25²"
+  },
+  {
+   "id": "n6",
+   "q": "โยนลูกบอลขึ้นตรง ๆ ด้วย 14 m/s จะขึ้นสูงสุดกี่เมตร",
+   "unit": "m",
+   "answer": 9.8,
+   "tol": 0.05,
+   "show": "9.8",
+   "explain": "v² ÷ 2g = 196 ÷ 20"
+  },
+  {
+   "id": "n7",
+   "q": "กล่อง 2 kg ไถลด้วย 6 m/s บนพื้นราบ μ = 0.3 จะไปได้กี่เมตรจึงหยุด",
+   "unit": "m",
+   "answer": 6,
+   "tol": 0.05,
+   "show": "6",
+   "explain": "½v² = μgs → 18 = 3s"
+  },
+  {
+   "id": "n8",
+   "q": "ปล่อยกล่อง 0.5 kg จากสูง 3.2 m ไถลลงรางลื่นแล้วชนสปริง k = 400 N/m สปริงยุบกี่เมตร",
+   "unit": "m",
+   "answer": 0.283,
+   "tol": 0.005,
+   "show": "≈ 0.283",
+   "explain": "mgh = ½kx² → x² = 0.08"
+  },
+  {
+   "id": "n9",
+   "q": "กระสุน 10 g ความเร็ว 300 m/s ฝังในท่อนไม้ลึก 9 cm แรงต้านเฉลี่ยกี่นิวตัน",
+   "unit": "N",
+   "answer": 5000,
+   "tol": 10,
+   "show": "5000",
+   "explain": "½ × 0.01 × 300² = F × 0.09"
+  },
+  {
+   "id": "n10",
+   "q": "คานยาว 2 m จุดหมุนห่างวัตถุหนัก 900 N 0.4 m ต้องออกแรงที่อีกปลายกี่นิวตัน (ไม่คิดน้ำหนักคาน)",
+   "unit": "N",
+   "answer": 225,
+   "tol": 0.5,
+   "show": "225",
+   "explain": "900 × 0.4 = F × 1.6"
+  },
+  {
+   "id": "n11",
+   "q": "พื้นเอียงยาว 3 m สูง 1 m ดันกล่องหนัก 600 N ด้วยแรง 250 N ประสิทธิภาพกี่เปอร์เซ็นต์",
+   "unit": "%",
+   "answer": 80,
+   "tol": 0.5,
+   "show": "80",
+   "explain": "(600 × 1) ÷ (250 × 3)"
+  },
+  {
+   "id": "n12",
+   "q": "สกรูมีระยะเกลียว 5 mm หมุนด้วยคันยาว 0.35 m (ไม่มีแรงเสียดทาน) M.A. ประมาณเท่าใด (ใช้ π = 22/7)",
+   "unit": "",
+   "answer": 440,
+   "tol": 1,
+   "show": "440",
+   "explain": "2π × 0.35 ÷ 0.005"
+  }
+ ]
+}
+</script><h2 class="sec">ทบทวนตรงไหนดี</h2><div class="box"><div class="table-scroll"><table class="data"><thead><tr><th>เรื่องในเอกสารประกอบการเรียน</th><th>อ่านสรุป</th><th>เล่นแบบจำลอง</th><th>ข้อในหน้านี้</th></tr></thead><tbody><tr><td>งานของแรงคงตัว</td><td><a href="summary.html#t1">หัวข้อ 1</a></td><td><a href="sim.html#s1">ลากกล่อง</a></td><td>เลือกตอบ 1–5 · กรอก 1–2</td></tr><tr><td>งานของแรงไม่คงตัว กราฟ สปริง</td><td><a href="summary.html#t2">หัวข้อ 2</a></td><td><a href="sim.html#s2">กราฟ F–s</a></td><td>เลือกตอบ 6–8 · กรอก 3</td></tr><tr><td>กำลัง</td><td><a href="summary.html#t3">หัวข้อ 3</a></td><td><a href="sim.html#s3">แข่งยกของ</a></td><td>เลือกตอบ 9–10 · กรอก 4</td></tr><tr><td>พลังงานจลน์และศักย์</td><td><a href="summary.html#t4">หัวข้อ 4</a></td><td><a href="sim.html#s4">แท่งพลังงาน</a></td><td>เลือกตอบ 11–12 · กรอก 5</td></tr><tr><td>การอนุรักษ์พลังงานกล</td><td><a href="summary.html#t5">หัวข้อ 5</a></td><td><a href="sim.html#s5">รถไฟเหาะ</a> <a href="sim.html#s6">สปริง</a> <a href="sim.html#s7">ลูกตุ้ม</a></td><td>เลือกตอบ 13–16 · กรอก 6–9</td></tr><tr><td>เครื่องกล</td><td><a href="summary.html#t6">หัวข้อ 6</a></td><td><a href="sim.html#s8">เครื่องกล</a></td><td>เลือกตอบ 17–20 · กรอก 10–12</td></tr></tbody></table></div></div><h2 class="sec">ไปต่อ</h2><div class="next"><a class="btn" href="summary.html">กลับไปอ่านเนื้อหา</a><a class="btn btn-primary" href="sim.html">ลองเล่นแบบจำลอง</a></div>
+</main>
+<script defer src="../../js/quiz.js?v=4"></script><script defer src="../../js/ch01-lib.js?v=4"></script><script defer src="../../js/ch01-quiz.js?v=4"></script><script defer src="../../js/math.js"></script>
+<script>(function () {
+  var inner = window.frameElement && window.frameElement.id === 'lesson';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    if (inner && a.matches('.back')) { e.preventDefault(); window.parent.closeLesson(); return; }
+    if (a.matches('a.ch')) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.id = 'lesson';
+      f.title = 'บทเรียน';
+      f.src = a.getAttribute('href');
+      f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:10';
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(f);
+    }
+  });
+  window.closeLesson = function () {
+    var f = document.getElementById('lesson');
+    if (f) f.remove();
+    document.body.style.overflow = '';
+  };
+})();</script></body></html>
