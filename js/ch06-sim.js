@@ -187,7 +187,7 @@
     /* vector panel */
     o += rect(6, 234, 328, 120, "#fff", 10, "#99F6E4", 1.5);
     o += txt(14, 250, "p ก่อน " + big(Math.hypot(R.pbx, R.pby)), 12, BL, "start", 500) + txt(14, 267, "p หลัง " + big(Math.hypot(R.pax, R.pay)), 12, RD, "start", 500) + txt(14, 284, "Δp = " + big(R.J) + " kg·m/s", 12, PU, "start", 600);
-    o += txt(14, 303, "J = " + big(R.J) + " N·s", 12.5, INK, "start", 600) + txt(14, 321, "F เฉลี่ย = " + big(R.F) + " N", 12.5, INK, "start", 600) + txt(14, 339, "(Δt = " + dtTxt(p.dt) + " s)", 11, MUT, "start");
+    o += txt(14, 303, "I = " + big(R.J) + " N·s", 12.5, INK, "start", 600) + txt(14, 321, "F เฉลี่ย = " + big(R.F) + " N", 12.5, INK, "start", 600) + txt(14, 339, "(Δt = " + dtTxt(p.dt) + " s)", 11, MUT, "start");
     var show = phase === 0 || phase === 3 || t > T1;
     if (p.mode === "floor") {
       var mx = Math.max(Math.abs(R.pby), Math.abs(R.pay), 1e-9), k3 = 40 / mx, o0 = 296;
@@ -211,7 +211,7 @@
   function bounceOuts(p) {
     var R = bounceModel(p);
     var rows = p.mode === "floor" ? [["ความเร็วชนพื้น u = √(2gh₁)", num(R.u, 2) + " m/s ลง"], ["ความเร็วเด้ง v = √(2gh₂)", num(R.v, 2) + " m/s ขึ้น"]] : [["อัตราเร็วก่อนชน u", num(R.u, 2) + " m/s"], ["อัตราเร็วหลังชน v", num(R.v, 2) + " m/s"]];
-    rows.push(["p ก่อน = mu", big(Math.hypot(R.pbx, R.pby)) + " kg·m/s"], ["p หลัง = mv", big(Math.hypot(R.pax, R.pay)) + " kg·m/s"], ["การดล J = ขนาด Δp", big(R.J) + " N·s"], ["แรงเฉลี่ย F = Δp/Δt (ไม่คิด mg)", big(R.F) + " N"]);
+    rows.push(["p ก่อน = mu", big(Math.hypot(R.pbx, R.pby)) + " kg·m/s"], ["p หลัง = mv", big(Math.hypot(R.pax, R.pay)) + " kg·m/s"], ["การดล I = ขนาด Δp", big(R.J) + " N·s"], ["แรงเฉลี่ย F = Δp/Δt (ไม่คิด mg)", big(R.F) + " N"]);
     return rows;
   }
 
@@ -309,15 +309,15 @@
     var vn = p.u; for (i = 1; i <= j; i++) vn += ftAt(P, P[0][0] + (P[P.length - 1][0] - P[0][0]) * (i - .5) / N) / p.m * dT;
     o += ln(10, 274, 330, 274, "#B45309", 2.4) + rect(cx - 17, 250, 34, 16, "#FCD34D", 4) + circ(cx - 10, 270, 4, "#334155") + circ(cx + 10, 270, 4, "#334155") + txt(cx, 262, num(p.m, 2) + " kg", 10, INK);
     if (Math.abs(vn) > .05) o += arrow(cx, 241, cx + (vn > 0 ? 1 : -1) * 30, 241, vcol(vn), 3.6);
-    o += txt(12, 296, "u = " + sig(p.u, 2) + " m/s", 13, vcol(p.u), "start", 500) + txt(170, 296, "J = " + sig(R.J, 2) + " N·s", 13, PU, "middle", 600);
+    o += txt(12, 296, "u = " + sig(p.u, 2) + " m/s", 13, vcol(p.u), "start", 500) + txt(170, 296, "I = " + sig(R.J, 2) + " N·s", 13, PU, "middle", 600);
     o += txt(328, 296, (frac >= 1 ? "v = " : t > 0 ? "v = " : "v หลัง = ") + sig(t > 0 ? vn : R.v, 2) + " m/s", 13, vcol(t > 0 ? vn : R.v), "end", 600);
     o += txt(170, 314, "พื้นที่เขียว = บวก · แดง = ลบ", 11.5, MUT);
     return { h: 322, svg: o, done: t >= DUR };
   }
   function ftOuts(p) {
     var R = ftModel(p);
-    return [["การดล J = พื้นที่ใต้กราฟ", sig(R.J, 3) + " N·s"], ["ช่วงเวลา Δt", p.unit === 1 || !p.unit ? num(R.T, 3) + " s" : num(R.T * 1000, 2) + " ms"], ["F เฉลี่ย = J/Δt", sig(R.Fav, 2) + " N"],
-      ["Δv = J/m", sig(R.dv, 3) + " m/s"], ["v หลัง = u + J/m", sig(R.v, 3) + " m/s"], ["Δp = mv − mu", sig(p.m * (R.v - p.u), 3) + " kg·m/s"]];
+    return [["การดล I = พื้นที่ใต้กราฟ", sig(R.J, 3) + " N·s"], ["ช่วงเวลา Δt", p.unit === 1 || !p.unit ? num(R.T, 3) + " s" : num(R.T * 1000, 2) + " ms"], ["F เฉลี่ย = J/Δt", sig(R.Fav, 2) + " N"],
+      ["Δv = I/m", sig(R.dv, 3) + " m/s"], ["v หลัง = u + I/m", sig(R.v, 3) + " m/s"], ["Δp = mv − mu", sig(p.m * (R.v - p.u), 3) + " kg·m/s"]];
   }
 
   /* =================================================================== 5. one-dimensional collision */

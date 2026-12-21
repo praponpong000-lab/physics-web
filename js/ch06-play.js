@@ -214,7 +214,7 @@
     go.addEventListener("click", function () {
       var R = J.c4(i, C6.ftState()); tries++;
       fb.className = "fb " + (R.ok ? "good" : "try");
-      if (R.ok) fb.textContent = "ถูกต้อง! J = " + num(R.J, 2) + " N·s ได้ v = " + sig(R.v, 2) + " m/s";
+      if (R.ok) fb.textContent = "ถูกต้อง! I = " + num(R.J, 2) + " N·s ได้ v = " + sig(R.v, 2) + " m/s";
       else if (!R.setup) fb.textContent = "กราฟตอนนี้ไม่ตรงเงื่อนไขของโจทย์ กด “ตั้งกราฟ” ก่อน แล้วปรับเฉพาะค่าที่โจทย์ให้ปรับ";
       else fb.textContent = "ได้ v = " + sig(R.v, 2) + " m/s " + (R.v < R.goal ? "น้อยไป เพราะพื้นที่ใต้กราฟ (การดล) ยังน้อย" : "มากไป เพราะพื้นที่ใต้กราฟ (การดล) มากเกิน") + (tries >= 2 ? " คำใบ้: หา J = m(v − u) ก่อน แล้วเทียบกับสูตรพื้นที่" : "");
     });
