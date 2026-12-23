@@ -44,6 +44,8 @@
     g.fillStyle = col; g.beginPath(); g.moveTo(x2, y); g.lineTo(x2 - 9 * s, y - 6); g.lineTo(x2 - 9 * s, y + 6); g.fill();
     text(g, lab, x2 + (s > 0 ? 4 : -14), y + 5, col, "600 14px Mitr, sans-serif");
   }
+  /* height/width of a stage: a wide card gets a flatter picture than a phone */
+  function flat(id, wide, narrow) { return $(id).clientWidth > 560 ? wide : narrow; }
   /* rows of curves against time; rows = [{label, col, fns:[{f, col, dash}]}] with f(t) in -1..1 */
   function graph(cv, ratio, rows, span, now, ticks) {
     var o = fit(cv, ratio), g = o.g, W = o.w, H = o.h - 14, L = 26, R = o.w - 8, rh = H / rows.length;
@@ -111,7 +113,7 @@
   pd.period = function () { return TAU * Math.sqrt(pd.L / pd.g); };
   pd.draw = function () {
     var T = this.period(), th = function (t) { return Math.cos(TAU * t / T); };
-    var o = fit($("pdCv"), 0.72), g = o.g, W = o.w, H = o.h, cx = W / 2, len = (H - 50) * (0.35 + 0.65 * this.L / 2);
+    var o = fit($("pdCv"), flat("pdCv", 0.6, 0.72)), g = o.g, W = o.w, H = o.h, cx = W / 2, len = (H - 50) * (0.35 + 0.65 * this.L / 2);
     var a = 2 * TH * D * th(this.t), bx = cx + len * Math.sin(a), by = 18 + len * Math.cos(a);
     line(g, cx - 40, 16, cx + 40, 16, "#CBD5E1", 8);
     line(g, cx, 18, cx, 18 + len + 20, C.ink, 1.5, [3, 4]);
@@ -119,9 +121,7 @@
     dot(g, bx, by, 14, C.soft, C.ink, 2.5);
     text(g, "ℓ = " + this.L.toFixed(2) + " m", 8, 18, C.muted);
     text(g, "มุมในภาพขยายให้เห็นชัด", 8, H - 6, C.muted, "12px Prompt, sans-serif");
-    graph($("pdGr"), 0.5, [{ label: "θ", col: C.x, fns: [{ f: th, col: C.x }] }], 6, this.t % 6, [["2 s", 2], ["4 s", 4], ["6 s", 6]]);
     put("pdTh", fmt(TH * th(this.t), 1) + "°"); put("pdT", T.toFixed(2) + " s"); put("pdF", (1 / T).toFixed(2) + " Hz");
-    put("pdTt", this.t.toFixed(2) + " s"); put("pdW", (TAU / T).toFixed(2) + " rad/s"); put("pdN", (this.t / T).toFixed(1) + " รอบ");
   };
 
   /* ---------- 3. mass-spring period ---------- */
@@ -131,7 +131,7 @@
   sp.period = function () { return sp.TA; };
   sp.draw = function () {
     var TA = this.TA, TB = this.TB(), xa = function (t) { return Math.cos(TAU * t / TA); }, xb = function (t) { return Math.cos(TAU * t / TB); };
-    var o = fit($("spCv"), 0.72), g = o.g, W = o.w, H = o.h, cx = W / 2, amp = W * 0.22;
+    var o = fit($("spCv"), flat("spCv", 0.3, 0.72)), g = o.g, W = o.w, H = o.h, cx = W / 2, amp = W * 0.22;
     [["A", xa, 1, C.blue, H * 0.42], ["B", xb, this.m, C.soft, H * 0.87]].forEach(function (r) {
       var px = cx + amp * r[1](sp.t), ty = r[4], bw = 36 + 7 * r[2];
       wall(g, ty, W);
@@ -140,10 +140,7 @@
       block(g, px - bw / 2, ty - 38, bw, 38, r[3]);
       text(g, r[0], px, ty - 14, C.ink, "600 15px Mitr, sans-serif", "center");
     });
-    graph($("spGr"), 0.62, [{ label: "A", col: C.x, fns: [{ f: xa, col: C.x }] }, { label: "B", col: C.c, fns: [{ f: xb, col: C.c }] }],
-      4, this.t % 4, [["1 s", 1], ["2 s", 2], ["3 s", 3], ["4 s", 4]]);
     put("spTa", TA.toFixed(2) + " s"); put("spTb", TB.toFixed(2) + " s"); put("spR", (TB / TA).toFixed(2) + " เท่า");
-    put("spTt", this.t.toFixed(2) + " s"); put("spFa", (1 / TA).toFixed(2) + " Hz"); put("spFb", (1 / TB).toFixed(2) + " Hz");
   };
 
   /* ---------- 4. initial phase ---------- */
@@ -169,10 +166,9 @@
     text(g, "−A", cx - r, ty + 24, C.a, "12px Prompt, sans-serif", "center");
     text(g, "+A", cx + r, ty + 24, C.a, "12px Prompt, sans-serif", "center");
     text(g, "สมดุล", cx, ty + 24, C.ink, "12px Prompt, sans-serif", "center");
-    graph($("phGr"), 0.5, [{ label: "x", col: C.ink, fns: [{ f: fa, col: C.x }, { f: fb, col: C.c, dash: [7, 5] }] }],
+    graph($("phGr"), 0.72, [{ label: "x", col: C.ink, fns: [{ f: fa, col: C.x }, { f: fb, col: C.c, dash: [7, 5] }] }],
       4, this.t % 4, [["T/2", 1], ["T", 2], ["3T/2", 3], ["2T", 4]]);
     put("phXa", fmt(0.2 * fa(this.t), 2) + " m"); put("phXb", fmt(0.2 * fb(this.t), 2) + " m"); put("phD", PHN[this.p] + " rad");
-    put("phTt", this.t.toFixed(2) + " s"); put("phDeg", this.p * 45 + "°");
   };
 
   /* ---------- 5. v and a against x ---------- */
@@ -187,7 +183,7 @@
   };
   va.draw = function () {
     var A = this.A, w = this.w, x = A * Math.sin(this.th), v = A * w * Math.cos(this.th), a = -w * w * x;
-    var o = fit($("vaCv"), 0.55), g = o.g, W = o.w, H = o.h, cx = W / 2, r = W * 0.28, px = cx + r * x / A, ty = H - 26;
+    var o = fit($("vaCv"), 0.62), g = o.g, W = o.w, H = o.h, cx = W / 2, r = W * 0.28, px = cx + r * x / A, ty = H - 26;
     wall(g, ty, W);
     spring(g, 12, px - 23, ty - 18);
     block(g, px - 23, ty - 38, 46, 38, C.soft);
@@ -221,7 +217,7 @@
   sw.period = function () { return TAU / sw.w0(); };
   sw.amp = function () { var w = sw.w0(); return Math.sqrt(sw.q * sw.q + Math.pow(sw.u / w, 2)); };
   sw.reset = function () {
-    sw.q = 0; sw.u = 0; sw.boost = 0; sw.t = 0; sw.n = 0; sw.good = 0; sw.lastPush = -99; sw.hand = 0; sw.won = false; sw.hist = [[0, 0]];
+    sw.q = 0; sw.u = 0; sw.boost = 0; sw.t = 0; sw.n = 0; sw.good = 0; sw.lastPush = -99; sw.hand = 0; sw.won = false; sw.hist = [[0, 0]]; $("swNext").hidden = true;
     sw.say("กดปุ่ม “ผลัก!” ครั้งแรกได้เลย แล้วคอยดูว่าควรกดครั้งต่อไปตอนไหน");
   };
   sw.say = function (m, ok) { var e = $("swMsg"); e.textContent = m; e.style.background = ok === true ? "#E7F8EF" : ok === false ? "#FFF4E5" : "#EEF6FF"; };
@@ -255,14 +251,15 @@
       var s = sw.n <= 7 ? 3 : sw.n <= 10 ? 2 : 1;
       sw.stars[sw.i] = Math.max(sw.stars[sw.i], s);
       sw.badge();
-      sw.say("★".repeat(s) + " ถึงเป้าแล้ว ผลัก " + sw.n + " ครั้ง แรงผลักเบา ๆ ที่ตรงกับความถี่ธรรมชาติทำให้แกว่งสูงได้ (การสั่นพ้อง)" + (sw.i < 2 ? " ลองด่านต่อไป" : ""), true);
+      $("swNext").hidden = sw.i >= 2;
+      sw.say("★".repeat(s) + " ถึงเป้าแล้ว ผลัก " + sw.n + " ครั้ง แรงผลักเบา ๆ ที่ตรงกับความถี่ธรรมชาติทำให้แกว่งสูงได้ (การสั่นพ้อง)" + (sw.i < 2 ? " ลองด่านต่อไป" : " ครบทุกด่านแล้ว"), true);
     }
   };
   sw.badge = function () {
     Array.prototype.forEach.call($("swLv").querySelectorAll("button"), function (b, i) { b.textContent = "ด่าน " + (i + 1) + (sw.stars[i] ? " " + "★".repeat(sw.stars[i]) : ""); });
   };
   sw.draw = function () {
-    var o = fit($("swCv"), 0.72), g = o.g, W = o.w, H = o.h, cx = W * 0.56, py = 16, len = (H - 60) * (0.55 + 0.45 * LEV[sw.i] / 3.5), th = sw.q * D;
+    var o = fit($("swCv"), flat("swCv", 0.52, 0.72)), g = o.g, W = o.w, H = o.h, cx = W * 0.56, py = 16, len = (H - 60) * (0.55 + 0.45 * LEV[sw.i] / 3.5), th = sw.q * D;
     line(g, cx - 46, py, cx + 46, py, "#CBD5E1", 8);
     line(g, 6, H - 8, W - 6, H - 8, C.ink, 2);
     [-1, 1].forEach(function (s) { line(g, cx, py, cx + s * len * Math.sin(GOAL * D), py + len * Math.cos(GOAL * D), C.a, 1.5, [3, 5]); });
@@ -312,7 +309,13 @@
   va.show();
   seg("swLv", function (i) { sw.i = i; sw.reset(); sw.draw(); });
   $("swPush").addEventListener("click", function () { sw.user = true; sw.seen = true; if (!sw.run) setRun(sw, true); sw.push(); sw.draw(); });
+  $("swNext").addEventListener("click", function () { $("swLv").children[sw.i + 1].click(); });
   sw.reset();
+
+  /* number bar: jump to a simulation */
+  Array.prototype.forEach.call(document.querySelectorAll(".jump button"), function (b) {
+    b.addEventListener("click", function () { $("s" + b.getAttribute("data-go")).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+  });
 
   var auto = { pd: 1, sp: 1, ph: 1, va: 1 };
   function see(s, v) {
