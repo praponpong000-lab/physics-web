@@ -42,6 +42,13 @@
     set(!reduce);
     return set;
   }
+  /* "step" stops and advances a fixed time; "reset" stops at t = 0 */
+  function stepReset(s, set, p, dt, onReset) {
+    $(p + "Step").addEventListener("click", function () { set(false); s.t += dt; });
+    $(p + "Reset").addEventListener("click", function () { set(false); s.t = 0; if (onReset) onReset(); });
+  }
+  /* a wide card gets a flatter picture than a phone */
+  function flat(cv, wide, narrow) { return cv.clientWidth > 560 ? wide : narrow; }
 
   /* ---------- 1. transverse / longitudinal ---------- */
   (function () {
@@ -49,7 +56,7 @@
     var s = { t: 0, run: false, mode: "T", A: 1.5, f: 0.5, v: 4 };
     var L = 40; // cm shown
     function draw() {
-      var o = fit(cv, 0.5), g = o.g, W = o.w, H = o.h;
+      var o = fit(cv, flat(cv, 0.3, 0.6)), g = o.g, W = o.w, H = o.h;
       var pad = 16, sx = (W - 2 * pad) / L, cy = H * 0.52, sy = Math.min(sx, H * 0.11);
       var lam = s.v / s.f, k = 2 * Math.PI / lam, w = 2 * Math.PI * s.f;
       g.clearRect(0, 0, W, H);
@@ -82,7 +89,7 @@
       if (xb < W - pad) {
         g.strokeStyle = BLUE; g.fillStyle = BLUE; g.lineWidth = 2;
         g.beginPath(); g.moveTo(xa, H - 14); g.lineTo(xb, H - 14); g.moveTo(xa, H - 20); g.lineTo(xa, H - 8); g.moveTo(xb, H - 20); g.lineTo(xb, H - 8); g.stroke();
-        g.font = "500 14px Mitr, sans-serif"; g.fillText("λ = " + fmt(lam, 1) + " cm", (xa + xb) / 2 - 34, H - 22);
+        g.font = "500 14px Mitr, sans-serif"; g.fillText("λ = " + fmt(lam, 1) + " cm", Math.max(pad, (xa + xb) / 2 - 34), H - 22);
       }
       g.fillStyle = C; g.font = "500 14px Mitr, sans-serif"; g.fillText("ทิศของคลื่น →", W - pad - 110, 18);
       $("tlL").textContent = fmt(lam, 2) + " cm";
@@ -94,7 +101,9 @@
     slider("tlA", "tlAo", "cm", 1, function (v) { s.A = v; });
     slider("tlF", "tlFo", "Hz", 2, function (v) { s.f = v; });
     slider("tlVs", "tlVo", "cm/s", 1, function (v) { s.v = v; });
-    playBtn(s, "tlPlay");
+    var set = playBtn(s, "tlPlay");
+    $("tlStep").addEventListener("click", function () { set(false); s.t += 1 / s.f / 8; });
+    $("tlReset").addEventListener("click", function () { set(false); s.t = 0; });
   })();
 
   /* ---------- 2. superposition of two pulses ---------- */
@@ -106,7 +115,7 @@
     function yB(x) { return s.sB * s.hB * Math.exp(-Math.pow((x - (x0B - v * s.t)) / wd, 2)); }
     function draw() {
       if (s.t > Tend) s.t = 0;
-      var o = fit(cv, 0.5), g = o.g, W = o.w, H = o.h, pad = 16, sx = (W - 2 * pad) / L, cy = H * 0.55, sy = H * 0.2;
+      var o = fit(cv, flat(cv, 0.32, 0.6)), g = o.g, W = o.w, H = o.h, pad = 16, sx = (W - 2 * pad) / L, cy = H * 0.55, sy = H * 0.2;
       g.clearRect(0, 0, W, H);
       g.strokeStyle = GRID; g.lineWidth = 1;
       for (var m = 0; m <= L; m += 2) { g.beginPath(); g.moveTo(pad + m * sx, cy - 4); g.lineTo(pad + m * sx, cy + 4); g.stroke(); }
@@ -122,8 +131,10 @@
       g.fillStyle = RED; g.fillText("A →", pad + (x0A + v * s.t) * sx - 14, cy - sy * 1.25);
       g.fillStyle = BLUE; g.fillText("← B", pad + (x0B - v * s.t) * sx - 14, s.sB > 0 ? cy - sy * (s.hB + 0.25) : cy + sy * (s.hB + 0.45));
       var meet = (x0A + x0B) / 2, ymax = yA(meet) + yB(meet);
+      var signed = function (v) { var t = fmt(v, 2); return t === "-0.00" ? "0.00" : t; };
+      $("spYa").textContent = signed(yA(meet)) + " หน่วย"; $("spYb").textContent = signed(yB(meet)) + " หน่วย";
       $("spT").textContent = fmt(s.t, 1) + " s";
-      $("spY").textContent = fmt(ymax, 2) + " หน่วย";
+      $("spY").textContent = signed(ymax) + " หน่วย";
       $("spTime").value = s.t;
     }
     s.draw = draw; sims.push(s);
@@ -131,7 +142,7 @@
     slider("spH", "spHo", "เท่าของ A", 1, function (val) { s.hB = val; });
     var set = playBtn(s, "spPlay");
     $("spTime").addEventListener("input", function () { set(false); s.t = parseFloat(this.value); });
-    $("spReset").addEventListener("click", function () { s.t = 0; });
+    stepReset(s, set, "sp", 0.5);
   })();
 
   /* ---------- 3. two-source interference ---------- */
@@ -181,7 +192,7 @@
     s.draw = draw; sims.push(s);
     slider("wiL", "wiLo", "cm", 1, function (v) { s.lam = v; });
     slider("wiD", "wiDo", "cm", 1, function (v) { s.d = v; });
-    playBtn(s, "wiPlay");
+    stepReset(s, playBtn(s, "wiPlay"), "wi", 0.125, function () { s.P.x = 4; s.P.y = 13; });
     function place(ev) {
       var r = cv.getBoundingClientRect(), sc = r.width / Wc;
       s.P.x = (ev.clientX - r.left) / sc - Wc / 2; s.P.y = Math.max(1.3, (r.bottom - ev.clientY) / sc);
@@ -195,6 +206,16 @@
       if (!m) return; ev.preventDefault(); s.P.x += m[0]; s.P.y = Math.max(1.3, s.P.y + m[1]);
     });
   })();
+
+  /* redraw at once after any control, without waiting for the next frame */
+  function redraw() { sims.forEach(function (s) { s.draw(); }); }
+  document.addEventListener("click", redraw);
+  document.addEventListener("input", redraw);
+
+  /* number bar: jump to a simulation */
+  Array.prototype.forEach.call(document.querySelectorAll(".jump button"), function (b) {
+    b.addEventListener("click", function () { $("s" + b.getAttribute("data-go")).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+  });
 
   requestAnimationFrame(loop);
 })();
